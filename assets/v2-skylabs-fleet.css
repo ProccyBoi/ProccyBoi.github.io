@@ -8,8 +8,8 @@
 .fleet-stage{position:relative;height:640px;max-height:75svh;min-height:340px;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,#26313a 0,#161c22 45%,#0d1115 86%)}
 .fleet-stage canvas,.fleet-poster{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
 .fleet-stage canvas{opacity:0;transition:opacity .2s}
-.skylabs-fleet[data-fleet-state=ready] canvas{opacity:1}
-.skylabs-fleet[data-fleet-state=ready] .fleet-still{visibility:hidden}
+.skylabs-fleet[data-fleet-state=ready][data-fleet-painted=true] canvas{opacity:1}
+.skylabs-fleet[data-fleet-state=ready][data-fleet-painted=true] .fleet-still{visibility:hidden;transition:visibility 0s linear .17s}
 .fleet-caption{position:absolute;left:5vw;bottom:1.5rem;right:5vw;pointer-events:none;font-size:.88rem;color:#c3cfdb;line-height:1.45;max-width:38rem}
 .fleet-caption strong{display:block;color:#f1f5fa;font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.18;letter-spacing:-.025em;margin-bottom:.32rem}
 .fleet-progress{position:absolute;bottom:0;height:2px;background:var(--fleet-blue);width:100%;transform:scaleX(0);transform-origin:left}

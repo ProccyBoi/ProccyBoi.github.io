@@ -74,7 +74,7 @@ def main() -> int:
         primary_navigation = document.xpath("//nav[contains(concat(' ', normalize-space(@class), ' '), ' site-nav ')]")
         if primary_navigation:
             current_items = primary_navigation[0].xpath(".//a[@aria-current='page']")
-            expected_items = 0 if relative_page in {Path("index.html"), Path("404.html")} else 1
+            expected_items = 0 if relative_page in {Path("index.html"), Path("v1/index.html"), Path("404.html")} else 1
             if len(current_items) != expected_items:
                 errors.append(
                     f"{page.relative_to(ROOT)}: expected {expected_items} current primary navigation item(s), found {len(current_items)}"
