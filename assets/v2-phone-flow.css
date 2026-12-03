@@ -119,9 +119,9 @@
   }
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual {
     grid-area:render;
-    height:clamp(180px,53vw,265px);
-    -webkit-mask-image:linear-gradient(transparent,#000 21%,#000 85%,transparent);
-    mask-image:linear-gradient(transparent,#000 21%,#000 85%,transparent);
+    height:clamp(178px,52vw,262px);
+    -webkit-mask-image:radial-gradient(ellipse 63% 55% at 51% 50%,#000 56%,transparent 100%);
+    mask-image:radial-gradient(ellipse 63% 55% at 51% 50%,#000 56%,transparent 100%);
   }
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual::after {display:none}
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual img {object-position:50% 68%}
@@ -132,4 +132,58 @@
     grid-area:telemetry;padding-top:.55rem;
   }
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran] .v3-aircraft-copy .v2-collection-jump {color:#acd1ff}
+}
+
+@media (max-width:640px) {
+  /* A continuous reading column: changes of scale and whitespace replace section chrome. */
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly .v2-assembly-sticky {padding-block:2.5rem .6rem}
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly-intro h1 {
+    display:block;
+    font-size:clamp(3.45rem,15.2vw,5.6rem);
+    line-height:.91;
+    letter-spacing:-.075em;
+  }
+  :root:not(.v2-3d-requested) .v2-home .v2-hero-credentials {
+    color:#b9bbb6;
+    line-height:1.45;
+    margin-top:1.1rem!important;
+  }
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly-summary {margin-top:1.05rem}
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage {margin-top:0;height:clamp(148px,45vw,225px)}
+  :root:not(.v2-3d-requested) .v2-home .v2-overview {
+    border:0;
+    padding-top:clamp(1.7rem,7vw,3rem);
+  }
+  :root:not(.v2-3d-requested) .v2-home .v2-browse-heading .v2-eyebrow {display:none}
+  :root:not(.v2-3d-requested) .v2-home .v2-browse-heading h2 {margin-top:0}
+  .v2-home .v2-proof-row {border:0;padding-block:1.25rem 1.8rem}
+  .v2-home .v2-proof-image {background:transparent;-webkit-mask-image:radial-gradient(ellipse 68% 68%,#000 66%,transparent);mask-image:radial-gradient(ellipse 68% 68%,#000 66%,transparent)}
+  .v2-home .v2-proof-links a,.v2-home .v2-build-links>a,.v2-home .v2-builds {border:0}
+  .v2-home .v2-proof-links a {text-decoration:underline;text-decoration-color:#64645d;text-underline-offset:.22em}
+  .v2-home .v2-proof-links a span {font-family:system-ui,sans-serif}
+  :root:not(.v2-3d-requested) .v2-collection .v2-aircraft-actions .v3-link {border:0}
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy .v3-intro-line {display:none}
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy article:not(:first-child) {padding-bottom:.45rem}
+  .v2.v2-collection .project-catalog {grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .v2.v2-collection .project-catalog .catalog-card:not([hidden]) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(74px,28%);
+    gap:clamp(.5rem,3vw,1.2rem);
+    align-items:center;
+    padding:0;
+    border:0;
+  }
+  .v2.v2-collection .project-catalog .catalog-card-media,
+  .v2.v2-collection .project-catalog .catalog-card.wide .catalog-card-media {
+    grid-column:2;grid-row:1;
+    align-self:center;
+    background:transparent;
+    aspect-ratio:1.15;
+    -webkit-mask-image:radial-gradient(ellipse 68% 65%,#000 70%,transparent);
+    mask-image:radial-gradient(ellipse 68% 65%,#000 70%,transparent);
+  }
+  .v2.v2-collection .project-catalog .catalog-card-copy {grid-column:1;grid-row:1;padding:0}
+  .v2.v2-collection .project-catalog .catalog-card-copy h3 {font-size:clamp(1.16rem,5vw,1.48rem);margin:0 0 .32rem}
+  .v2.v2-collection .project-catalog .catalog-card-copy p {font-size:.92rem;line-height:1.48}
+  .v2.v2-collection .project-catalog .catalog-card-copy :is(.catalog-category,small) {display:none}
 }

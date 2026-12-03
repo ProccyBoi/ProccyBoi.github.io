@@ -12,10 +12,7 @@
     position:sticky;z-index:110;top:0;display:flex;align-items:center;gap:clamp(.9rem,4.5vw,1.35rem);
     box-sizing:border-box;height:var(--way-height);
     padding:var(--way-safe) max(1.25rem,env(safe-area-inset-right)) 0 max(1.25rem,env(safe-area-inset-left));
-    background:rgba(20,20,18,.97);color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
-  }
-  @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
-    [data-v2-way] .v2-waybar{background:rgba(20,20,18,.89);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    background:linear-gradient(#141412 72%,rgba(20,20,18,0));color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
   }
   .v2-waybar :is(a,button),.v2-way-head button{
     box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.4rem;
@@ -31,26 +28,26 @@
     display:flex;flex-direction:column;position:fixed;inset:0 0 auto;box-sizing:border-box;width:100%;max-width:none;
     max-height:calc(100vh - 1.25rem);max-height:calc(100dvh - max(1.25rem,env(safe-area-inset-bottom)));
     margin:0;padding:var(--way-safe) 0 1rem;overflow:hidden;border:0;border-radius:0;
-    background:#181817;color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
+    background:transparent;color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
   }
-  .v2-way-sheet::backdrop{background:rgba(10,10,10,.62)}
+  .v2-way-sheet::backdrop{background:#141412f7}
   .v2-way-head,.v2-way-body{padding-inline:max(1.25rem,env(safe-area-inset-left)) max(1.25rem,env(safe-area-inset-right))}
   .v2-way-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:3.35rem}
   .v2-way-head button{padding-inline:.15rem;color:var(--way-ink)}
   .v2-way-sheet .v2-way-title{margin:0;color:var(--way-dim);font:500 .9rem/1.2 Archivo,Arial,sans-serif;letter-spacing:0;text-transform:none}
   .v2-way-title:focus{outline:none}
-  .v2-way-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-block:.5rem .75rem}
+  .v2-way-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-block:clamp(1.4rem,6svh,3rem) 1.2rem}
   .v2-way-sheet .v2-way-label{margin:1rem 0 .2rem;color:var(--way-dim);font:500 .82rem/1.3 Archivo,Arial,sans-serif;letter-spacing:0;text-transform:none}
   .v2-way-links a{
-    display:flex;align-items:center;gap:.75rem;min-height:46px;box-sizing:border-box;padding:.36rem 0;width:fit-content;
-    color:var(--way-ink);font:550 1.3rem/1.25 Archivo,Arial,sans-serif;letter-spacing:-.025em;text-decoration:none;overflow-wrap:anywhere;
+    display:flex;align-items:center;gap:.75rem;min-height:48px;box-sizing:border-box;padding:.4rem 0;width:fit-content;
+    color:var(--way-ink);font:510 clamp(1.5rem,6.3vw,2.05rem)/1.19 Archivo,Arial,sans-serif;letter-spacing:-.025em;text-decoration:none;overflow-wrap:anywhere;
   }
   .v2-way-sheet [aria-current]{color:var(--way-blue)}
   @media(hover:hover){:is(.v2-waybar,.v2-way-sheet) :is(a,button):hover{color:var(--way-blue)}}
   @media(prefers-reduced-motion:no-preference){
     .v2-way-sheet[open]{animation:v2-way-enter .22s cubic-bezier(.2,.65,.3,1)}
     .v2-way-sheet[open]::backdrop{animation:v2-way-fade .2s ease-out}
-    @keyframes v2-way-enter{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+    @keyframes v2-way-enter{from{transform:translateY(5px);opacity:0}to{transform:none;opacity:1}}
     @keyframes v2-way-fade{from{opacity:0}to{opacity:1}}
   }
   .v2.v2-collection .v2-collection-controls{position:relative;top:auto;background:transparent;border-block:0}
@@ -64,7 +61,7 @@
   .v2.v2-collection .v2-collection-categories a span{display:none}
   .v2.v2-collection .v2-project-search:not([hidden]){margin-top:.25rem;gap:.65rem;padding:0}
   .v2.v2-collection .v2-project-search input{
-    min-height:46px;padding:.5rem 0;border:0;border-bottom:1px solid #656868;border-radius:0;background:transparent;
+    min-height:46px;padding:.5rem 0;border:0;border-bottom:1px solid #555550;border-radius:0;background:transparent;
     font:400 1rem/1.4 Archivo,Arial,sans-serif;color:#f3f3ef;
   }
   .v2.v2-collection .v2-project-search button{padding-inline:.3rem;border:0;font:500 .875rem/1.3 Archivo,Arial,sans-serif}
