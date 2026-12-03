@@ -721,7 +721,7 @@ def make_index():
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
   <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
-  <link rel="stylesheet" href="/assets/v2-phone-flow.css" media="(max-width: 640px)">
+  <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=editorial-1" media="(max-width: 640px)">
 </head>''')
     return '\n'.join(line.rstrip() for line in source.splitlines()) + '\n'
 
@@ -765,7 +765,7 @@ def normalized(content):
 def enrich_case(source, slug):
     """V2-only evidence notes, kept separate from shared source pages and v3."""
     if 'class="v2-header"' in source and '/assets/v2-wayfinder.js' not in source:
-        source = source.replace('</head>', '<link rel="stylesheet" href="/assets/v2-wayfinder.css">\n<script src="/assets/v2-wayfinder.js" defer></script>\n</head>', 1)
+        source = source.replace('</head>', '<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=editorial-1">\n<script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>\n</head>', 1)
     if slug == 'skylabs' and 'data-skylabs-fleet' not in source:
         # The original V1 page has no fleet. Keep this V2-only chapter and
         # its cache revisions reproducible rather than hand-editing the output.
@@ -774,11 +774,11 @@ def enrich_case(source, slug):
         source = source.replace(before, chapter + '\n\n' + before, 1)
         nav = '<a href="/v2/projects/skylabs/#explore" data-v2-section>'
         source = source.replace(nav, '<a href="/v2/projects/skylabs/#aircraft" data-v2-section>Aircraft</a>' + nav, 1)
-        source = source.replace('<link rel="stylesheet" href="/assets/v2-wayfinder.css">',
-            '<link rel="stylesheet" href="/assets/v2-skylabs-fleet.css?v=scene-2">\n<script src="/assets/v2-skylabs-fleet.js?v=scene-2" defer></script>\n<link rel="stylesheet" href="/assets/v2-wayfinder.css">', 1)
+        source = source.replace('<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=editorial-1">',
+            '<link rel="stylesheet" href="/assets/v2-skylabs-fleet.css?v=scene-2">\n<script src="/assets/v2-skylabs-fleet.js?v=scene-2" defer></script>\n<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=editorial-1">', 1)
     if 'data-hardware-stage' in source and '/assets/v2-scene-prep.js' not in source and '/assets/v2-wayfinder.js' in source:
-        source = source.replace('<script src="/assets/v2-wayfinder.js" defer></script>',
-            '<script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>\n<script src="/assets/v2-wayfinder.js" defer></script>', 1)
+        source = source.replace('<script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>',
+            '<script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>\n<script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>', 1)
     if slug == 'skylabs':
         source = source.replace('for 40 Hz onboard logging', 'targeting 40 Hz onboard logging').replace('scheduled at 40 Hz', 'with a 40 Hz target').replace('STM32G474 sensor acquisition, 40 Hz binary logging', 'STM32G474 sensor acquisition, a 40 Hz binary logging target')
     records = json.loads(CASE_EVIDENCE_PATH.read_text(encoding='utf-8')) if CASE_EVIDENCE_PATH.exists() else {}

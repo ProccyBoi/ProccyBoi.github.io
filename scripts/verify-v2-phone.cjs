@@ -26,19 +26,22 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
         const assertFits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
         assert.equal(await assertFits(), true, `Home fits at ${width}px`);
         assert.equal(await bar.getByRole('link', {name: 'Home'}).getAttribute('aria-current'), 'page');
-        for (const label of ['Home', 'Projects', 'About', 'Menu']) {
-          const rect = await bar.getByText(label, {exact: true}).boundingBox();
+        for (const label of ['Home', 'Projects', 'Menu']) {
+          const rect = await bar.getByRole(label === 'Menu' ? 'button' : 'link', {name: label, exact: true}).boundingBox();
           assert.ok(rect.width >= 44 && rect.height >= 44, label + ' is thumb-friendly');
         }
+        assert.equal(await bar.evaluate(el => getComputedStyle(el).position), 'sticky');
+        assert.equal((await bar.boundingBox()).y, 0, 'The masthead belongs at the top');
         await menu.tap();
         const dialog = page.getByRole('dialog', {name: 'Menu'});
         await dialog.waitFor();
         assert.equal(await dialog.locator('img').count(), 0, 'Menu contains destinations, not thumbnails');
-        for (const label of ['View CV', 'Contact', 'Book time']) await dialog.getByRole('link', {name: label}).waitFor();
+        for (const label of ['About', 'View CV', 'Contact', 'Book time']) await dialog.getByRole('link', {name: label}).waitFor();
         await page.goBack();
         await dialog.waitFor({state: 'hidden'});
         assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-        await bar.getByRole('link', {name: 'About'}).tap();
+        await menu.tap();
+        await dialog.getByRole('link', {name: 'About'}).tap();
         await page.waitForURL('**/v2/about/');
         assert.equal(await assertFits(), true, `About fits at ${width}px`);
         await bar.getByRole('link', {name: 'Projects'}).tap();
@@ -51,6 +54,7 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
           const rect = await link.boundingBox();
           assert.ok(rect.height >= 44 && rect.x >= 0 && rect.x + rect.width <= width, 'Every filter fits without a horizontal scroll');
         }
+        assert.equal(await tabs.getByRole('link').first().evaluate(el => getComputedStyle(el).borderTopWidth), '0px');
         const search = page.getByRole('searchbox');
         assert.equal(await search.evaluate(el => getComputedStyle(el).fontSize), '16px');
         await tabs.getByRole('link', {name: /Hardware/}).tap();

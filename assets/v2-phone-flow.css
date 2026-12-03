@@ -100,3 +100,36 @@
     flex:none;
   }
 }
+
+@media (max-width:640px) {
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly-actions .v2-phone-primary {
+    background:transparent;border:0;border-radius:0;padding-inline:0;color:#acd1ff;
+  }
+  :root:not(.v2-3d-requested) .v2-home .v2-overview {
+    border-top-color:rgba(238,238,230,.13);
+    padding-top:1.4rem;
+  }
+  [data-v2-way] .v2-home :is(#overview,#demos,#work) {
+    scroll-margin-top:calc(var(--way-height) + 1rem);
+  }
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) {background:transparent}
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-stage {
+    grid-template-areas:"intro" "render" "telemetry";
+    background:transparent;
+  }
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual {
+    grid-area:render;
+    height:clamp(180px,53vw,265px);
+    -webkit-mask-image:linear-gradient(transparent,#000 21%,#000 85%,transparent);
+    mask-image:linear-gradient(transparent,#000 21%,#000 85%,transparent);
+  }
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual::after {display:none}
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual img {object-position:50% 68%}
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy article:first-child {
+    grid-area:intro;padding-top:1.25rem;
+  }
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy article:not(:first-child) {
+    grid-area:telemetry;padding-top:.55rem;
+  }
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran] .v3-aircraft-copy .v2-collection-jump {color:#acd1ff}
+}
