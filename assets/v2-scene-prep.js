@@ -58,10 +58,10 @@
     const d = root.dataset;
     if (kind === 'home') {
       const active = ['tramtrace','dash','pi'].indexOf(d.assemblyActive);
-      const poster = active >= 0 && root.querySelectorAll('[data-assembly-posters] img')[active];
-      if (d.assemblyState === 'unavailable' || (d.assemblyFirstModel && poster?.dataset.assemblyModelState === 'unavailable')) return ['fallback','still'];
+      const poster = active >= 0 ? root.querySelectorAll('[data-assembly-posters] img')[active] : null;
+      if (d.assemblyState === 'unavailable' || (d.assemblyFirstModel && poster?.dataset?.assemblyModelState === 'unavailable')) return ['fallback','still'];
       if (d.assemblyState === 'static' || root.classList.contains('is-static')) return ['static'];
-      if (d.assemblyFirstModel && (active < 0 || poster?.dataset.assemblyModelState === 'ready')) return ['ready'];
+      if (d.assemblyFirstModel && (active < 0 || poster?.dataset?.assemblyModelState === 'ready')) return ['ready'];
       if (d.assemblyState === 'loading' || d.assemblyFirstModel) {
         const installed = Number(d.assemblyModelsInstalled || 0);
         return ['loading', installed || (!d.assemblyFirstModel && d.assemblyFirstSubmissionModel) ? 'render' : d.assemblyEnvironment ? 'assets' : 'connect'];
@@ -80,7 +80,7 @@
       if (d.fleetState === 'static') return ['static'];
     }
     if (kind === 'hardware') {
-      if (d.hardwareState === 'ready') return ['ready'];
+      if (d.hardwareState === 'ready') return root.querySelector('[data-hardware-poster]')?.hidden ? ['ready'] : ['loading','render'];
       if (d.hardwareState === 'unavailable') return ['fallback','still'];
       if (d.hardwareState === 'loading') return ['loading','assets'];
     }
@@ -136,9 +136,9 @@
       home:['data-assembly-state','data-assembly-environment','data-assembly-models-installed','data-assembly-first-model','data-assembly-first-submission-model','data-assembly-active','data-assembly-model-state'],
       projects:['data-aircraft-state','data-aircraft-transport-state','data-aircraft-gpu-phase'],
       fleet:['data-fleet-state','data-fleet-load-phase','data-fleet-painted'],
-      hardware:['data-hardware-state']
+      hardware:['data-hardware-state','hidden']
     };
-    new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:attrs[kind],subtree:kind==='home'});
+    new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:attrs[kind],subtree:kind==='home'||kind==='hardware'});
     document.addEventListener('visibilitychange',refresh);
     reduced.addEventListener?.('change',refresh);
     net?.addEventListener?.('change',refresh);

@@ -10,6 +10,20 @@
  const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
  function staticCaption(){title.textContent='The two airframes';caption.textContent='Trainer and competition taildragger';bar.style.transform='scaleX(0)';}
  const allowed=()=>!reduced.matches&&!navigator.connection?.saveData&&innerHeight>=560;
+ // Honor direct links beyond the fleet before using pre-fragment geometry.
+ // The user's first look back at the drawing surface restores normal prefetch.
+ const entryHash=location.hash, entryTarget=document.getElementById(entryHash.slice(1));
+ let positioning=Boolean(entryTarget&&!root.contains(entryTarget)&&(root.compareDocumentPosition(entryTarget)&Node.DOCUMENT_POSITION_FOLLOWING));
+ let requireStage=positioning;
+ const mayStart=()=>{
+  if(positioning)return false;
+  if(requireStage){
+   const rect=stage.getBoundingClientRect(),viewport=innerHeight;
+   if(Math.min(rect.bottom,viewport)-Math.max(rect.top,0)<Math.min(112,rect.height*.25))return false;
+   requireStage=false;
+  }
+  return true;
+ };
  const script=(url,test)=>new Promise((resolve,reject)=>{if(test())return resolve();const path=new URL(url,location.href).pathname;let el=[...document.scripts].find(s=>s.src&&new URL(s.src,location.href).pathname===path);if(!el){el=document.createElement('script');el.src=url;document.head.append(el);}el.addEventListener('load',resolve,{once:true});el.addEventListener('error',reject,{once:true});});
  const aircraftRoot='/assets/models/aircraft/';
  const trainerMarks=['left-inner','left-outer','right-inner','right-outer','side-negative','side-positive'];
@@ -174,7 +188,7 @@
  }
  function tick(){frame=0;if(!ready||!active||document.hidden||!allowed())return;const r=track.getBoundingClientRect(),inset=parseFloat(getComputedStyle(stage).top)||0;draw(clamp((inset-r.top)/Math.max(1,track.offsetHeight-stage.offsetHeight)));}
  function queue(){if(!frame&&ready&&active&&allowed()&&!document.hidden)frame=requestAnimationFrame(tick);}
- async function start(){if(loading||ready||failed||!allowed())return;loading=true;root.dataset.fleetState='loading';root.dataset.fleetLoadPhase='connect';
+ async function start(){if(loading||ready||failed||!allowed()||!mayStart())return;loading=true;root.dataset.fleetState='loading';root.dataset.fleetLoadPhase='connect';
   try{
    if(!window.DecompressionStream)throw Error('Static view');
    await script('/assets/vendor/three.min.js',()=>!!window.THREE);
@@ -263,7 +277,15 @@
   }catch(error){failed=true;loading=false;ready=false;renderer?.dispose();root.dataset.fleetState='failed';staticCaption();status.textContent='The 3D view is unavailable. The CAD preview and assembly notes remain below.';}
  }
  const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){start();queue();}else{cancelAnimationFrame(frame);frame=0;}},{rootMargin:'400px 0px'});observer.observe(track);
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{preference();queue();},{passive:true});document.addEventListener('visibilitychange',queue);
+ function wake(){if(active){start();queue();}}
+ if(positioning){
+  const land=()=>{
+   if(location.hash===entryHash)entryTarget.scrollIntoView({behavior:'instant',block:'start'});
+   requestAnimationFrame(()=>{positioning=false;wake();});
+  };
+  if(document.readyState==='complete')requestAnimationFrame(land);else addEventListener('load',land,{once:true});
+ }
+ addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{preference();queue();},{passive:true});document.addEventListener('visibilitychange',queue);
  function preference(){if(!allowed()){cancelAnimationFrame(frame);frame=0;root.dataset.fleetState='static';staticCaption();status.textContent='Static CAD preview.';}else if(ready){root.dataset.fleetState='ready';queue();}else if(active)start();}
  reduced.addEventListener('change',preference);navigator.connection?.addEventListener?.('change',preference);
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();failed=true;ready=false;cancelAnimationFrame(frame);root.dataset.fleetState=allowed()?'failed':'static';staticCaption();status.textContent=allowed()?'3D rendering paused. The CAD preview remains available.':'Static CAD preview.';});
