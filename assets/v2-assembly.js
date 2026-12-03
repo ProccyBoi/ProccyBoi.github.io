@@ -185,7 +185,8 @@
       const [start,end]=windows[index];
       button.style.setProperty('--chapter-progress',clamp((value-start)/(Math.min(end,1)-start)).toFixed(4));
     });
-    root.dataset.assemblyActive = next<0 ? 'overview' : projects[next].name;
+    const sceneName = next<0 ? 'overview' : projects[next].name;
+    if(root.dataset.assemblyActive!==sceneName) root.dataset.assemblyActive=sceneName;
   };
   const updateProgress = () => {
     if (!motionAllowed() || !root.classList.contains('is-enhanced')) {target = 0; return;}

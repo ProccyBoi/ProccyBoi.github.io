@@ -155,7 +155,11 @@
   mid.y-=slack;
   points.push(...new T.QuadraticBezierCurve3(guide,mid,attach).getPoints(32).slice(1));
   line.geometry.dispose();line.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(points,false,'centripetal'),160,.00065+.0023*trail,6,false);line.userData.anchor=points[0].toArray();line.userData.attachment=attach.toArray();line.userData.slack=slack;line.visible=peel>.8;
-  renderer.render(scene,camera);bar.style.transform='scaleX('+progress+')';
+  renderer.render(scene,camera);
+  // Track scene layout becomes ready before its first render; retain the
+  // poster until the canvas actually has a submitted frame.
+  if(root.dataset.fleetPainted!=='true')root.dataset.fleetPainted='true';
+  bar.style.transform='scaleX('+progress+')';
   const phase=progress<.684?'internal':progress<fullyOut?'deploy':progress<=reelIn?'tow':progress<latched?'recover':'stowed';
   mission={phase,wingspanM,minimumM,distanceM,exitLocalM:towExit.toArray(),forwardTipLocalM:sensor.userData.forwardTipLocal.toArray()};
   const label=progress<.31?['The two airframes','The trainer leads the competition taildragger into formation.']:progress<.525?['Beneath the Solarfilm','The trainer banks away as the competition wing opens.']:
@@ -170,7 +174,7 @@
  }
  function tick(){frame=0;if(!ready||!active||document.hidden||!allowed())return;const r=track.getBoundingClientRect(),inset=parseFloat(getComputedStyle(stage).top)||0;draw(clamp((inset-r.top)/Math.max(1,track.offsetHeight-stage.offsetHeight)));}
  function queue(){if(!frame&&ready&&active&&allowed()&&!document.hidden)frame=requestAnimationFrame(tick);}
- async function start(){if(loading||ready||failed||!allowed())return;loading=true;root.dataset.fleetState='loading';
+ async function start(){if(loading||ready||failed||!allowed())return;loading=true;root.dataset.fleetState='loading';root.dataset.fleetLoadPhase='connect';
   try{
    if(!window.DecompressionStream)throw Error('Static view');
    await script('/assets/vendor/three.min.js',()=>!!window.THREE);
@@ -198,6 +202,7 @@
    if(!allowed()){renderer.dispose();renderer=null;loading=false;root.dataset.fleetState='static';return;}
    // Deliver the two appearances as a single draw, but no longer serialize the
    // artwork and studio environment behind the last CAD decode.
+   root.dataset.fleetLoadPhase='assets';
    const models=await Promise.all([
     aircraftAsset('skylabs-competition','assembly',packed),
     aircraftAsset('skylabs-mechanism','assembly',packed),
@@ -209,6 +214,7 @@
     markings(T,'skylabs-trainer',trainerMarks,true),
     window.V2HeroEnvironment.load(T)
    ]);
+   root.dataset.fleetLoadPhase='render';
    const livery=models[6];models[2].trainerLivery=models[7];
    root.dataset.fleetLivery=Object.keys(livery).length===competitionMarks.length?'ready':'unavailable';
    scene=new T.Scene();camera=new T.PerspectiveCamera(37,1,.2,20);renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;
