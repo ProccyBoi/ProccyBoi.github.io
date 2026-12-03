@@ -1,5 +1,4 @@
-/* The phone header is a different arrangement of the same destinations.
-   No thumbnails, project shelf, or modal exist until someone asks for Menu. */
+/* Keep primary phone destinations in reach; build the text-only menu on demand. */
 (() => {
   'use strict';
   const header = document.querySelector('.v2-header'), primary = header?.querySelector('.v2-nav');
@@ -11,18 +10,12 @@
   const nativeProject = originals.find(a => new URL(a.href).pathname === '/v2/projects/');
   if (!nativeProject) return;
   const current = location.pathname, listing = '/v2/projects/', marker = 'v2WayfinderOpen';
-  // Local 300×180 derivatives of the existing project imagery: telemetry
-  // hero, Kiku hero, Metroboard's illuminated board, and the TramTrace hero.
-  const shelf = [
-    ['skylabs', 'Telemetry', 'skylabs/boards/telemetry/'],
-    ['kiku', 'Kiku', 'kiku/'],
-    ['metroboard', 'Metroboard', 'metroboard/'],
-    ['tramtrace', 'TramTrace', 'tramtrace/']
-  ];
+  const nativeAbout = originals.find(a => new URL(a.href).pathname === '/v2/about/' && !new URL(a.href).hash);
   const icons = {
     home:'M3.5 10 12 3.5l8.5 6.5M6 9v10h4v-5h4v5h4V9',
     projects:'M3.5 5.5h17v13h-17zM7 9h3v3h4v3h3M7 15h1',
-    menu:'M3.5 7.5h17m-17 8h11',
+    about:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 20v-1a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v1',
+    menu:'M4 6h16M4 12h16M4 18h16',
     close:'m6 6 12 12M18 6 6 18'
   };
   const node = (tag, cls, text) => {
@@ -56,7 +49,7 @@
     }
     return result.pathname + result.search + '#collection';
   };
-  let rail, home, projects, trigger, sheet, close, panelTitle, pending, historyEntry = false;
+  let rail, home, projects, about, trigger, sheet, close, panelTitle, pending, historyEntry = false;
   const hasMarker = () => history.state?.[marker] === true;
   const stripMarker = () => { if (hasMarker()) { const state = {...history.state}; delete state[marker]; history.replaceState(state,''); } };
   const makeRail = () => {
@@ -64,56 +57,48 @@
     home = link('Home','/v2/'); home.prepend(icon('home'));
     projects = link('Projects',collectionURL()); projects.prepend(icon('projects'));
     for (const type of ['focus','pointerdown','click']) projects.addEventListener(type,() => projects.href = collectionURL());
+    about = link('About',nativeAbout?.href || '/v2/about/'); about.prepend(icon('about'));
     trigger = node('button','','Menu'); trigger.type='button'; trigger.dataset.wayMenu='';
     trigger.setAttribute('aria-haspopup','dialog'); trigger.setAttribute('aria-expanded','false');
     trigger.prepend(icon('menu')); trigger.addEventListener('click',open);
     if (current === '/v2/') home.setAttribute('aria-current','page');
     else if (current.startsWith(listing)) projects.setAttribute('aria-current',current === listing ? 'page' : 'location');
-    else trigger.dataset.current='';
-    rail.append(home,projects,trigger); header.before(rail);
-  };
+    else if (current === '/v2/about/') about.setAttribute('aria-current','page');
+    else if (originals.some(a => a !== nativeProject && a !== nativeAbout && new URL(a.href).pathname === current)) trigger.dataset.current='';
+    rail.append(home,projects,about,trigger); header.before(rail);
+  }
   function makeSheet() {
     sheet = node('dialog','v2-way-sheet'); sheet.id='v2-way-sheet';
-    sheet.setAttribute('aria-label','Portfolio menu'); trigger.setAttribute('aria-controls',sheet.id);
-    const body=node('div','v2-way-body'), foot=node('div','v2-way-foot');
+    sheet.setAttribute('aria-labelledby','v2-way-title'); trigger.setAttribute('aria-controls',sheet.id);
+    const head=node('div','v2-way-head'), body=node('div','v2-way-body');
+    panelTitle=node('h2','v2-way-title','Menu'); panelTitle.id='v2-way-title'; panelTitle.tabIndex=-1;
+    close=node('button','','Close'); close.type='button'; close.dataset.wayClose=''; close.prepend(icon('close'));
+    close.addEventListener('click',()=>dismiss());
+    head.append(panelTitle,close);
+
     const sections=[...(sectionNav?.querySelectorAll('[data-v2-section]') || [])];
     if (sections.length) {
-      body.append(node('p','v2-way-eyebrow','On this page'));
-      panelTitle=node('h2','v2-way-title',sectionNav.querySelector('.v2-case-nav-title')?.textContent || 'Sections');
-      body.append(panelTitle);
-      const group=node('nav','v2-way-sections'); group.setAttribute('aria-label','Case study sections');
+      body.append(node('h3','v2-way-label','On this page'));
+      const group=node('nav','v2-way-links'); group.setAttribute('aria-label','On this page');
       for(const original of sections){
         const item=link(original.textContent.trim(),original.href);
         item.dataset.location = new URL(original.href).hash;
         group.append(item);
       }
       body.append(group);
+      body.append(node('h3','v2-way-label','Portfolio'));
     }
-    const shelfHeading=node(sections.length?'h3':'h2',sections.length?'v2-way-eyebrow':'v2-way-title','Selected hardware');
-    if(!sections.length){body.append(node('p','v2-way-eyebrow','Andrew Chung'));panelTitle=shelfHeading;}
-    body.append(shelfHeading);
-    const builds=node('nav','v2-way-projects');builds.setAttribute('aria-label','Selected hardware');
-    for (const [key,name,slug] of shelf.filter(([, ,slug]) => current !== listing+slug).slice(0,3)) {
-      const a=link('',listing+slug,'v2-way-project'), img=node('img');
-      img.alt=''; img.width=300; img.height=180; img.decoding='async';
-      img.src='/assets/images/v2/wayfinder/'+key+'.webp';
-      a.append(img,node('span','',name));builds.append(a);
-    }
-    body.append(builds);
-    const more=node('nav','v2-way-more');more.setAttribute('aria-label','Portfolio information');
-    for (const original of originals.filter(a=>a!==nativeProject)) {
+
+    const more=node('nav','v2-way-links'); more.setAttribute('aria-label','Portfolio links');
+    for (const original of originals.filter(a=>a!==nativeProject && a!==nativeAbout)) {
       const url=new URL(original.href);
-      const a=link(original.textContent.replace(/↗/g,'').trim(),url.pathname+url.search+url.hash);
+      const name=original.textContent.replace(/↗/g,'').trim().replace(/^CV$/,'View CV');
+      const a=link(name,url.pathname+url.search+url.hash);
       if(url.pathname===current && (url.hash ? url.hash===location.hash : !location.hash))a.setAttribute('aria-current','page');
       more.append(a);
     }
     body.append(more);
-    const all=link('All projects',collectionURL(),'v2-way-all');all.append(node('span','','→'));
-    all.lastElementChild.setAttribute('aria-hidden','true');
-    close=node('button','','Close');close.type='button';close.dataset.wayClose='';close.prepend(icon('close'));
-    close.addEventListener('click',()=>dismiss());
-    foot.append(all,close);sheet.append(body,foot);document.body.append(sheet);
-    panelTitle.tabIndex=-1;
+    sheet.append(head,body); document.body.append(sheet);
     sheet.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
     sheet.addEventListener('pointerdown',e=>{if(e.target===sheet && outsideSheet(e))sheet.dataset.outside='';});
     sheet.addEventListener('click',e=>{
@@ -145,7 +130,6 @@
   function open(){
     if(!mobile.matches || pending || sheet?.open)return;
     if(!sheet)makeSheet();
-    sheet.querySelector('.v2-way-all').href=collectionURL();
     // The wide header's scrollspy observes its own sticky bar. On a phone,
     // use the real reading area instead (including a freshly followed hash).
     const items=[...sheet.querySelectorAll('[data-location]')];
@@ -200,7 +184,7 @@
       if(!rail)makeRail();
       root.setAttribute('data-v2-way','');
       if(last && header.contains(last)){
-        const target=last===header.querySelector('.v2-brand')?home:last===nativeProject?projects:trigger;
+        const target=last===header.querySelector('.v2-brand')?home:last===nativeProject?projects:last===nativeAbout?about:trigger;
         target.focus({preventScroll:true});
       }
     } else {

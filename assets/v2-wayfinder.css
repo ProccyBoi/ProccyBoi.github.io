@@ -1,63 +1,90 @@
-/* Phone navigation replaces both sticky headers; it never sits below them.
-   Without the controller, every page keeps its ordinary linked header. */
+/* The phone bar keeps the three main destinations visible with or without the menu. */
 :root{--wayfinder-css:1}
 .v2-waybar,.v2-way-sheet:not([open]){display:none}
 @media screen and (max-width:640px){
   html[data-v2-way]{
     --way-safe:env(safe-area-inset-bottom,0px);
-    --way-height:calc(3.5rem + var(--way-safe));--way-ink:#f0efe9;--way-dim:#b5b6b0;--way-blue:#8bc6ff;--way-rule:#3b3e3c;
+    --way-height:calc(3.65rem + var(--way-safe));--way-ink:#f0efe9;--way-dim:#b5b6b0;--way-blue:#9fceff;--way-rule:#383b3b;
     scroll-padding-block:0 var(--way-height);
   }
   html[data-v2-way] body{--header-height:0px;padding-bottom:var(--way-height)}
   [data-v2-way] :is(.v2-header,.v2-case-nav){display:none}
   [data-v2-way] .v2-waybar{
-    position:fixed;z-index:110;inset:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-    box-sizing:border-box;min-height:var(--way-height);padding:0 max(8px,env(safe-area-inset-right)) var(--way-safe) max(8px,env(safe-area-inset-left));
-    border-top:1px solid var(--way-rule);background:#171918;color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
+    position:fixed;z-index:110;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    box-sizing:border-box;height:var(--way-height);padding:0 max(8px,env(safe-area-inset-right)) var(--way-safe) max(8px,env(safe-area-inset-left));
+    border-top:1px solid var(--way-rule);background:#141616;color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
   }
-  .v2-waybar :is(a,button),.v2-way-foot :is(a,button){
-    position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.5rem;
-    min-width:0;min-height:max(44px,3.5rem);padding:.3rem .15rem;border:0;border-radius:0;
-    background:transparent;color:var(--way-dim);font:500 .9rem/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;
+  .v2-waybar :is(a,button),.v2-way-head button{
+    box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    min-width:0;min-height:44px;padding:0;border:0;border-radius:0;
+    background:transparent;color:var(--way-dim);font:500 .8125rem/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;
   }
-  .v2-waybar :is(a,button){flex-wrap:wrap;align-content:center}
-  .v2-waybar [aria-current],.v2-waybar [data-current]{color:var(--way-blue)}
-  .v2-waybar [aria-current]::after,.v2-waybar [data-current]::after{
-    content:"";position:absolute;top:-1px;height:2px;width:1.8rem;background:currentColor;
-  }
-  :is(.v2-waybar,.v2-way-foot) svg{flex:none;width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .v2-waybar :is(a,button){flex-direction:column;gap:4px}
+  .v2-waybar :is([aria-current],[data-current]){color:var(--way-blue);font-weight:700;background:#9fceff0d}
+  :is(.v2-waybar,.v2-way-head) svg{flex:none;width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   :is(.v2-waybar,.v2-way-sheet) :is(a,button):focus-visible{outline:2px solid var(--way-blue);outline-offset:-3px}
   html:has(.v2-way-sheet[open]){overflow:hidden}
   .v2-way-sheet[open]{
     display:flex;flex-direction:column;position:fixed;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:none;
     max-height:calc(100vh - 1rem);max-height:calc(100dvh - max(1rem,env(safe-area-inset-top)));
-    margin:0;padding:0;overflow:hidden;border:1px solid var(--way-rule);border-bottom:0;border-radius:16px 16px 0 0;
-    background:#1a1c1b;color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
+    margin:0;padding:0 0 var(--way-safe);overflow:hidden;border:1px solid var(--way-rule);border-bottom:0;border-radius:16px 16px 0 0;
+    background:#171919;color:var(--way-ink);font-family:Archivo,Arial,sans-serif;
   }
-  .v2-way-sheet::backdrop{background:rgba(6,8,8,.66)}
-  .v2-way-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1.3rem max(1.25rem,env(safe-area-inset-right)) 0 max(1.25rem,env(safe-area-inset-left))}
-  .v2-way-sheet .v2-way-eyebrow{margin:0 0 .35rem;font:500 .75rem/1.5 'IBM Plex Mono',Consolas,monospace;color:var(--way-dim)}
-  .v2-way-sheet .v2-way-title{margin:0 0 1rem;color:var(--way-ink);font:500 clamp(1.55rem,6.5vw,2.05rem)/1.12 Archivo,Arial,sans-serif;letter-spacing:-.04em;text-transform:none;overflow-wrap:anywhere}
+  .v2-way-sheet::backdrop{background:#080909a6}
+  .v2-way-head,.v2-way-body{padding-inline:max(1.25rem,env(safe-area-inset-left)) max(1.25rem,env(safe-area-inset-right))}
+  .v2-way-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.5rem;border-bottom:1px solid var(--way-rule)}
+  .v2-way-head button{gap:.35rem;padding-inline:.25rem;color:var(--way-ink)}
+  .v2-way-sheet .v2-way-title{margin:0;color:var(--way-ink);font:600 1.3rem/1.2 Archivo,Arial,sans-serif;letter-spacing:-.02em;text-transform:none}
   .v2-way-title:focus{outline:none}
-  .v2-way-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
-  .v2-way-project{min-width:0;display:block;border:0;color:var(--way-ink);text-decoration:none}
-  .v2-way-project img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:3px;background:#121413}
-  .v2-way-project span{display:block;overflow-wrap:anywhere;margin-top:.38rem;font:500 .91rem/1.3 Archivo,Arial,sans-serif}
-  .v2-way-more,.v2-way-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.3rem}
-  .v2-way-more{margin-top:1.1rem}
-  .v2-way-sections{margin:-.2rem 0 1rem}
-  :is(.v2-way-more,.v2-way-sections) a{
-    display:flex;align-items:center;min-height:max(44px,2.8rem);box-sizing:border-box;padding:.35rem 0;border-top:1px solid var(--way-rule);
-    color:var(--way-ink);font:400 .96rem/1.3 Archivo,Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere;
+  .v2-way-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-block:.25rem .75rem}
+  .v2-way-sheet .v2-way-label{margin:1.1rem 0 .25rem;color:var(--way-dim);font:500 .875rem/1.3 Archivo,Arial,sans-serif;letter-spacing:0;text-transform:none}
+  .v2-way-links a{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:49px;box-sizing:border-box;padding:.5rem 0;
+    color:var(--way-ink);font:500 1rem/1.35 Archivo,Arial,sans-serif;text-decoration:none;overflow-wrap:anywhere;
   }
+  .v2-way-links a+a{border-top:1px solid var(--way-rule)}
+  .v2-way-links a::after{content:"";width:.38rem;height:.38rem;margin-right:.3rem;flex:none;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);opacity:.65}
   .v2-way-sheet [aria-current]{color:var(--way-blue)}
-  .v2-way-sections [aria-current]::before{content:"";width:5px;height:5px;margin-right:.45rem;background:currentColor}
-  .v2-way-foot{flex:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.5rem;border-top:1px solid var(--way-rule);padding:0 max(1.25rem,env(safe-area-inset-right)) var(--way-safe) max(1.25rem,env(safe-area-inset-left));background:#171918}
-  .v2-way-foot .v2-way-all{justify-content:flex-start;gap:.6rem;color:var(--way-blue);font-size:1rem}
-  .v2-way-foot button{padding-inline:.65rem;color:var(--way-ink)}
   @media(hover:hover){:is(.v2-waybar,.v2-way-sheet) :is(a,button):hover{color:var(--way-blue)}}
   @media(prefers-reduced-motion:no-preference){.v2-way-sheet[open]{animation:v2-way-enter .15s ease-out}@keyframes v2-way-enter{from{transform:translateY(10px);opacity:.7}to{transform:none;opacity:1}}}
-  @media(max-width:345px){.v2-waybar :is(a,button){gap:.32rem}}
+  /* On a phone, never hide a category in a sideways scroller or let
+     the catalogue controls take up permanent space while reading cards. */
+  .v2.v2-collection .v2-collection-controls{position:relative;top:auto;background:#141616}
+  .v2.v2-collection .v2-collection-controls>.shell{display:block;padding-block:1rem}
+  .v2.v2-collection .v2-collection-categories{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.45rem;overflow:visible}
+  .v2.v2-collection .v2-collection-categories a{
+    box-sizing:border-box;min-height:44px;padding:.3rem .65rem;border:1px solid #414445;border-radius:6px;
+    font:500 .875rem/1.15 Archivo,Arial,sans-serif;color:#d5d7d7;
+  }
+  .v2.v2-collection .v2-collection-categories a[aria-current]{border-color:#85b6e8;background:#192b3c;color:#e2f0ff}
+  .v2.v2-collection .v2-collection-categories a span{font:inherit;font-size:.75rem;color:inherit}
+  .v2.v2-collection .v2-project-search:not([hidden]){margin-top:.85rem;gap:.55rem;padding:0}
+  .v2.v2-collection .v2-project-search input{
+    min-height:46px;padding:.5rem .75rem;border:1px solid #4b5051;border-radius:6px;background:#0d0f10;
+    font:400 1rem/1.4 Archivo,Arial,sans-serif;color:#f3f3ef;
+  }
+  .v2.v2-collection .v2-project-search button{padding-inline:.3rem;border:0;font:500 .875rem/1.3 Archivo,Arial,sans-serif}
+  .v2.v2-collection .v2-project-search input::placeholder{color:#b6bcbf}
+  .v2.v2-collection .v2-search-status{line-height:1.5}
+  .v2.v2-collection .project-index-section{padding-top:2.3rem}
+  .v2.v2-collection .index-section-heading{padding-top:0;margin-bottom:1.35rem}
+  .v2.v2-collection .index-section-heading>p{line-height:1.5;margin-top:.65rem}
+
+  /* Give the intro one main action and keep the résumé a quiet secondary link. */
+  .v2 .v2-assembly-summary>p{font:400 1rem/1.5 Archivo,Arial,sans-serif;letter-spacing:0}
+  .v2 .v2-assembly-actions{gap:.5rem .95rem}
+  .v2 .v2-assembly-actions a{padding-inline:.25rem;font:500 .875rem/1.3 Archivo,Arial,sans-serif;gap:.5rem;border-bottom-color:transparent}
+  .v2 .v2-assembly-actions a:first-child{border:1px solid #85b6e8;border-radius:6px;padding-inline:.7rem;background:#192b3c;color:#e2f0ff}
+  .v2 .v2-hero-credentials{font:400 .8125rem/1.45 Archivo,Arial,sans-serif}
+  .v2 .v2-assembly-navigation{flex-wrap:wrap}
+  .v2 .v2-assembly-navigation a{min-height:44px}
+  .v2 .v2-assembly:not(:has(.v2-assembly-intro[inert])) .v2-assembly-navigation a[href="#overview"]{display:none}
+  .v2 .v2-proof-links a,.v2 .v2-browse-all{min-height:44px;align-content:center}
+  .v2.v2-collection .v2-collection-jump{
+    display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;border:1px solid #9fceff;border-radius:6px;
+    background:#122033de;color:#f1f7ff;font:500 .875rem/1.3 Archivo,Arial,sans-serif;
+  }
+
   /* Reclaim the old top bar's space without covering a sticky CAD action. */
   [data-v2-way] .v2-home .v2-assembly{margin-top:0}
   [data-v2-way] .v2-selected-work.is-scene{--selected-top:0px;--selected-stage-height:calc(100svh - var(--way-height))}
