@@ -1,0 +1,51 @@
+name: v2 honest loading visual check (no deploy)
+on:
+  push:
+    branches: [qa/v2-hero-loading]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [390, 1440]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify generated styles, documents and loading gates
+        if: matrix.viewport == 1440
+        run: |
+          python3 scripts/build-v2-home-styles.py --check
+          python3 scripts/audit-v2.py
+          node scripts/verify-v2-deferred-loading.cjs
+          node scripts/verify-v2-hero-handoffs.cjs
+          node scripts/verify-v2-hero-transport.cjs
+          node scripts/verify-v2-proximity-loading.cjs
+          node scripts/verify-v2-projects-aircraft.cjs
+          node scripts/verify-v2-hero-pacing.cjs --source-only
+      - name: Install browser automation only (runner Chrome is preinstalled)
+        working-directory: ${{ runner.temp }}
+        run: |
+          command -v google-chrome
+          google-chrome --version
+          npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Test actual route behavior, GPU and real waiting UI
+        run: |
+          mkdir -p proof
+          git rev-parse HEAD HEAD^{tree} HEAD^ > proof/revisions.txt
+          cp scripts/v2-loader-proof.cjs "$RUNNER_TEMP/v2-loader-proof.cjs"
+          CHROMIUM_EXECUTABLE="$(command -v google-chrome)" node "$RUNNER_TEMP/v2-loader-proof.cjs" "$PWD" "$PWD/proof" "${{ matrix.viewport }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2-loader-proof-${{ matrix.viewport }}-${{ github.sha }}
+          path: proof/
+          retention-days: 7
