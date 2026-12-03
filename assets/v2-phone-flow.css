@@ -154,13 +154,11 @@
     border:0;
     padding-top:clamp(1.7rem,7vw,3rem);
   }
-  :root:not(.v2-3d-requested) .v2-home .v2-browse-heading .v2-eyebrow {display:none}
-  :root:not(.v2-3d-requested) .v2-home .v2-browse-heading h2 {margin-top:0}
   .v2-home .v2-proof-row {border:0;padding-block:1.25rem 1.8rem}
   .v2-home .v2-proof-image {background:transparent;-webkit-mask-image:radial-gradient(ellipse 68% 68%,#000 66%,transparent);mask-image:radial-gradient(ellipse 68% 68%,#000 66%,transparent)}
   .v2-home .v2-proof-links a,.v2-home .v2-build-links>a,.v2-home .v2-builds {border:0}
-  .v2-home .v2-proof-links a {text-decoration:underline;text-decoration-color:#64645d;text-underline-offset:.22em}
-  .v2-home .v2-proof-links a span {font-family:system-ui,sans-serif}
+  .v2-home .v2-proof-row {row-gap:.2rem}
+  .v2-home .v2-proof-links a {color:#acd1ff;text-decoration:underline;text-decoration-color:#64645d;text-underline-offset:.22em}
   :root:not(.v2-3d-requested) .v2-collection .v2-aircraft-actions .v3-link {border:0}
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy .v3-intro-line {display:none}
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy article:not(:first-child) {padding-bottom:.45rem}

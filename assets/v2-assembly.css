@@ -4,8 +4,8 @@
 .v2-assembly-intro{position:absolute;z-index:3;top:clamp(112px,13svh,150px);left:var(--v2-gutter);right:var(--v2-gutter);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:clamp(28px,4vw,64px);pointer-events:none;will-change:transform,opacity}
 .v2-assembly-intro h1{display:flex;gap:.22em;font-size:clamp(66px,7.5vw,124px);line-height:.98;letter-spacing:-.065em;font-weight:500;white-space:nowrap;text-transform:none}
 .v2-assembly-intro h1 span{display:block;color:var(--v2-ink)}
-.v2-assembly-summary{max-width:47ch;padding-top:4px}
-.v2-assembly-summary>p{font:400 14px/1.65 var(--v2-mono);color:var(--v2-muted);letter-spacing:-.015em;text-wrap:pretty}
+.v2-assembly-summary{max-width:38ch;padding-top:4px}
+.v2-assembly-summary>p{font:400 clamp(1rem,1.4vw,1.1875rem)/1.55 var(--v2-font);color:var(--v2-ink);text-wrap:pretty}
 .v2-assembly-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px;pointer-events:auto}
 .v2-assembly-actions a{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:9px 0;font-size:14px;line-height:1.4;border-bottom:1px solid var(--v2-line)}
 .v2-assembly-actions a:first-child{border-bottom-color:var(--v2-accent)}
@@ -60,7 +60,6 @@
 @media(max-width:1100px) and (min-width:901px){
   .v2-assembly-intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
   .v2-assembly-intro h1{font-size:7vw}
-  .v2-assembly-summary>p{font-size:13px}
   .v2-assembly-navigation{gap:8px 18px}
   .v2-assembly-choices{gap:16px;width:53%}
 }
@@ -68,7 +67,6 @@
   .v2-assembly-intro{top:112px;display:block}
   .v2-assembly-intro h1{font-size:clamp(64px,10.5vw,90px)}
   .v2-assembly-summary{max-width:62ch;margin-top:20px;padding:0}
-  .v2-assembly-summary>p{font-size:14px}
   .v2-assembly-actions{margin-top:10px}
   .v2-assembly-caption{top:auto;bottom:156px;max-width:70%;padding-top:15px}
   .v2-assembly-caption h2{font-size:50px}
@@ -86,7 +84,6 @@
   .v2-assembly-intro{top:98px;left:22px;right:22px}
   .v2-assembly-intro h1{font-size:clamp(36px,11.7vw,64px);line-height:1;letter-spacing:-.06em}
   .v2-assembly-summary{margin-top:16px;max-width:46ch}
-  .v2-assembly-summary>p{font-size:13px;line-height:1.6;letter-spacing:-.02em}
   .v2-assembly-actions{gap:8px 24px;margin-top:12px}
   .v2-assembly-actions a{font-size:14px}
   .v2-assembly-caption{bottom:152px;max-width:calc(100% - 44px);padding-top:14px}

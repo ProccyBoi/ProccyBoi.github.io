@@ -48,7 +48,7 @@
       <div class="project-hero-grid kiku-story-stage">
         <div class="project-hero-copy">
           <div><h1 id="kiku-title">Kiku</h1>
-          <p>A pocket audio player for SD music, FM radio and Bluetooth receiving, built around a custom STM32 board and a tactile interface.</p></div>
+          <p>A pocket player for SD music, FM radio and Bluetooth audio. I designed the STM32 board and built the controls around a single dial.</p></div>
           <div class="project-hero-actions"><a class="kiku-primary" href="/v2/projects/kiku/#simulator">Try the player <span aria-hidden="true">↗</span></a><a href="https://github.com/ProccyBoi/kiku" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="kiku-story-tools">
@@ -87,7 +87,7 @@
     </section>
     <section class="kiku-section" id="details" aria-labelledby="signal-title">
       <div class="kiku-wrap">
-        <header class="kiku-section-head"><div><h2 id="signal-title">Audio architecture</h2></div><p>Local files, radio and Bluetooth each arrive differently. The STM32 brings them into a common 48 kHz output domain for headphones and the built-in speaker.</p></header>
+        <header class="kiku-section-head"><div><h2 id="signal-title">Audio architecture</h2></div><p>The STM32 brings SD, FM and Bluetooth audio to the same 48 kHz output for headphones and the built-in speaker.</p></header>
         <div class="kiku-signal" data-signal-explorer>
           <div class="kiku-segments" role="group" aria-label="Explore an audio source"><button type="button" data-source="sd" aria-pressed="true">01 / SD music</button><button type="button" data-source="fm" aria-pressed="false">02 / FM radio</button><button type="button" data-source="bt" aria-pressed="false">03 / Bluetooth</button></div>
           <div class="kiku-signal-path" aria-label="Selected signal path"><div><span>Source</span><strong data-signal-input>microSD</strong><small data-signal-input-note>WAV / MP3 files</small></div><b aria-hidden="true">→</b><div><span>Front end</span><strong data-signal-front>FatFs + decoder</strong><small data-signal-front-note>WAV parser / minimp3</small></div><b aria-hidden="true">→</b><div><span>Audio engine</span><strong>STM32H523</strong><small data-signal-engine>Decode → resample → buffer</small></div><b aria-hidden="true">→</b><div><span>Output</span><strong>48 kHz PCM</strong><small>Codec + speaker amplifier</small></div></div>

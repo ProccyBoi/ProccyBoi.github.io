@@ -80,33 +80,26 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 @media(max-width:760px){.v2-range-grid{grid-template-columns:1fr;gap:24px}.v2-engineering-range{padding-block:38px 44px}.v2-range-grid h3{font-size:22px}.v2-range-grid p{font-size:15px}}
 
 /* A quick reading route and optional hands-on work share the same visual language. */
-.v2-hero-credentials{margin-top:18px!important;color:var(--v2-muted);font:400 12px/1.6 var(--v2-mono);letter-spacing:0;max-width:48ch}
-.v2-credentials-compact{display:none}
-@media(max-width:600px){.v2-credentials-full{display:none}.v2-credentials-compact{display:inline}}
+.v2-hero-credentials{margin-top:18px!important;color:var(--v2-muted);font:400 .875rem/1.55 var(--v2-font);letter-spacing:0}
 .v2-overview{padding-block:64px 72px;scroll-margin-top:10px}
-.v2-browse-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:48px;margin-bottom:32px}
+.v2-browse-heading{margin-bottom:clamp(1.3rem,3vw,2rem)}
 .v2-eyebrow{font:400 11px/1.5 var(--v2-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v2-muted)}
-.v2-browse-heading h2{margin-top:14px;font-size:clamp(34px,4vw,58px);line-height:1.06;letter-spacing:-.045em;font-weight:500}
-.v2-browse-heading>p{max-width:44ch;font-size:16px;line-height:1.65;color:var(--v2-muted)}
-.v2-browse-heading>p a{color:var(--v2-ink);text-decoration:underline;text-underline-offset:4px}
+.v2-browse-heading h2{font-size:clamp(34px,4vw,58px);line-height:1.06;letter-spacing:-.045em;font-weight:500}
 .v2-proof-row{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:30px;align-items:center;padding:26px 0;border-top:1px solid var(--v2-line)}
 .v2-proof-image{display:block;overflow:hidden;background:var(--v2-panel);aspect-ratio:1}
 .v2-proof-image img{width:100%;height:100%;object-fit:cover}
 .v2-proof-row:nth-child(2) .v2-proof-image img{object-fit:contain}
-.v2-proof-copy h3{font-weight:500;font-size:30px;letter-spacing:-.035em;margin:8px 0}
-.v2-proof-copy>p:not(.v2-eyebrow){font-size:15px;line-height:1.5;color:var(--v2-ink)}
-.v2-proof-copy dl{display:grid;gap:5px;margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--v2-muted)}
-.v2-proof-copy dl>div{display:grid;grid-template-columns:65px minmax(0,1fr);gap:12px}
-.v2-proof-copy dt{color:var(--v2-ink)}.v2-proof-copy dd{margin:0}
+.v2-proof-copy h3{font-weight:500;font-size:30px;letter-spacing:-.035em;margin:0 0 .4rem}
+.v2-proof-copy h3 a:hover{color:var(--v2-accent)}
+.v2-proof-copy>p{max-width:48ch;font-size:1rem;line-height:1.58;text-wrap:pretty;color:var(--v2-ink)}
+.v2-proof-copy>.v2-proof-detail{margin-top:.55rem;color:var(--v2-muted);font-size:.9375rem}
 .v2-proof-links{display:grid;gap:8px;align-content:center;font-size:13px}
 .v2-proof-links a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;border-bottom:1px solid var(--v2-line)}
 .v2-proof-links a:hover{color:var(--v2-accent)}
-.v2-proof-links span{color:var(--v2-accent)}
 .v2-browse-all{margin-top:18px}
 .v2-builds{padding-block:36px 48px;border-top:1px solid var(--v2-line);scroll-margin-top:10px}
 .v2-builds-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:26px}
 .v2-builds-heading h2{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
-.v2-builds-heading p{font-size:14px;color:var(--v2-muted)}
 .v2-build-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .v2-build-links>a{display:block;border-top:1px solid var(--v2-line);padding-top:18px}
 .v2-build-links h3{display:flex;justify-content:space-between;gap:14px;margin:12px 0;font-size:21px;font-weight:500;letter-spacing:-.025em}
@@ -114,9 +107,9 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 .v2-build-links p{max-width:37ch;color:var(--v2-muted);font-size:14px;line-height:1.55}
 .v2-build-links>a:hover h3{color:var(--v2-accent)}
 .v2-build-links>a:focus-visible{outline:2px solid var(--v2-accent);outline-offset:6px}
-@media(max-width:700px){.v2-builds-heading{display:block}.v2-builds-heading p{margin-top:12px}.v2-build-links{grid-template-columns:1fr;gap:24px}.v2-build-links p{max-width:48ch}}
-@media(max-width:900px){.v2-hero-credentials{font-size:11px;line-height:1.5;margin-top:14px!important}.v2-proof-row{grid-template-columns:110px minmax(0,1fr);gap:20px}.v2-proof-links{grid-column:2;grid-template-columns:1fr 1fr;gap:20px}}
-@media(max-width:600px){.v2-overview{padding-block:42px 48px}.v2-browse-heading{grid-template-columns:1fr;gap:20px;margin-bottom:26px}.v2-browse-heading h2{font-size:40px}.v2-browse-heading>p{font-size:15px}.v2-proof-row{grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}.v2-proof-copy h3{font-size:26px}.v2-proof-copy dl>div{grid-template-columns:1fr;gap:0}.v2-proof-links{grid-column:1/-1}.v2-hero-credentials{font-size:10px;line-height:1.5}}
+@media(max-width:700px){.v2-build-links{grid-template-columns:1fr;gap:24px}.v2-build-links p{max-width:48ch}}
+@media(max-width:900px){.v2-hero-credentials{margin-top:14px!important}.v2-proof-row{grid-template-columns:110px minmax(0,1fr);gap:20px}.v2-proof-links{grid-column:2;display:flex;flex-wrap:wrap;gap:0 1rem}}
+@media(max-width:600px){.v2-overview{padding-block:42px 48px}.v2-browse-heading h2{font-size:40px}.v2-proof-row{grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}.v2-proof-copy h3{font-size:26px}}
 /* The mobile v2 story keeps an ordinary visible route past the animation. */
 @media(max-width:760px){
  .v2:not(.v3) .v3-aircraft.is-story .v3-aircraft-foot{flex-wrap:nowrap;justify-content:space-between;gap:8px}
@@ -131,8 +124,8 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 .v2-assembly-intro{position:absolute;z-index:3;top:clamp(112px,13svh,150px);left:var(--v2-gutter);right:var(--v2-gutter);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start;gap:clamp(28px,4vw,64px);pointer-events:none;will-change:transform,opacity}
 .v2-assembly-intro h1{display:flex;gap:.22em;font-size:clamp(66px,7.5vw,124px);line-height:.98;letter-spacing:-.065em;font-weight:500;white-space:nowrap;text-transform:none}
 .v2-assembly-intro h1 span{display:block;color:var(--v2-ink)}
-.v2-assembly-summary{max-width:47ch;padding-top:4px}
-.v2-assembly-summary>p{font:400 14px/1.65 var(--v2-mono);color:var(--v2-muted);letter-spacing:-.015em;text-wrap:pretty}
+.v2-assembly-summary{max-width:38ch;padding-top:4px}
+.v2-assembly-summary>p{font:400 clamp(1rem,1.4vw,1.1875rem)/1.55 var(--v2-font);color:var(--v2-ink);text-wrap:pretty}
 .v2-assembly-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px;pointer-events:auto}
 .v2-assembly-actions a{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:44px;padding:9px 0;font-size:14px;line-height:1.4;border-bottom:1px solid var(--v2-line)}
 .v2-assembly-actions a:first-child{border-bottom-color:var(--v2-accent)}
@@ -187,7 +180,6 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 @media(max-width:1100px) and (min-width:901px){
   .v2-assembly-intro{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
   .v2-assembly-intro h1{font-size:7vw}
-  .v2-assembly-summary>p{font-size:13px}
   .v2-assembly-navigation{gap:8px 18px}
   .v2-assembly-choices{gap:16px;width:53%}
 }
@@ -195,7 +187,6 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
   .v2-assembly-intro{top:112px;display:block}
   .v2-assembly-intro h1{font-size:clamp(64px,10.5vw,90px)}
   .v2-assembly-summary{max-width:62ch;margin-top:20px;padding:0}
-  .v2-assembly-summary>p{font-size:14px}
   .v2-assembly-actions{margin-top:10px}
   .v2-assembly-caption{top:auto;bottom:156px;max-width:70%;padding-top:15px}
   .v2-assembly-caption h2{font-size:50px}
@@ -213,7 +204,6 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
   .v2-assembly-intro{top:98px;left:22px;right:22px}
   .v2-assembly-intro h1{font-size:clamp(36px,11.7vw,64px);line-height:1;letter-spacing:-.06em}
   .v2-assembly-summary{margin-top:16px;max-width:46ch}
-  .v2-assembly-summary>p{font-size:13px;line-height:1.6;letter-spacing:-.02em}
   .v2-assembly-actions{gap:8px 24px;margin-top:12px}
   .v2-assembly-actions a{font-size:14px}
   .v2-assembly-caption{bottom:152px;max-width:calc(100% - 44px);padding-top:14px}
@@ -623,7 +613,7 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
   <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
-  <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=studio-2" media="(max-width: 640px)">
+  <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=editorial-copy-1" media="(max-width: 640px)">
 </head>
 <body class="v2 v2-home">
   <a class="v2-skip" href="#main">Skip to content</a>
@@ -643,8 +633,8 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
     <section class="v2-assembly" data-assembly aria-labelledby="hero-title">
       <div class="v2-assembly-sticky">
         <div class="v2-assembly-intro" data-assembly-intro>
-          <div class="v2-hero-identity"><h1 id="hero-title"><span>Andrew</span> <span>Chung</span></h1><p class="v2-hero-credentials"><span class="v2-credentials-full">UNSW Electrical Engineering<br>Electronics Engineer Trainee · Switchmode<br>Avionics &amp; Payload Lead · UNSW Skylabs</span><span class="v2-credentials-compact">UNSW · Switchmode trainee<br>Skylabs avionics &amp; payload lead</span></p></div>
-          <div class="v2-assembly-summary"><p>I build PCBs, firmware and tools for embedded systems, power electronics and avionics.</p><div class="v2-assembly-actions"><a class="v2-hero-overview-link" href="#overview">Quick overview <span aria-hidden="true">↓</span></a><a class="v2-phone-flow-only v2-phone-primary" href="/v2/projects/#collection">Browse projects <span aria-hidden="true">↗</span></a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div>
+          <div class="v2-hero-identity"><h1 id="hero-title"><span>Andrew</span> <span>Chung</span></h1><p class="v2-hero-credentials">Electrical engineering · Sydney</p></div>
+          <div class="v2-assembly-summary"><p>I design circuit boards and write firmware for aircraft, audio players and live transport displays.</p><div class="v2-assembly-actions"><a class="v2-hero-overview-link" href="#overview">Selected work <span aria-hidden="true">↓</span></a><a class="v2-phone-flow-only v2-phone-primary" href="/v2/projects/#collection">Browse projects <span aria-hidden="true">↗</span></a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div>
         </div>
         <div class="v2-assembly-stage">
           <canvas data-assembly-canvas role="img" aria-label="Three electronic projects: the TramTrace light-rail display, the complete Dash device assembly, and a Raspberry Pi microcontroller expansion card."></canvas>
@@ -672,28 +662,28 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
       </div>
     </section>
     <section class="v2-overview v2-shell" id="overview" aria-labelledby="overview-title">
-      <header class="v2-browse-heading"><div><p class="v2-eyebrow">The work, at a glance</p><h2 id="overview-title">Small boards.<br>Working systems.</h2></div><p>I build the board, write the firmware and make the tools to understand it. Start with three projects, or <a href="#demos">look inside the hardware <span aria-hidden="true">↓</span></a>.</p></header>
+      <header class="v2-browse-heading"><h2 id="overview-title">Selected work</h2></header>
       <div class="v2-proof-list">
-        <article class="v2-proof-row" id="skylabs-aircraft"><a class="v2-proof-image" href="/v2/projects/skylabs/" aria-label="Read the Skylabs project"><img src="/assets/images/projects/skylabs-telemetry-hero-960.webp" width="960" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="The assembled Skylabs flight telemetry board"></a><div class="v2-proof-copy" id="skylabs-telemetry"><p class="v2-eyebrow">01 / Avionics &amp; telemetry</p><h3>Skylabs</h3><p>An aircraft-to-ground system, from sensor logging to flight replay.</p><dl><div><dt>My role</dt><dd>Avionics lead · boards, firmware &amp; analysis</dd></div><div><dt>Evidence</dt><dd>Recorded flight, timing diagnostics &amp; a revised logger awaiting flight validation</dd></div></dl></div><div class="v2-proof-links"><a href="/v2/projects/skylabs/">Read the project <span aria-hidden="true">↗</span></a><a href="/shared/projects/skylabs/f110211/">Replay a flight <span aria-hidden="true">↗</span></a><a href="/v2/projects/#skylabs-aircraft">Explore the aircraft <span aria-hidden="true">↗</span></a></div></article>
-        <article class="v2-proof-row" id="work-kiku"><a class="v2-proof-image" href="/v2/projects/kiku/" aria-label="Read the Kiku project"><img src="/assets/images/kiku/hero.webp" width="1400" height="1390" loading="lazy" decoding="async" fetchpriority="low" alt="Kiku pocket player enclosure CAD"></a><div class="v2-proof-copy"><p class="v2-eyebrow">02 / Audio &amp; embedded systems</p><h3>Kiku</h3><p>A pocket audio player with a tactile dial and three listening sources.</p><dl><div><dt>My role</dt><dd>Circuit design · firmware · enclosure</dd></div><div><dt>Stage</dt><dd>Working development hardware · P2 enclosure awaiting a physical fit check</dd></div></dl></div><div class="v2-proof-links"><a href="/v2/projects/kiku/">Read the project <span aria-hidden="true">↗</span></a><a href="/v2/projects/kiku/#simulator">Try the player <span aria-hidden="true">↗</span></a></div></article>
-        <article class="v2-proof-row"><a class="v2-proof-image" href="/v2/projects/tramtrace/" aria-label="Read the TramTrace project"><img src="/assets/images/projects/tramtrace-hero-960.webp" width="960" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="TramTrace light-rail display illuminated on the workbench"></a><div class="v2-proof-copy"><p class="v2-eyebrow">03 / Live data &amp; physical interfaces</p><h3>TramTrace</h3><p>Sydney and Parramatta light rail, made tangible in 116 pixels.</p><dl><div><dt>My role</dt><dd>PCB · firmware · transport-data service</dd></div><div><dt>Evidence</dt><dd>Assembled display · published station-to-pixel mapping tests</dd></div></dl></div><div class="v2-proof-links"><a href="/v2/projects/tramtrace/">Read the project <span aria-hidden="true">↗</span></a><a href="/v2/projects/tramtrace/#explore">Inspect the board <span aria-hidden="true">↗</span></a></div></article>
+        <article class="v2-proof-row" id="skylabs-aircraft"><a class="v2-proof-image" href="/v2/projects/skylabs/" aria-label="Read the Skylabs project"><img src="/assets/images/projects/skylabs-telemetry-hero-960.webp" width="960" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="The assembled Skylabs flight telemetry board"></a><div class="v2-proof-copy" id="skylabs-telemetry"><h3><a href="/v2/projects/skylabs/">Skylabs</a></h3><p>Flight telemetry, from sensors onboard to live data on the ground.</p><p class="v2-proof-detail">I lead avionics and work on the boards, firmware and replay tools. Flight testing of the revised logger is still pending.</p></div><div class="v2-proof-links"><a href="/shared/projects/skylabs/f110211/">Replay a flight</a><a href="/v2/projects/#skylabs-aircraft">Explore the aircraft</a></div></article>
+        <article class="v2-proof-row" id="work-kiku"><a class="v2-proof-image" href="/v2/projects/kiku/" aria-label="Read the Kiku project"><img src="/assets/images/kiku/hero.webp" width="1400" height="1390" loading="lazy" decoding="async" fetchpriority="low" alt="Kiku pocket player enclosure CAD"></a><div class="v2-proof-copy"><h3><a href="/v2/projects/kiku/">Kiku</a></h3><p>A pocket player with a physical dial for SD music, FM radio and Bluetooth audio.</p><p class="v2-proof-detail">The electronics work. I still need to check the fit of the new enclosure.</p></div><div class="v2-proof-links"><a href="/v2/projects/kiku/#simulator">Try the player</a></div></article>
+        <article class="v2-proof-row"><a class="v2-proof-image" href="/v2/projects/tramtrace/" aria-label="Read the TramTrace project"><img src="/assets/images/projects/tramtrace-hero-960.webp" width="960" height="640" loading="lazy" decoding="async" fetchpriority="low" alt="TramTrace light-rail display illuminated on the workbench"></a><div class="v2-proof-copy"><h3><a href="/v2/projects/tramtrace/">TramTrace</a></h3><p>A map of Sydney and Parramatta light rail, lit by 116 LEDs.</p><p class="v2-proof-detail">I built the display and the service that turns live tram positions into light.</p></div><div class="v2-proof-links"><a href="/v2/projects/tramtrace/#explore">Inspect the board</a></div></article>
       </div>
       <a class="v2-text-link v2-browse-all" href="/v2/projects/">Browse all projects <span aria-hidden="true">↗</span></a>
     </section>
     <section class="v2-builds v2-shell" id="demos" aria-labelledby="demos-title">
-      <header class="v2-builds-heading"><h2 id="demos-title">Inside the builds.</h2><p>Inspect the parts and how they fit together.</p></header>
+      <header class="v2-builds-heading"><h2 id="demos-title">Inside the builds</h2></header>
       <div class="v2-build-links">
-        <a href="/v2/projects/dash/#explore"><span class="v2-eyebrow">01 / Dash</span><h3>The complete device <span aria-hidden="true">↗</span></h3><p>Open the enclosure and inspect the board, display and power system.</p></a>
-        <a href="/v2/projects/kiku/#overview"><span class="v2-eyebrow">02 / Kiku</span><h3>Inside the player <span aria-hidden="true">↗</span></h3><p>Explore the enclosure and electronics of the pocket audio player.</p></a>
-        <a href="/v2/projects/skylabs/reflow/"><span class="v2-eyebrow">03 / Skylabs</span><h3>From board to assembly <span aria-hidden="true">↗</span></h3><p>Follow the placement and soldering sequence, built from the source CAD.</p></a>
+        <a href="/v2/projects/dash/#explore"><h3>Dash <span aria-hidden="true">↗</span></h3><p>Open the enclosure to see the board, display and battery.</p></a>
+        <a href="/v2/projects/kiku/#overview"><h3>Kiku <span aria-hidden="true">↗</span></h3><p>See how the controls and electronics fit in the case.</p></a>
+        <a href="/v2/projects/skylabs/reflow/"><h3>Skylabs reflow <span aria-hidden="true">↗</span></h3><p>Follow the components from placement to soldering.</p></a>
       </div>
     </section>
     <section class="v2-work v2-shell v2-selected-work" data-selected-work data-framework-background aria-labelledby="work-title">
-      <div class="v2-gallery-heading" id="work"><h2 id="work-title">A closer look.</h2><a class="v2-text-link" href="/v2/projects/">All projects <span aria-hidden="true">↗</span></a></div>
+      <div class="v2-gallery-heading" id="work"><h2 id="work-title">Laptop hardware</h2><a class="v2-text-link" href="/v2/projects/">All projects <span aria-hidden="true">↗</span></a></div>
       <section class="v2-framework-collection" id="work-framework" data-selected-chapter="0" aria-labelledby="framework-title">
         <header class="v2-selected-heading">
           <h3 id="framework-title">Framework expansion cards</h3>
-          <p>Development tools and extra ports, built for one laptop bay.</p>
+          <p>Four boards built for the Framework laptop’s expansion bay.</p>
         </header>
         <div class="v2-framework-grid" data-framework-collection>
           <a class="v2-framework-card v2-framework-card--esp32" href="/v2/projects/framework-expansion-card/">
@@ -716,9 +706,9 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
       </section>
     </section>
 
-    <section class="v2-engineering-range v2-shell" id="engineering-range" aria-labelledby="engineering-range-title"><header><h2 id="engineering-range-title">Power, measurement and flight.</h2></header><div class="v2-range-grid"><a href="/v2/projects/switch-mode-power-supplies/"><h3>Power electronics <span aria-hidden="true">↗</span></h3><p>Power-supply testing and repair in my trainee engineering role, with documented isolated test hardware.</p></a><a href="/v2/projects/rf-test-board/"><h3>RF measurement <span aria-hidden="true">↗</span></h3><p>Feedlines and filter footprints designed for comparison on a vector network analyser.</p></a><a href="/v2/projects/skylabs/boards/telemetry/"><h3>Flight telemetry <span aria-hidden="true">↗</span></h3><p>Board design, sensor logging and a radio link, with published flight-log diagnostics.</p></a></div><a class="v2-text-link" href="/v2/projects/isolated-glitch-tester/">Explore Isolated Glitch Tester v04</a></section>
-    <section class="v2-about-preview v2-shell" id="about" aria-labelledby="about-title"><h2 id="about-title">About me.</h2><div class="v2-about-copy"><p>I’m an electrical engineering student at UNSW, working in power electronics and leading avionics and payload work at UNSW Skylabs.</p><p>I like building the whole thing: the board, the code, and the tools that make it useful.</p><a class="v2-text-link" href="/v2/about/">More about me <span aria-hidden="true">↗</span></a></div></section>
-    <section class="v2-contact" aria-labelledby="contact-title"><div class="v2-shell"><h2 id="contact-title">Get in touch.</h2><a class="v2-contact-email" href="mailto:andrew.noah.chung@gmail.com">andrew.noah.chung@gmail.com <span aria-hidden="true">↗</span></a></div></section>
+    <section class="v2-engineering-range v2-shell" id="engineering-range" aria-labelledby="engineering-range-title"><header><h2 id="engineering-range-title">More engineering work</h2></header><div class="v2-range-grid"><a href="/v2/projects/switch-mode-power-supplies/"><h3>Power electronics <span aria-hidden="true">↗</span></h3><p>Power-supply testing, repair and isolated test hardware.</p></a><a href="/v2/projects/rf-test-board/"><h3>RF measurement <span aria-hidden="true">↗</span></h3><p>A test board for comparing feedlines and filter footprints on a vector network analyser.</p></a><a href="/v2/projects/skylabs/boards/telemetry/"><h3>Flight telemetry <span aria-hidden="true">↗</span></h3><p>The aircraft board, from sensor acquisition to the radio link.</p></a></div><a class="v2-text-link" href="/v2/projects/isolated-glitch-tester/">Explore Isolated Glitch Tester v04</a></section>
+    <section class="v2-about-preview v2-shell" id="about" aria-labelledby="about-title"><h2 id="about-title">About</h2><div class="v2-about-copy"><p>I study electrical engineering at UNSW and teach in its labs. At Skylabs, I lead avionics and payload work.</p><a class="v2-text-link" href="/v2/about/">Experience and CV <span aria-hidden="true">↗</span></a></div></section>
+    <section class="v2-contact" aria-labelledby="contact-title"><div class="v2-shell"><h2 id="contact-title">Contact</h2><a class="v2-contact-email" href="mailto:andrew.noah.chung@gmail.com">andrew.noah.chung@gmail.com <span aria-hidden="true">↗</span></a></div></section>
   </main>
   <footer class="v2-footer"><div class="v2-shell"><a class="v2-brand" href="/v2/">Andrew Chung</a><div><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV ↗</a></div><p><a href="/v1/">Original portfolio</a><br>© <span data-v2-year>2026</span> Andrew Chung</p></div></footer>
 </body>

@@ -13,3 +13,9 @@ Reviewed December 3, 2026 in Chromium at 390 × 844 CSS pixels with an iPhone vi
 | [Apple MacBook Air](https://www.apple.com/macbook-air/) | A clearly featured object supplies visual emphasis. Not everything borrows the same decorative treatment. | Use the existing Tucson render as atmosphere, not a separate rectangular picture panel. Do not carry over promotional bars, component cards, or Apple branding. |
 
 The result keeps the site's existing Archivo, dark foundation, blue links, and real CAD. No third-party art, new media, animation bundle or font is shipped. The mobile thumbnails and featured scene use existing assets. Desktop and the full-screen optional 3D mode are not redesigned.
+
+## Copy and typography, on desktop as well as mobile
+
+Andrew’s brief for both versions is **elegance**. Borrow the economy of Paco’s headings and Brittany’s quiet work descriptions, not their wording. Let the name, one useful sentence and the hardware make the first impression. Use project names as links, cut section numbering that conveys no information, and keep genuine build or test qualifications in plain sentences. Technical specs, units and meaningful chronology stay where readers need them. Keep Archivo and the existing media; no additional font request or script.
+
+This pass covers both landing pages, both project indexes and About pages, plus the openings of the featured Skylabs and Kiku studies on v2. The original portfolio keeps its light colour scheme and layout; v2 keeps its dark layout and 3D experiences.

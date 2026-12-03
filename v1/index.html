@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://proccyboi.github.io/v1/">
   <link rel="preload" as="image" href="assets/images/projects/skylabs-telemetry-macro-960.webp" media="(max-width: 760px)" type="image/webp">
   <link rel="preload" as="image" href="assets/images/projects/skylabs-telemetry-macro-1920.webp" media="(min-width: 761px)" type="image/webp">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css?v=editorial-copy-1">
   <script src="assets/site.js" defer></script>
   <script type="module" src="assets/site-enhancements.js"></script>
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
     }
   </script>
 </head>
-<body>
+<body class="legacy-editorial">
   <a class="skip-link" href="/v1/#main">Skip to content</a>
 
   <header class="site-header">
@@ -59,11 +59,11 @@
       <div class="home-intro-copy">
         <p class="eyebrow home-kicker">Electrical engineering · Sydney</p>
         <h1 id="home-title"><span>Andrew</span> <span>Chung</span></h1>
-        <p class="home-role">PCBs, embedded systems, and the tools to test them.</p>
-        <p>I design, assemble and bring up hardware for aircraft telemetry, radio and live transport displays. Electrical engineering at UNSW; Electronics Engineer Trainee at Switchmode Power Supplies.</p>
+        <p class="home-role">I build circuit boards and write firmware.</p>
+        <p>My projects include aircraft telemetry, radio and live maps of Sydney’s transport network.</p>
         <div class="home-links">
-          <a class="action-primary" href="projects/">Explore my work <span aria-hidden="true">&nbsp;→</span></a>
-          <a href="about/#contact">Get in touch</a>
+          <a class="action-primary" href="projects/">View projects <span aria-hidden="true">&nbsp;→</span></a>
+          <a href="about/#contact">Contact</a>
         </div>
       </div>
 
@@ -128,21 +128,20 @@
     <section class="home-signal-path" aria-labelledby="signal-path-title" data-signal-path>
       <div class="simple-section-heading signal-path-heading">
         <div>
-          <p class="eyebrow">System comparison</p>
           <h2 id="signal-path-title">Data paths</h2>
         </div>
-        <p>Compare how Skylabs, TramTrace and Metroboard move data from source to output.</p>
+        <p>Three projects, from the first reading to the final display.</p>
       </div>
 
       <div class="signal-path-layout">
         <div class="signal-path-picker" aria-label="Choose a project">
-          <button type="button" aria-pressed="true" data-signal-project="skylabs" data-path-name="Skylabs" data-path-labels="Measure|Process|Transmit|Use" data-path-stages="IMU + GNSS|STM32G474|915 MHz LoRa|Live view + replay" data-path-metric-labels="Radio link|Boards|Flight data" data-path-metric-values="915 MHz|2 PCBs|Live + replay" data-path-summary="One data contract runs from the aircraft sensors to the ground display and post-flight analysis." data-path-href="projects/skylabs/">
+          <button type="button" aria-pressed="true" data-signal-project="skylabs" data-path-name="Skylabs" data-path-labels="Measure|Process|Transmit|Use" data-path-stages="IMU + GNSS|STM32G474|915 MHz LoRa|Live view + replay" data-path-metric-labels="Radio link|Boards|Flight data" data-path-metric-values="915 MHz|2 PCBs|Live + replay" data-path-summary="The aircraft log and the ground station use the same data format for live display and replay." data-path-href="projects/skylabs/">
             <strong>Skylabs</strong><span>Aircraft telemetry</span>
           </button>
-          <button type="button" aria-pressed="false" data-signal-project="tramtrace" data-path-name="TramTrace" data-path-labels="Fetch|Process|Locate|Show" data-path-stages="Live vehicle data|ESP32-WROOM-32E|Route matching|116 RGB pixels" data-path-metric-labels="Network|Pixels|Board" data-path-metric-values="4 lines|116 pixels|207.81 × 94.55 mm" data-path-summary="A live feed becomes a physical network map that can be read from across the room." data-path-href="projects/tramtrace/">
+          <button type="button" aria-pressed="false" data-signal-project="tramtrace" data-path-name="TramTrace" data-path-labels="Fetch|Process|Locate|Show" data-path-stages="Live vehicle data|ESP32-WROOM-32E|Route matching|116 RGB pixels" data-path-metric-labels="Network|Pixels|Board" data-path-metric-values="4 lines|116 pixels|207.81 × 94.55 mm" data-path-summary="Live tram positions light up on a map of the network." data-path-href="projects/tramtrace/">
             <strong>TramTrace</strong><span>Transport display</span>
           </button>
-          <button type="button" aria-pressed="false" data-signal-project="metroboard" data-path-name="Metroboard" data-path-labels="Fetch|Process|Map|Show" data-path-stages="TfNSW GTFS data|ESP32|Sydney rail network|291 LEDs" data-path-metric-labels="Display|Board|Data" data-path-metric-values="291 LEDs|300 × 305.7 mm|Live GTFS" data-path-summary="Real-time rail positions are translated into light on a 300 × 305.7 mm PCB." data-path-href="projects/metroboard/">
+          <button type="button" aria-pressed="false" data-signal-project="metroboard" data-path-name="Metroboard" data-path-labels="Fetch|Process|Map|Show" data-path-stages="TfNSW GTFS data|ESP32|Sydney rail network|291 LEDs" data-path-metric-labels="Display|Board|Data" data-path-metric-values="291 LEDs|300 × 305.7 mm|Live GTFS" data-path-summary="Live train positions light up on a 300 × 305.7 mm circuit board." data-path-href="projects/metroboard/">
             <strong>Metroboard</strong><span>Network indicator</span>
           </button>
         </div>
@@ -164,7 +163,7 @@
             <div><span data-path-metric-label>Flight data</span><strong data-path-metric>Live + replay</strong></div>
           </div>
           <div class="signal-path-foot">
-            <p data-path-summary>One data contract runs from the aircraft sensors to the ground display and post-flight analysis.</p>
+            <p data-path-summary>The aircraft log and the ground station use the same data format for live display and replay.</p>
             <a href="projects/skylabs/" data-path-link>Open Skylabs <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
@@ -172,10 +171,10 @@
     </section>
 
     <section class="home-experience" aria-labelledby="home-experience-title">
-      <div class="simple-section-heading"><h2 id="home-experience-title">At the bench and in the field</h2><a href="about/">Experience &amp; CV →</a></div>
+      <div class="simple-section-heading"><h2 id="home-experience-title">Experience</h2><a href="about/">Experience &amp; CV →</a></div>
       <div class="home-experience-summary">
-        <p><strong>Switchmode Power Supplies</strong>Testing and repairing low- and high-voltage power systems as an Electronics Engineer Trainee. <a href="projects/isolated-glitch-tester/">Explore the Isolated Glitch Tester</a></p>
-        <p><strong>UNSW Skylabs</strong>Leading avionics and payload work across aircraft logging, ground-station hardware and post-flight analysis.</p>
+        <p><strong>Switchmode Power Supplies</strong>Tested and repaired low- and high-voltage power supplies. <a href="projects/isolated-glitch-tester/">Explore the Isolated Glitch Tester</a></p>
+        <p><strong>UNSW Skylabs</strong>Lead avionics and payload work, from the aircraft logger to the ground station and flight replay.</p>
       </div>
     </section>
 
