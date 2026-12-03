@@ -101,11 +101,11 @@
     }
     function show(phase) {
       if (!pane) make();
-      pane.hidden = false;
-      pane.dataset.phase = phase;
+      if (pane.hidden) pane.hidden = false;
+      if (pane.dataset.phase !== phase) pane.dataset.phase = phase;
       if (status.textContent !== messages[phase]) status.textContent = messages[phase];
     }
-    const stop = () => { clearTimeout(timer);timer=undefined;if(pane) pane.hidden=true; };
+    const stop = () => { clearTimeout(timer);timer=undefined;if(pane&&!pane.hidden) pane.hidden=true; };
     function refresh() {
       const [current, phase] = choose(root,kind);
       const isEligible = activePage && isNear && !document.hidden && supported(kind);
@@ -136,9 +136,14 @@
       home:['data-assembly-state','data-assembly-environment','data-assembly-models-installed','data-assembly-first-model','data-assembly-first-submission-model','data-assembly-active','data-assembly-model-state'],
       projects:['data-aircraft-state','data-aircraft-transport-state','data-aircraft-gpu-phase'],
       fleet:['data-fleet-state','data-fleet-load-phase','data-fleet-painted'],
-      hardware:['data-hardware-state','hidden']
+      hardware:['data-hardware-state']
     };
-    new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:attrs[kind],subtree:kind==='home'||kind==='hardware'});
+    const changes = new MutationObserver(refresh);
+    changes.observe(root,{attributes:true,attributeFilter:attrs[kind],subtree:kind==='home'});
+    // Interactive boards retire their poster during their first real draw.
+    // Observe only that node: the status panel must never observe itself.
+    const boardPoster=kind==='hardware'&&root.querySelector('[data-hardware-poster]');
+    if(boardPoster) changes.observe(boardPoster,{attributes:true,attributeFilter:['hidden']});
     document.addEventListener('visibilitychange',refresh);
     reduced.addEventListener?.('change',refresh);
     net?.addEventListener?.('change',refresh);
