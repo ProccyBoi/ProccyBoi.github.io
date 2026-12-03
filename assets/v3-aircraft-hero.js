@@ -24,7 +24,9 @@
   let collectionNavigationPending = Boolean(collection && collectionDestination && !root.contains(collectionDestination));
   let restoringCollectionNavigation = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'), short = matchMedia('(max-height:600px)');
-  const allowed = () => !reduced.matches && !short.matches && !navigator.connection?.saveData;
+  const phone = matchMedia('(max-width: 640px)');
+  const plainPhone = () => phone.matches && !document.documentElement.classList.contains('v2-3d-requested');
+  const allowed = () => !(collection && plainPhone()) && !reduced.matches && !short.matches && !navigator.connection?.saveData;
   const clamp = n => Math.max(0, Math.min(1, n));
   const smooth = n => { const p = clamp(n); return p * p * (3 - 2 * p); };
   const scripts = window.V2HeroScripts ||= new Map();
@@ -864,6 +866,7 @@
     else addEventListener('load', restoreCollectionNavigation, { once: true });
     addEventListener('pageshow', restoreCollectionNavigation);
   }
+  phone.addEventListener?.('change', preference);
   reduced.addEventListener('change', preference); short.addEventListener('change', preference); navigator.connection?.addEventListener?.('change', preference);
   canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); fail(new Error('WebGL context unavailable')); });
   start();

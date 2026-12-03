@@ -85,7 +85,9 @@
     prefetch().catch(() => {});
     loadRequestedModel?.(index);
   };
-  const motionAllowed = () => !reduced.matches && !compact.matches && !navigator.connection?.saveData;
+  const phone = matchMedia('(max-width: 640px)');
+  const plainPhone = () => phone.matches && !document.documentElement.classList.contains('v2-3d-requested');
+  const motionAllowed = () => !plainPhone() && !reduced.matches && !compact.matches && !navigator.connection?.saveData;
   const setSceneControls = enabled => {
     if (choices) choices.hidden = !enabled;
     selectors.forEach(button => { button.disabled = !enabled; });
@@ -618,6 +620,7 @@
     else initialize();
   };
   reduced.addEventListener('change',syncMotionMode);
+  phone.addEventListener?.('change', syncMotionMode);
   compact.addEventListener('change',syncMotionMode);
   navigator.connection?.addEventListener?.('change',syncMotionMode);
   canvas.addEventListener('webglcontextlost',event=>{

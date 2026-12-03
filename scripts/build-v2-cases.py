@@ -613,7 +613,7 @@ def projects_aircraft_header():
         </div>
         <div class="v3-aircraft-copy" data-aircraft-copy>
           <article id="skylabs-aircraft" data-aircraft-chapter="0"><h1 id="projects-title">Projects</h1><p>PCBs, embedded systems and robotics.</p><p class="v3-intro-line">Featured build / UNSW Skylabs</p><a class="v3-link v2-collection-jump" href="/v2/projects/#collection">Browse all 17 projects <span aria-hidden="true">↓</span></a></article>
-          <article id="skylabs-telemetry" data-aircraft-chapter="1"><h2>Inside Skylabs.</h2><p>Navigation, sensing and a radio link to the ground, on a 73 × 57 mm board.</p><div class="v2-aircraft-actions"><a class="v3-link" href="/v2/projects/skylabs/boards/telemetry/">Explore the board <span aria-hidden="true">↗</span></a></div></article>
+          <article id="skylabs-telemetry" data-aircraft-chapter="1"><h2>Inside Skylabs.</h2><p>Navigation, sensing and a radio link to the ground, on a 73 × 57 mm board.</p><div class="v2-aircraft-actions"><a class="v3-link" href="/v2/projects/skylabs/boards/telemetry/">Explore the board <span aria-hidden="true">↗</span></a><a class="v2-phone-flow-only v2-phone-opt-in" href="/v2/projects/?view=3d">Watch 3D flight <span aria-hidden="true">↗</span></a></div></article>
         </div>
         <button class="v3-aircraft-skip" data-aircraft-skip type="button" hidden>Skip landing <span aria-hidden="true">↘</span></button>
         <div class="v3-aircraft-foot">
@@ -717,8 +717,11 @@ def make_index():
     source = source.replace('class="skip-link" href="/v2/projects/#main"', 'class="skip-link" href="/v2/projects/#collection"')
     source = source.replace('</head>', '''<link rel="stylesheet" href="/assets/aircraft-story.css?v=relief-20261120a">
   <script src="/assets/v2-scroll-smoothing.js?v=20261011" defer></script>
-  <script src="/assets/v3-aircraft-hero.js?v=relief-20261120a" defer></script>
+  <script src="/assets/v3-aircraft-hero.js?v=phone-flow-1" defer></script>
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
+  <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
+  <style>.v2 .v2-phone-flow-only{display:none}</style>
+  <link rel="stylesheet" href="/assets/v2-phone-flow.css" media="(max-width: 640px)">
 </head>''')
     return '\n'.join(line.rstrip() for line in source.splitlines()) + '\n'
 

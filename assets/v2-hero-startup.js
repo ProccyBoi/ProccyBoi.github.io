@@ -3,7 +3,9 @@
   'use strict';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-height: 620px), (max-width: 900px) and (max-height: 700px)');
-  const allowed = () => !reduced.matches && !compact.matches && !navigator.connection?.saveData;
+  const phone = matchMedia('(max-width: 640px)');
+  const plainPhone = () => phone.matches && !document.documentElement.classList.contains('v2-3d-requested');
+  const allowed = () => !plainPhone() && !reduced.matches && !compact.matches && !navigator.connection?.saveData;
   const models = Object.freeze(['tramtrace', 'dash', 'pi']);
   // Generated with the loader's exact source pack fingerprints.
   const packRevisions = Object.freeze({"tramtrace":"5466a5040ff8","dash":"40b4955b9a1f","pi":"19949162fef2","telemetry":"b63e3029ff92"});
@@ -87,6 +89,7 @@
   addEventListener('hashchange', () => requestAnimationFrame(afterNavigation));
   document.addEventListener('visibilitychange', prepare);
   reduced.addEventListener?.('change', prepare);
+  phone.addEventListener?.('change', prepare);
   compact.addEventListener?.('change', prepare);
   navigator.connection?.addEventListener?.('change', prepare);
   if ('IntersectionObserver' in window) {

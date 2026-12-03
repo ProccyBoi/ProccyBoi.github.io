@@ -18,7 +18,7 @@
   <link rel="preload" href="/assets/images/v2/tramtrace-cad.webp?v=product-20261007" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="/assets/images/v2/hardware/dash.webp" as="image" type="image/webp">
   <link rel="preload" href="/assets/images/v2/framework-pi-cad.webp?v=product-20261007" as="image" type="image/webp">
-<script src="/assets/v2-hero-startup.js?v=flat-20261120" defer></script>
+<script src="/assets/v2-hero-startup.js?v=phone-flow-1" defer></script>
   <!-- Generated homepage styles: scripts/build-v2-home-styles.py -->
 <style data-v2-home-styles>
 /* Source: assets/v2.css */
@@ -615,12 +615,15 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
 
 
   <script src="/assets/v2.js?v=controls-20261014" defer></script>
-  <script src="/assets/v2-assembly.js?v=scene-1" defer></script>
+  <script src="/assets/v2-assembly.js?v=phone-flow-1" defer></script>
   <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
-  <script src="/assets/v2-selected-work.js?v=speed-20261029" defer></script>
+  <script src="/assets/v2-selected-work.js?v=phone-flow-1" defer></script>
   <script src="/assets/v2-scroll-smoothing.js?v=20261011" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=phone-20261203">
 <script src="/assets/v2-wayfinder.js?v=phone-20261203" defer></script>
+  <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
+  <style>.v2 .v2-phone-flow-only{display:none}</style>
+  <link rel="stylesheet" href="/assets/v2-phone-flow.css" media="(max-width: 640px)">
 </head>
 <body class="v2 v2-home">
   <a class="v2-skip" href="#main">Skip to content</a>
@@ -641,7 +644,7 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
       <div class="v2-assembly-sticky">
         <div class="v2-assembly-intro" data-assembly-intro>
           <div class="v2-hero-identity"><h1 id="hero-title"><span>Andrew</span> <span>Chung</span></h1><p class="v2-hero-credentials"><span class="v2-credentials-full">UNSW Electrical Engineering<br>Electronics Engineer Trainee · Switchmode<br>Avionics &amp; Payload Lead · UNSW Skylabs</span><span class="v2-credentials-compact">UNSW · Switchmode trainee<br>Skylabs avionics &amp; payload lead</span></p></div>
-          <div class="v2-assembly-summary"><p>I build PCBs, firmware and tools for embedded systems, power electronics and avionics.</p><div class="v2-assembly-actions"><a href="#overview">Quick overview <span aria-hidden="true">↓</span></a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div>
+          <div class="v2-assembly-summary"><p>I build PCBs, firmware and tools for embedded systems, power electronics and avionics.</p><div class="v2-assembly-actions"><a class="v2-hero-overview-link" href="#overview">Quick overview <span aria-hidden="true">↓</span></a><a class="v2-phone-flow-only v2-phone-primary" href="/v2/projects/#collection">Browse projects <span aria-hidden="true">↗</span></a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div>
         </div>
         <div class="v2-assembly-stage">
           <canvas data-assembly-canvas role="img" aria-label="Three electronic projects: the TramTrace light-rail display, the complete Dash device assembly, and a Raspberry Pi microcontroller expansion card."></canvas>
@@ -651,6 +654,7 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
             <img class="assembly-poster-pi" src="/assets/images/v2/framework-pi-cad.webp?v=product-20261007" width="1600" height="1200" alt="Raspberry Pi RP2354B expansion card with housing and mounting screws">
           </div>
         </div>
+        <a class="v2-phone-flow-only v2-phone-opt-in v2-phone-home-3d" href="/v2/?view=3d">View 3D showcase <span aria-hidden="true">↗</span></a>
         <div class="v2-assembly-caption" data-assembly-caption aria-hidden="true">
           <h2 data-assembly-title>TramTrace</h2>
           <p data-assembly-description>116 pixels following Sydney’s light-rail network.</p>
