@@ -206,7 +206,8 @@ def main() -> int:
         if target is None:
             return
         path, fragment, url_path = target
-        if navigation and not (url_path.startswith("/v2/") or url_path == "/v2" or url_path.startswith(SHARED_PREFIXES)):
+        archive_link = owner == ROOT / "v2/index.html" and url_path == "/v1/"
+        if navigation and not (archive_link or url_path.startswith("/v2/") or url_path == "/v2" or url_path.startswith(SHARED_PREFIXES)):
             # Standalone file downloads are resources; HTML routes belong in v2.
             if path.suffix.lower() in {".html", ".htm", ""}:
                 error(owner, f"navigation leaves /v2 for original site: {raw}", line)

@@ -10,7 +10,8 @@ Personal portfolio and public project archive published at:
 
 ## Main routes
 
-- `/` — hardware-led portfolio with selected builds, interactive data paths and a concise engineering introduction
+- `/` — opens the current portfolio at `/v2/`
+- `/v1/` — the original homepage, with existing unversioned project, about, booking and shared-file links preserved
 - `/about/` — profile, experience, education, tools and public CV
 - `/book/` — live free/busy booking page for 15–60 minute online or in-person meetings
 - `/projects/` — complete project index, including browser-based engineering tools
