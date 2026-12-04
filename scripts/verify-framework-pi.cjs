@@ -72,7 +72,7 @@ const pickPoint = (page, ref) => page.evaluate(ref => {
     const errors = [], requests = []; page.on('pageerror', e => errors.push(e.message)); page.on('request', r => { if (/\/assets\/models\/(?:framework-pi|framework-mechanics)\/.*\.(glb|stl)(?:\?|$)/.test(r.url())) requests.push(r.url()); });
     await page.goto(url); await page.locator('[data-pi-stage]').scrollIntoViewIfNeeded(); await ready(page); await settle(page);
     assert.equal(requests.length, 4); assert.equal((await state(page)).piComponents, '35'); assert.equal((await state(page)).piPickables, '37');
-    assert.equal(await page.locator(`${root} button:visible`).count(), 1, 'One normal assembly action');
+    assert.equal(await page.locator(`${root} button:not([data-board-command]):visible`).count(), 1, 'One normal assembly action');
     assert.equal(await page.locator('[data-pi-explode]').innerText(), 'Disassemble');
     const original = await poses(page); assert.equal(Object.keys(original).length, 37);
     const mechanical = await page.evaluate(() => {

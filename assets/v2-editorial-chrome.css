@@ -1,0 +1,47 @@
+/* Quiet chrome shared by the editorial preview. Keep reading rails out of the content. */
+.v2 :is(.v2-header,.v2-footer){border:0}
+.v2 .v2-footer>.v2-shell{gap:.45rem 1.5rem}
+.v2 .v2-footer :is(.v2-brand,.v2-footer-name){font-size:1rem}
+.v2 .v2-footer>.v2-shell>div{flex-wrap:wrap;gap:0 1.15rem;font-size:.86rem}
+.v2 .v2-footer a{display:inline-flex;align-items:center;min-height:44px}
+.v2 .v2-footer>.v2-shell>p{font:400 .77rem/1.6 var(--v2-font)}
+.v2 .v2-footer a:hover{text-decoration:underline;text-underline-offset:.25em}
+.v2-home .v2-about-preview{border:0;padding-block:clamp(3rem,7.5vw,7rem)}
+.v2-home .v2-about-copy .v2-text-link{min-height:44px;border:0;font-size:.96rem;margin-top:1rem}
+.v2-home .v2-about-copy .v2-text-link:hover{text-decoration:underline;text-underline-offset:.25em}
+.v2-home .v2-contact{width:min(1520px,calc(100% - 2*var(--v2-gutter)));margin:auto;background:#20211f;border:0;border-radius:clamp(1rem,2.2vw,1.65rem);padding:clamp(1.4rem,4vw,3.65rem)}
+.v2-home .v2-contact .v2-shell{width:100%;align-items:baseline;gap:.7rem 2rem}
+.v2-home .v2-contact h2{font-size:clamp(2.4rem,5.7vw,5rem)}
+.v2-home .v2-contact-email{border:0;padding:.6rem 0;min-height:44px;overflow-wrap:anywhere}
+.v2-home .v2-contact-email:hover{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:640px){.v2-home .v2-contact .v2-shell{align-items:start}.v2 .v2-footer>.v2-shell>div{gap:0 .9rem}}
+
+/* Warm-neutral ink lets PCB solder mask, photography, and materials carry colour.
+   Bright cyan is no longer the default focus/selection/scene-progress language. */
+body.v2:not(.v3):not(.v4):not(.v5):not(.v3-product){
+  --v2-accent:#d7d0bf;--v2-copper:#d7d0bf;--v2-on-accent:#201e19;--v2-editorial-radius:clamp(.875rem,2vw,1.65rem);
+}
+body.v2:not(.v3):not(.v4):not(.v5) :is(a,button){-webkit-tap-highlight-color:#d7d0bf2b}
+html[data-v2-way]:has(>body.v2:not(.v3)){--way-blue:#d7d0bf}
+.v2 :is(.v2-header,.v2-case-nav,.v2-footer){border:0}
+.v2 .v2-reading-progress{opacity:.58}
+.v2 .v2-assembly-navigation .v2-assembly-explore:hover,
+.v2 .v2-assembly-choices button[aria-pressed=true]{background:#d7d0bf22;color:#eee9dc}
+.v2 :is(.v2-nav,.v2-waybar,.v2-way-sheet) :is(a,button)[aria-current]{color:var(--v2-accent)}
+.v2 :is(.v2-footer,.v2-nav) a [aria-hidden=true]{display:none}
+.v2 .v2-assembly-actions :is(.v2-phone-primary,a:first-child){color:var(--v2-accent)}
+.v2-collection .v2-collection-categories a[aria-current],
+.v2-collection .v2-collection-jump,
+:root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran] .v3-aircraft-copy .v2-collection-jump{color:var(--v2-accent)}
+.v2-about :is(.home-links,.contact-actions) :is(a,button):focus-visible{outline-color:var(--v2-accent)}
+@media(hover:hover){.v2-about :is(.home-links a:first-child,.contact-actions a.button-primary):hover{background:#d7d0bf}}
+.v2-case :is(.project-hero-media,.project-gallery :is(picture,img)){border-radius:var(--v2-editorial-radius)}
+.v2-case .project-summary{border-block:0}
+.v2-case .project-hero-copy>div>p:not(.eyebrow){border-top:0;padding-top:0}
+.v2-case .project-hero-actions{gap:.5rem}
+.v2-case .project-hero-actions a{padding-inline:.9rem;border:0;border-radius:100vw;background:#252621;color:#eeece3}
+.v2-case .project-hero-actions a:hover{background:#34342e;color:#fff}
+.v2-case .project-hero-actions a>span[aria-hidden=true]{display:none}
+.v2-case .v2-continue>div{border:0;gap:clamp(1rem,3vw,2.5rem)}
+.v2-case .v2-continue>div a,.v2-case .v2-continue>div a+a{border:0;border-radius:var(--v2-editorial-radius);background:#20211e;padding:clamp(1rem,3vw,2.4rem)}
+.v2-case .v2-continue>div a:hover{background:#2b2b27}

@@ -32,7 +32,7 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = simplified ? 1 : 1.05;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 300);
@@ -43,10 +43,10 @@
   const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(-24, 40, 30);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0x8cc8ff, 0.85);
+  const fill = new THREE.DirectionalLight(simplified ? 0xe3eced : 0x8cc8ff, simplified ? 0.65 : 0.85);
   fill.position.set(30, 16, -36);
   scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffc58f, 0.7);
+  const rim = new THREE.DirectionalLight(simplified ? 0xfff0df : 0xffc58f, simplified ? 0.5 : 0.7);
   rim.position.set(-30, 6, -20);
   scene.add(rim);
 
@@ -825,11 +825,13 @@
   stage.addEventListener('pointerleave', event => { if(event.pointerType!=='touch'&&!pointers.size)clearPart(); });
 
   stage.addEventListener('wheel', (event) => {
+    if (simplified && document.activeElement !== stage) return;
     event.preventDefault();
     targetDistance = limitZoom(targetDistance + event.deltaY * 0.035);
   }, { passive: false });
 
   stage.addEventListener('keydown', (event) => {
+    if (simplified && event.key === 'Home') { event.preventDefault(); setPreset('iso'); return; }
     let handled = true;
     if (event.key === 'ArrowLeft') targetYaw += 0.12;
     else if (event.key === 'ArrowRight') targetYaw -= 0.12;

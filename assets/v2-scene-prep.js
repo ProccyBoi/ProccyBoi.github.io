@@ -19,15 +19,18 @@
 [data-v2-scene-prep]{--prep-inset:clamp(22px,4vw,56px);position:absolute;z-index:2;right:var(--prep-inset);bottom:5.5rem;width:28px;height:28px;pointer-events:none}
 [data-v2-scene-prep][hidden]{display:none!important}
 [data-v2-scene-prep]::before{content:"";position:absolute;inset:0;box-sizing:border-box;border:2px solid #e6efff55;border-top-color:#edf4ff;border-radius:50%;filter:drop-shadow(0 1px 1px #000a);animation:v2-prep-spin .85s linear infinite}
+[data-v2-scene-prep="home"]{z-index:6;left:50%;right:auto;bottom:5.35rem;transform:translateX(-50%);width:auto;height:auto;min-height:38px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#20211ef5;border:1px solid #d7d0bf4d;border-radius:999px;color:#f4f8ff;font-size:.875rem;line-height:1.35;white-space:nowrap}
+[data-v2-scene-prep="home"]::before{position:static;inset:auto;width:18px;height:18px;flex:none;border-color:#d7d0bf5e;border-top-color:#f1ecdf}
 [data-v2-scene-prep="projects"]{bottom:6rem}
 [data-v2-scene-prep="fleet"],[data-v2-scene-prep="hardware"]{top:1.25rem;bottom:auto;right:1.25rem}
 @keyframes v2-prep-spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){[data-v2-scene-prep="home"]{bottom:7.8rem}}
 @media(max-width:760px){
  [data-v2-scene-prep]{width:26px;height:26px}
- [data-v2-scene-prep="home"]{bottom:8.5rem}
+ [data-v2-scene-prep="home"]{top:calc(env(safe-area-inset-top) + .75rem);bottom:auto;width:auto}
+ :root:not(.v2-home-quiet) [data-v2-scene-prep="home"]{top:calc(env(safe-area-inset-top) + 4.15rem)}
  [data-v2-scene-prep="projects"]{bottom:7.1rem}
 }
-@media(max-width:350px){[data-v2-scene-prep="home"]{bottom:9.4rem}}
 @media(prefers-reduced-motion:reduce),print{[data-v2-scene-prep]{display:none!important}}
 @media(forced-colors:active){[data-v2-scene-prep]::before{forced-color-adjust:none;border-color:GrayText;border-top-color:CanvasText;filter:none}}
 `;
@@ -81,6 +84,7 @@
       pane.dataset.v2ScenePrep = kind;
       pane.hidden = true;
       pane.setAttribute('aria-hidden','true');
+      if (kind === 'home') pane.textContent = 'Loading 3D showcase';
       stage.append(pane);
     }
     function show(phase) {

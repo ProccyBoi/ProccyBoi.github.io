@@ -1,0 +1,100 @@
+/* Projects reads as an editorial index: ink, restrained warmth and real imagery. */
+body.v2.v2-collection-editorial:not(.v3-product){
+  --v2-accent:#d7d0bf;
+  --v2-copper:var(--v2-accent);
+  --v2-on-accent:#191d17;
+  --collection-paper:#efede4;
+  --collection-dim:#b6b3a8;
+  --collection-surface:#22231f;
+  --collection-radius:clamp(13px,1.55vw,24px);
+}
+.v2-collection-editorial .v2-projects-aircraft{--v2-bg:#141412}
+.v2-collection-editorial .v2-projects-aircraft :is(.v3-link,.v3-aircraft-skip,.v3-story-skip,.v3-story-nav a){border:0;text-decoration:none}
+.v2-collection-editorial .v2-projects-aircraft :is(.v3-link,.v3-aircraft-skip,.v3-story-skip,.v3-story-nav a):hover{text-decoration:underline;text-underline-offset:.24em}
+.v2-collection-editorial .v2-projects-aircraft .v2-collection-jump{padding:.58rem .88rem;background:#151815bc;border-radius:999px;min-height:44px}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-skip{background:#151815bf;border-radius:999px;padding-inline:.82rem}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy h2{max-width:13ch;font-size:clamp(2.2rem,5.5vw,4.7rem);line-height:1.04;letter-spacing:-.045em}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy article:not(:first-child) .v3-link{margin-top:.45rem;min-height:44px}
+.v2-collection-editorial .v2-projects-aircraft:not(.is-story) .v3-aircraft-foot{display:none}
+.v2-collection-editorial .v2-projects-aircraft.is-story .v3-aircraft-foot{bottom:22px}
+.v2-collection-editorial .v2-projects-aircraft.is-story:has([data-aircraft-chapter="0"].is-current) .v3-story-skip{display:none}
+.v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav{gap:.15rem;background:#141714c4;padding-inline:.25rem;border-radius:999px;width:max-content}
+.v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav a{font-size:.82rem;color:#eeeee5;padding:.66rem .75rem;border-radius:999px;min-height:44px}
+.v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav a[aria-current]{background:#e9ebe526;color:#fff}
+.v2-collection-editorial .v2-projects-aircraft.is-story .v3-aircraft-progress{height:2px;width:68px;left:50%;right:auto;bottom:12px;transform:translateX(-50%);background:#f3f1e740;border-radius:99px;overflow:hidden}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-progress span{background:#d7d0bf}
+.v2-collection-editorial .v2-collection-controls{border:0;background:var(--v2-bg)}
+.v2-collection-editorial .v2-collection-controls > .shell{gap:1rem 1.5rem;padding-block:1rem}
+.v2-collection-editorial .v2-collection-categories{gap:.16rem;align-items:center;flex-wrap:wrap;overflow:visible}
+.v2-collection-editorial .v2-collection-categories a{border:0;border-radius:999px;min-height:44px;padding:.55rem .9rem;color:var(--collection-dim);font:500 .89rem/1.2 var(--sans);text-decoration:none}
+.v2-collection-editorial .v2-collection-categories a[aria-current]{background:var(--collection-surface);color:var(--collection-paper)}
+.v2-collection-editorial .v2-collection-categories a:hover{color:var(--collection-paper)}
+.v2-collection-editorial .v2-collection-categories span{display:none}
+.v2-collection-editorial .v2-project-search{gap:.6rem}
+.v2-collection-editorial .v2-project-search input{background:var(--collection-surface);border:0;border-radius:999px;min-height:44px;padding:.65rem .95rem;font:400 1rem/1.4 var(--sans);color:var(--collection-paper);width:clamp(11rem,18vw,18rem)}
+.v2-collection-editorial .v2-project-search button{font:500 .87rem/1.2 var(--sans);border:0;padding-inline:.25rem}
+.v2-collection-editorial .v2-search-status{margin-top:.3rem;color:var(--collection-dim)}
+.v2-collection-editorial :is(.project-index-section,.project-index-subsection,.project-list){border:0}
+.v2-collection-editorial :is(#hardware,#archive,#robotics,#demos){scroll-margin-top:calc(var(--header-height) + 1rem)}
+.v2-collection-editorial .project-index-section{padding-block:clamp(2.2rem,5.2vw,5rem) 1rem}
+.v2-collection-editorial .project-index-section:last-child{padding-bottom:clamp(3rem,7vw,6rem)}
+.v2-collection-editorial .index-section-heading{padding:0;border:0;margin:0 0 clamp(1rem,2.4vw,2.25rem)}
+.v2-collection-editorial .index-section-heading h2{font-size:clamp(2.1rem,4.4vw,4.4rem);font-weight:450;letter-spacing:-.06em}
+.v2-collection-editorial .project-catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.7rem,4vw,4rem) clamp(1.35rem,3vw,3.2rem)}
+.v2-collection-editorial .catalog-card{padding:0;border:0}
+.v2-collection-editorial .catalog-card-copy{display:block;padding:0}
+.v2-collection-editorial .catalog-card-copy h3{font-size:clamp(1.22rem,2.5vw,2rem);font-weight:500;letter-spacing:-.038em;line-height:1.14;margin:0 0 .4rem;text-wrap:balance}
+.v2-collection-editorial .catalog-card-copy p{max-width:37ch;font-size:.96rem;line-height:1.48;color:var(--collection-dim)}
+.v2-collection-editorial .catalog-card-media{aspect-ratio:1.57;border-radius:var(--collection-radius);background:#181a17}
+.v2-collection-editorial .catalog-card-media + .catalog-card-copy{margin-top:clamp(.68rem,1.35vw,1.15rem)}
+.v2-collection-editorial .catalog-card-media picture{display:block;width:100%;height:100%}
+.v2-collection-editorial .catalog-card-media img{width:100%;height:100%;object-fit:contain;opacity:1}
+.v2-collection-editorial .catalog-card-media.v2-editorial-kiku{background:#141412}
+.v2-collection-editorial .catalog-card-media.v2-editorial-photo img{object-fit:cover}
+.v2-collection-editorial .catalog-card:is(:hover,:focus-visible) h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;color:var(--collection-paper)}
+.v2-collection-editorial .v2-featured-card:not([hidden]),.v2-collection-editorial .v2-robotics-card:not([hidden]){
+  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.8fr);align-items:center;gap:clamp(1rem,4vw,4.6rem)
+}
+.v2-collection-editorial :is(.v2-featured-card,.v2-robotics-card) .catalog-card-media{aspect-ratio:1.81}
+.v2-collection-editorial :is(.v2-featured-card,.v2-robotics-card) .catalog-card-copy{margin:0}
+.v2-collection-editorial :is(.v2-featured-card,.v2-robotics-card) .catalog-card-copy h3{font-size:clamp(2rem,4.4vw,4.1rem);letter-spacing:-.055em}
+.v2-collection-editorial .catalog-card-copy>.v2-featured-label{display:block;width:auto;height:auto;margin-top:0;white-space:nowrap;font:500 .86rem/1.2 var(--sans);color:var(--collection-dim);margin-bottom:.72rem}
+.v2-collection-editorial .v2-project-family{min-width:0}
+.v2-collection-editorial .v2-project-subentry{display:inline-flex;align-items:center;gap:.5rem;margin-top:.28rem;min-height:44px;padding-inline:0;color:var(--v2-accent);font-size:.88rem;text-decoration:underline;text-underline-offset:.25em}
+.v2-collection-editorial .v2-project-subentry::before{content:"";display:block;width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.7}
+.v2-collection-editorial .v2-project-subentry:hover{color:var(--collection-paper)}
+.v2-collection-editorial .project-list.v2-related-tool{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.72rem 1rem;margin:0}
+.v2-collection-editorial .project-list-row{display:block;border:0;padding:1rem 1.15rem;border-radius:var(--collection-radius);background:var(--collection-surface)}
+.v2-collection-editorial .project-list-row h3{font-size:clamp(1.1rem,1.85vw,1.42rem);font-weight:500;line-height:1.2;letter-spacing:-.025em;margin-bottom:.27rem}
+.v2-collection-editorial .project-list-row p{font-size:.91rem;line-height:1.45;color:var(--collection-dim)}
+.v2-collection-editorial .project-list-row:is(:hover,:focus-visible){background:#2c2e28}
+.v2-collection-editorial :is(a,button,input):focus-visible{outline-color:var(--v2-accent)}
+@media(max-width:900px){
+  .v2-collection-editorial .project-catalog,.v2-collection-editorial .project-list.v2-related-tool{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .v2-collection-editorial.v2-collection .v2-collection-controls>.shell{display:grid;gap:.28rem;padding-block:.8rem 0}
+  .v2-collection-editorial.v2-collection .v2-collection-categories{gap:.06rem}
+  .v2-collection-editorial.v2-collection .v2-collection-categories a{font-size:.84rem;padding-inline:clamp(.49rem,1.75vw,.68rem);border-radius:999px;border:0}
+  .v2-collection-editorial.v2-collection .v2-collection-categories a[aria-current]{background:var(--collection-surface);color:var(--collection-paper);text-decoration:none}
+  .v2-collection-editorial.v2-collection .v2-project-search:not([hidden]){margin:.28rem 0 0}
+  .v2-collection-editorial.v2-collection .v2-project-search input{border:0;border-radius:999px;background:var(--collection-surface);padding-inline:.85rem;width:100%;min-width:0}
+  .v2-collection-editorial .project-catalog{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+  .v2-collection-editorial.v2-collection .project-catalog .catalog-card:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,36%);gap:.7rem;align-items:center}
+  .v2-collection-editorial.v2-collection .project-catalog .catalog-card-media,.v2-collection-editorial.v2-collection .project-catalog .catalog-card.wide .catalog-card-media{grid-column:2;grid-row:1;aspect-ratio:1.32;mask-image:none}
+  .v2-collection-editorial.v2-collection .project-catalog .catalog-card-copy{grid-column:1;grid-row:1;padding:0;margin:0}
+  .v2-collection-editorial.v2-collection .project-catalog .catalog-card-copy h3{font-size:clamp(1.19rem,5vw,1.56rem);margin-bottom:.28rem}
+  .v2-collection-editorial.v2-collection .project-catalog :is(.v2-featured-card,.v2-robotics-card):not([hidden]){grid-template-columns:minmax(0,1fr);gap:.8rem;margin-bottom:.65rem}
+  .v2-collection-editorial.v2-collection .project-catalog :is(.v2-featured-card,.v2-robotics-card) .catalog-card-media{grid-column:1;grid-row:1;aspect-ratio:1.65}
+  .v2-collection-editorial.v2-collection .project-catalog :is(.v2-featured-card,.v2-robotics-card) .catalog-card-copy{grid-column:1;grid-row:2}
+  .v2-collection-editorial.v2-collection .project-catalog :is(.v2-featured-card,.v2-robotics-card) .catalog-card-copy h3{font-size:clamp(1.75rem,7.2vw,2.55rem)}
+  .v2-collection-editorial .v2-featured-label{font-size:.81rem;margin-bottom:.3rem}
+  .v2-collection-editorial .project-list.v2-related-tool{grid-template-columns:minmax(0,1fr);gap:.58rem}
+  .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy h1{font-size:clamp(3.25rem,15vw,4.8rem)}
+  .v2-collection-editorial .v2-projects-aircraft.is-story .v3-aircraft-foot{gap:.22rem;flex-wrap:wrap}
+  .v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-skip{font-size:.79rem}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .v2-collection-editorial .catalog-card-media img{transition:scale .42s cubic-bezier(.2,.7,.25,1)}
+  .v2-collection-editorial .catalog-card:hover .catalog-card-media img{scale:1.03}
+}

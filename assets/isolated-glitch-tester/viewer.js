@@ -34,10 +34,10 @@ function viewerMarkup(bench) {
         <button type="button" data-view="front" aria-label="Show front of PCB" aria-pressed="false">Front</button>
         <button type="button" data-view="back" aria-label="Show back of PCB" aria-pressed="false">Back</button>
       </div>
-      <div class="mct-viewer__zoom" role="group" aria-label="Zoom and reset">
+      <div class="mct-viewer__zoom" role="group" aria-label="Camera controls">
         <button type="button" data-view="out" aria-label="Zoom out">−</button>
         <button type="button" data-view="in" aria-label="Zoom in">+</button>
-        <button type="button" data-view="reset" aria-label="Reset 3D view">Reset</button>
+        <button type="button" data-view="reset" aria-label="Reset view">Reset view</button>
       </div>
     </div>
     <div class="mct-viewer__parts" role="region" aria-label="PCB components">

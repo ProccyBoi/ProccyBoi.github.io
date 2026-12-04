@@ -25,6 +25,10 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
         const menu = bar.getByRole('button', {name: 'Menu', exact: true});
         const assertFits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
         assert.equal(await assertFits(), true, `Home fits at ${width}px`);
+        await page.locator('.v2-waybar').waitFor({state:'attached'});
+        assert.equal(await page.locator('.v2-waybar').isVisible(), false, 'Opening stays quiet before scrolling');
+        await page.evaluate(() => window.scrollTo(0, 95));
+        await bar.waitFor();
         assert.equal(await bar.getByRole('link', {name: 'Home'}).getAttribute('aria-current'), 'page');
         for (const label of ['Home', 'Projects', 'Menu']) {
           const rect = await bar.getByRole(label === 'Menu' ? 'button' : 'link', {name: label, exact: true}).boundingBox();
@@ -49,7 +53,7 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
         assert.equal(await assertFits(), true, `Projects fits at ${width}px`);
         assert.equal(await page.locator('#collection').evaluate(el => getComputedStyle(el).position), 'relative');
         const tabs = page.getByRole('navigation', {name: 'Project categories'});
-        assert.equal(await tabs.getByRole('link').count(), 5);
+        assert.equal(await tabs.getByRole('link').count(), 4);
         for (const link of await tabs.getByRole('link').all()) {
           const rect = await link.boundingBox();
           assert.ok(rect.height >= 44 && rect.x >= 0 && rect.x + rect.width <= width, 'Every filter fits without a horizontal scroll');
@@ -80,6 +84,8 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
     }
     const desktop = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
     await desktop.goto(base + '/v2/');
+    assert.equal(await desktop.locator('.v2-header .v2-nav').isVisible(), false);
+    await desktop.keyboard.press('Tab');
     await desktop.locator('.v2-header .v2-nav').waitFor();
     assert.equal(await desktop.locator('.v2-waybar:visible').count(), 0);
     await desktop.close();

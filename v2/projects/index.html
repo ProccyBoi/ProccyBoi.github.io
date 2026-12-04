@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Projects | Andrew Chung</title>
-  <meta name="description" content="Finished PCB, embedded systems, telemetry, robotics and engineering software projects by Andrew Chung.">
+  <meta name="description" content="Hardware, embedded systems and robotics projects by Andrew Chung.">
   <meta name="theme-color" content="#141412">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Andrew Chung">
-  <meta property="og:description" content="Finished boards, systems and engineering tools.">
+  <meta property="og:description" content="Hardware, embedded systems and robotics projects by Andrew Chung.">
   <meta property="og:url" content="https://proccyboi.github.io/v2/projects/">
   <meta property="og:image" content="https://proccyboi.github.io/assets/images/projects/tramtrace-hero-1920.jpg">
   <meta property="og:image:alt" content="TramTrace light-rail display PCB illuminated against a dark background">
@@ -19,26 +19,28 @@
 
 <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
   <link rel="stylesheet" href="/assets/v2-case.css?v=collection-20261023b">
-  <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=review-20261028" defer></script>
+  <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=project-index-1" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/aircraft-story.css?v=relief-20261120a">
   <script src="/assets/v2-scroll-smoothing.js?v=20261011" defer></script>
   <script src="/assets/v3-aircraft-hero.js?v=phone-flow-1" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
-<script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
+<script src="/assets/v2-scene-prep.js?v=home-loader-1" defer></script>
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
   <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
   <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=editorial-copy-1" media="(max-width: 640px)">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-projects-editorial.css?v=review-2">
 </head>
-<body class="v2 v2-collection">
+<body class="v2 v2-collection v2-collection-editorial">
   <a class="skip-link" href="/v2/projects/#collection">Skip to content</a>
   <header class="v2-header"><div class="v2-nav-shell">
       <a class="v2-brand" href="/v2/">Andrew Chung</a>
       <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation" data-v2-nav>
         <a href="/v2/projects/" aria-current="page">Projects</a>
         <a href="/v2/about/">About</a>
-        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV <span aria-hidden="true">↗</span></a><a class="v2-nav-contact" href="/v2/about/#contact">Contact <span aria-hidden="true">↗</span></a>
+        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a><a class="v2-nav-contact" href="/v2/about/#contact">Contact</a>
         <a class="v2-nav-book" href="/v2/book/">Book time</a>
       </nav><button class="v2-menu" data-v2-menu type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation"><span></span><span></span></button>
     </div></header>
@@ -51,104 +53,124 @@
           <canvas data-aircraft-canvas aria-hidden="true"></canvas>
         </div>
         <div class="v3-aircraft-copy" data-aircraft-copy>
-          <article id="skylabs-aircraft" data-aircraft-chapter="0"><h1 id="projects-title">Projects</h1><p>Circuit boards, embedded software and robotics.</p><p class="v3-intro-line">Featured: UNSW Skylabs</p><a class="v3-link v2-collection-jump" href="/v2/projects/#collection">Browse all 17 projects <span aria-hidden="true">↓</span></a></article>
-          <article id="skylabs-telemetry" data-aircraft-chapter="1"><h2>Skylabs telemetry</h2><p>Navigation, sensors and a radio link on a 73 × 57 mm board.</p><div class="v2-aircraft-actions"><a class="v3-link" href="/v2/projects/skylabs/boards/telemetry/">Explore the board <span aria-hidden="true">↗</span></a><a class="v2-phone-flow-only v2-phone-opt-in" href="/v2/projects/?view=3d">Watch 3D flight <span aria-hidden="true">↗</span></a></div></article>
+          <article id="skylabs-aircraft" data-aircraft-chapter="0"><h1 id="projects-title">Projects</h1><a class="v3-link v2-collection-jump" href="/v2/projects/#collection">Browse projects</a></article>
+          <article id="skylabs-telemetry" data-aircraft-chapter="1"><h2>Skylabs telemetry</h2><div class="v2-aircraft-actions"><a class="v3-link" href="/v2/projects/skylabs/boards/telemetry/">Explore the board</a><a class="v2-phone-flow-only v2-phone-opt-in" href="/v2/projects/?view=3d">Watch 3D flight</a></div></article>
         </div>
-        <button class="v3-aircraft-skip" data-aircraft-skip type="button" hidden>Skip landing <span aria-hidden="true">↘</span></button>
+        <button class="v3-aircraft-skip" data-aircraft-skip type="button" hidden>Skip landing</button>
         <div class="v3-aircraft-foot">
-          <a class="v3-story-project" href="/v2/projects/skylabs/">View Skylabs <span aria-hidden="true">↗</span></a>
-          <nav class="v3-story-nav" aria-label="Explore the featured Skylabs build" data-aircraft-nav><a href="/v2/projects/#skylabs-aircraft" data-aircraft-go="0">Aircraft</a><a href="/v2/projects/#skylabs-telemetry" data-aircraft-go="1">Telemetry</a></nav>
-          <a class="v3-story-skip" href="/v2/projects/#collection">Browse projects <span aria-hidden="true">↓</span></a>
+          <nav class="v3-story-nav" aria-label="Skylabs animation chapters" data-aircraft-nav><a href="/v2/projects/#skylabs-aircraft" data-aircraft-go="0">Aircraft</a><a href="/v2/projects/#skylabs-telemetry" data-aircraft-go="1">Telemetry</a></nav>
+          <a class="v3-story-skip" href="/v2/projects/#collection">Browse projects</a>
         </div>
         <div class="v3-aircraft-progress" aria-hidden="true"><span data-aircraft-progress></span></div>
       </div>
     </section>
 
-    <div class="v2-collection-controls" id="collection" tabindex="-1"><div class="shell"><nav class="v2-collection-categories" aria-label="Project categories"><a href="/v2/projects/#hardware" data-v2-category="all" aria-current="true">All work <span>17</span></a><a href="/v2/projects/#hardware" data-v2-category="hardware">Hardware <span>14</span></a><a href="/v2/projects/#robotics" data-v2-category="robotics">Robotics <span>1</span></a><a href="/v2/projects/#archive" data-v2-category="archive">Archive <span>2</span></a><a href="/v2/projects/#demos" data-v2-category="demos">Demos &amp; tools <span>8</span></a></nav><div class="v2-project-search" hidden data-v2-search-wrap><label for="v2-project-search">Find work or a demo</label><input type="search" id="v2-project-search" placeholder="Search projects, demos and tools" autocomplete="off" data-v2-search><button type="button" data-v2-clear-filters hidden>Clear filters</button></div></div></div><p class="v2-search-status shell" data-v2-search-status aria-live="polite" hidden></p>
-
+    <div class="v2-collection-controls" id="collection" tabindex="-1">
+      <div class="shell">
+        <nav class="v2-collection-categories" aria-label="Project categories">
+          <a href="/v2/projects/#hardware" data-v2-category="all" aria-current="true">All work <span>16</span></a>
+          <a href="/v2/projects/#hardware" data-v2-category="hardware">Hardware <span>15</span></a>
+          <a href="/v2/projects/#robotics" data-v2-category="robotics">Robotics <span>1</span></a>
+          <a href="/v2/projects/#demos" data-v2-category="demos">Demos <span>5</span></a>
+        </nav>
+        <div class="v2-project-search" hidden data-v2-search-wrap>
+          <label for="v2-project-search">Find a project or demo</label>
+          <input type="search" id="v2-project-search" placeholder="Search projects" autocomplete="off" data-v2-search>
+          <button type="button" data-v2-clear-filters aria-label="Clear filters" hidden>Reset</button>
+        </div>
+      </div>
+    </div>
+    <p class="v2-search-status shell" data-v2-search-status aria-live="polite" hidden></p>
     <section class="project-index-section shell" id="hardware" data-v2-project-group="hardware" aria-labelledby="hardware-title">
-      <div class="index-section-heading"><div><h2 id="hardware-title">Hardware</h2></div><p>Personal projects, team avionics and industry work.</p></div>
+      <span id="archive" aria-hidden="true"></span>
+      <div class="index-section-heading"><h2 id="hardware-title">Hardware</h2></div>
       <div class="project-catalog">
-<a class="catalog-card v2-pi-card" data-v2-project href="/v2/projects/framework-raspberry-pi/">
-      <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/framework-pi-cad.webp?v=mechanics-20261003" width="1600" height="1200" alt="Raspberry Pi RP2354B expansion card for a Framework laptop" loading="lazy" decoding="async" fetchpriority="low"></div>
-      <div class="catalog-card-copy"><div><span class="catalog-category">Framework / microcontroller</span><h3>Raspberry Pi Expansion Card</h3><p>An RP2354B development board for the Framework laptop.</p><small>RP2354B · 26 × 30 mm</small></div><span aria-hidden="true">↗</span></div></a>
-        <a class="catalog-card" data-v2-project href="/v2/projects/kiku/">
-          <div class="catalog-card-media contain-media"><img src="/assets/images/kiku/hero.webp" width="1400" height="1390" alt="Front three-quarter CAD rendering of the Kiku Mame P2 audio player" loading="lazy" decoding="async" fetchpriority="low" decoding="async"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Embedded / audio</span><h3>Kiku</h3><p>A pocket player for SD music, FM radio and Bluetooth audio.</p><small>Real firmware simulator &middot; Nine-part CAD explorer</small></div><span aria-hidden="true">&rarr;</span></div>
+        <a class="catalog-card v2-featured-card" data-v2-project href="/v2/projects/skylabs/" data-v2-keywords="STM32 ESP32 avionics LoRa telemetry UNSW radio logging">
+          <div class="catalog-card-media v2-editorial-photo"><img src="/assets/images/projects/skylabs-telemetry-hero-960.webp" width="960" height="640" alt="Assembled Skylabs flight telemetry circuit board" loading="lazy" decoding="async"></div>
+          <div class="catalog-card-copy"><span class="v2-featured-label">Featured project</span><h3>Skylabs</h3><p>Aircraft electronics for recording and replaying flights.</p></div>
         </a>
-
-        <a class="catalog-card wide v2-featured-card" data-v2-project href="/v2/projects/tramtrace/">
+        <a class="catalog-card" data-v2-project href="/v2/projects/framework-raspberry-pi/" data-v2-keywords="RP2354B microcontroller development board USB-C">
+          <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/framework-pi-cad.webp?v=mechanics-20261003" width="1600" height="1200" alt="Raspberry Pi RP2354B expansion card for a Framework laptop" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="catalog-card-copy"><h3>Raspberry Pi Expansion Card</h3><p>A microcontroller for a Framework laptop bay.</p></div>
+        </a>
+        <a class="catalog-card" data-v2-project href="/v2/projects/tramtrace/" data-v2-keywords="Sydney Parramatta light rail 116 RGB pixels embedded transport">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/tramtrace-cad.webp" width="1600" height="1200" alt="TramTrace light-rail display PCB" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Embedded / transport</span><h3>TramTrace</h3><p>Sydney and Parramatta trams tracked live on an LED map.</p><small>207.81 × 94.55 mm &middot; 116 RGB pixels</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>TramTrace</h3><p>Sydney light rail, live on an LED map.</p></div>
         </a>
-
-        <a class="catalog-card wide v2-featured-card" data-v2-project href="/v2/projects/skylabs/">
-          <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/skylabs-telemetry.webp" width="1600" height="1200" alt="Skylabs aircraft telemetry PCB" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Avionics / telemetry</span><h3>Skylabs</h3><p>Boards for onboard flight logging and live telemetry on the ground.</p><small>STM32 + ESP32 &middot; LoRa telemetry</small></div><span aria-hidden="true">&rarr;</span></div>
+        <a class="catalog-card" data-v2-project href="/v2/projects/kiku/" data-v2-keywords="SD music FM radio Bluetooth real firmware simulator audio">
+          <div class="catalog-card-media v2-editorial-kiku"><img src="/assets/images/kiku/v2-product-assembly.png" width="1200" height="1000" alt="Kiku pocket audio player, rendered on charcoal" loading="lazy" decoding="async"></div>
+          <div class="catalog-card-copy"><h3>Kiku</h3><p>A pocket audio player.</p></div>
         </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/framework-dual-usb/">
+        <a class="catalog-card" data-v2-project href="/v2/projects/framework-dual-usb/" data-v2-keywords="CH334F USB 2.0">
           <div class="catalog-card-media pcb-thumbnail pcb-thumbnail-dual"><picture><source type="image/webp" srcset="assets/images/projects/framework-dual-hero-960.webp 960w, assets/images/projects/framework-dual-hero-1920.webp 1920w" sizes="(max-width: 820px) 100vw, 45vw"><img src="assets/images/projects/framework-dual-hero-1920.jpg" srcset="assets/images/projects/framework-dual-hero-960.jpg 960w, assets/images/projects/framework-dual-hero-1920.jpg 1920w" sizes="(max-width: 820px) 100vw, 45vw" width="1920" height="1280" alt="Dual USB-C Framework card centred in a clear case" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Hardware / USB</span><h3>Dual USB-C Framework Card</h3><p>Two USB-C ports in one Framework expansion bay.</p><small>CH334F &middot; USB 2.0</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>Dual USB-C Framework Card</h3><p>Two ports in one laptop bay.</p></div>
         </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/coaster/">
+        <a class="catalog-card" data-v2-project href="/v2/projects/dash/" data-v2-keywords="ESP32 FreeRTOS animated eyes gesture controls">
+          <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/dash.webp" width="1600" height="1200" alt="Dash enclosure, PCB and display assembly" loading="lazy" decoding="async"></div>
+          <div class="catalog-card-copy"><h3>Dash</h3><p>A desk timer with a face of its own.</p></div>
+        </a>
+        <a class="catalog-card" data-v2-project href="/v2/projects/coaster/" data-v2-keywords="STM32C011F6 SHT4x VEML7700 temperature shadow PCB">
           <div class="catalog-card-media contain-media"><picture><source type="image/webp" srcset="assets/images/projects/coaster-hero-960.webp?v=20260926b 960w, assets/images/projects/coaster-hero-1920.webp?v=20260926b 1920w" sizes="(max-width: 820px) 100vw, 45vw"><img src="assets/images/projects/coaster-hero-1920.jpg?v=20260926b" srcset="assets/images/projects/coaster-hero-960.jpg?v=20260926b 960w, assets/images/projects/coaster-hero-1920.jpg?v=20260926b 1920w" sizes="(max-width: 820px) 100vw, 45vw" width="1920" height="1280" alt="Black circular RGB drink coaster PCB inside its clear resin enclosure" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-          <div class="catalog-card-copy"><div><h3>RGB Drink Coaster</h3><p>A light-up coaster that responds to a cup’s shadow and warmth.</p><small>STM32C011F6 &middot; SHT4x + VEML7700</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>RGB Drink Coaster</h3><p>A coaster that lights up under your cup.</p></div>
         </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/lora-receiver/">
+        <a class="catalog-card" data-v2-project href="/v2/projects/lora-talkie/" data-v2-keywords="Heltec V3 Morse input C++ radio">
+          <div class="catalog-card-media v2-editorial-photo"><img src="/assets/images/projects/loratalkie-web.jpg" width="1600" height="900" alt="LoRa Talkie handheld radio project" loading="lazy" decoding="async"></div>
+          <div class="catalog-card-copy"><h3>LoRa Talkie</h3><p>A handheld radio for Morse messages.</p></div>
+        </a>
+        <a class="catalog-card" data-v2-project href="/v2/projects/lora-receiver/" data-v2-keywords="ESP32 u-blox NEO-M9N 915 MHz">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/lora-receiver.webp" width="1600" height="1200" alt="LoRa Receiver + GNSS circuit board assembly" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Embedded / radio + GNSS</span><h3>LoRa Receiver + GNSS</h3><p>An ESP32 receiver board with a u-blox NEO-M9N and 915 MHz LoRa.</p><small>Rev A &middot; Tested to at least 1 km</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>LoRa Receiver + GNSS</h3><p>A radio receiver with satellite positioning.</p></div>
         </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/rf-test-board/">
+        <a class="catalog-card" data-v2-project href="/v2/projects/rf-test-board/" data-v2-keywords="50 ohm u.FL SMA network analyser">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/rf-test-board.webp" width="1600" height="1200" alt="RF Test Board circuit board assembly" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Hardware / RF measurement</span><h3>RF Test Board</h3><p>A board for comparing RF feedlines and filters on a network analyser.</p><small>50 Ω target &middot; u.FL and SMA</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>RF Test Board</h3><p>A fixture for comparing RF feedlines and filters.</p></div>
         </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/framework-expansion-card/">
+        <a class="catalog-card" data-v2-project href="/v2/projects/framework-expansion-card/" data-v2-keywords="ESP32-S3-MINI-1 0.6 mm PCB microcontroller Wi-Fi">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/framework-cad.webp" width="1600" height="1200" alt="Framework ESP32 expansion card" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Embedded / USB + Wi-Fi</span><h3>Framework ESP32 Card</h3><p>An ESP32-S3 development board that fits a Framework laptop bay.</p><small>ESP32-S3-MINI-1 &middot; 0.6 mm PCB</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>Framework ESP32 Card</h3><p>An ESP32 development board for a laptop bay.</p></div>
         </a>
-
-        <a class="catalog-card wide" data-v2-project href="/v2/projects/switch-mode-power-supplies/">
+        <article class="v2-project-family">
+        <a class="catalog-card" data-v2-project href="/v2/projects/switch-mode-power-supplies/" data-v2-keywords="industry isolated glitch tester voltage drift spikes power electronics">
           <div class="catalog-card-media project-thumb project-thumb-switchmode"><picture><source type="image/webp" srcset="assets/images/projects/switchmode-channel-hero-960.webp 960w, assets/images/projects/switchmode-channel-hero-1920.webp 1920w" sizes="(max-width: 720px) 100vw, 46vw"><img src="assets/images/projects/switchmode-channel-hero-1920.jpg" srcset="assets/images/projects/switchmode-channel-hero-960.jpg 960w, assets/images/projects/switchmode-channel-hero-1920.jpg 1920w" sizes="(max-width: 720px) 100vw, 46vw" width="1920" height="1280" alt="Isolated Glitch Tester V03 PCB" loading="lazy" decoding="async" fetchpriority="low"></picture></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Industry / test hardware</span><h3>Switchmode Power Supplies</h3><p>Power-supply testing and the isolated board I built for it.</p><small>Industry work &middot; 2026</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>Switchmode Power Supplies</h3><p>Bench testing and power supply repair.</p></div>
         </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/isolated-glitch-tester/">
-          <div class="catalog-card-media v2-catalog-cad"><img src="/assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="Isolated Glitch Tester v04 CAD assembly" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Power electronics / test hardware</span><h3>Isolated Glitch Tester v04</h3><p>A tool for catching voltage drift and brief spikes.</p><small>3D assembly &middot; 129 footprints</small></div></div>
-        </a>
-
-        <a class="catalog-card" data-v2-project href="/v2/projects/metroboard/">
+          <a class="v2-project-subentry" data-v2-project-subentry href="/v2/projects/isolated-glitch-tester/">Isolated Glitch Tester</a>
+        </article>
+        <a class="catalog-card" data-v2-project href="/v2/projects/metroboard/" data-v2-keywords="291 LEDs ESP32 embedded transport">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/metroboard.webp" width="1600" height="1200" alt="Metroboard circuit board assembly" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><div><span class="catalog-category">Embedded / transport</span><h3>Metroboard</h3><p>A live map of Sydney trains on a board with 291 LEDs.</p><small>Personal project &middot; ESP32</small></div><span aria-hidden="true">&rarr;</span></div>
+          <div class="catalog-card-copy"><h3>Metroboard</h3><p>A live map of Sydney trains.</p></div>
         </a>
-
-<a class="catalog-card" data-v2-project href="/v2/projects/framework-logic-analyser/"><div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/framework-logic-analyser.webp?v=mechanics-20261003" width="1600" height="1200" alt="Framework Logic Analyser" loading="lazy" decoding="async" fetchpriority="low"></div><div class="catalog-card-copy"><div><span class="catalog-category">Framework / instrumentation</span><h3>Framework Logic Analyser</h3><p>An STM32 logic analyser with logic, serial-bus and passive CAN capture in a Framework expansion card.</p><small>STM32G474 · 4 layers · 10 MS/s configured limit</small></div><span aria-hidden="true">↗</span></div></a>
-<a class="catalog-card" data-v2-project href="/v2/projects/tamagotchi-sd-card/"><div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/tamagotchi-sd-card.webp" width="1600" height="1200" alt="Tamagotchi SD Card" loading="lazy" decoding="async" fetchpriority="low"></div><div class="catalog-card-copy"><div><span class="catalog-category">Embedded / storage</span><h3>Tamagotchi SD Card</h3><p>An STM32F072 board combining a full-size SD-card socket, USB-C and a seven-pin interface.</p><small>STM32F072 · SD card · USB-C</small></div><span aria-hidden="true">↗</span></div></a>
-</div>
+        <a class="catalog-card" data-v2-project href="/v2/projects/framework-logic-analyser/" data-v2-keywords="STM32G474 4 layers 10 MS/s CAN serial instrumentation logic capture">
+          <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/framework-logic-analyser.webp?v=mechanics-20261003" width="1600" height="1200" alt="Framework Logic Analyser" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="catalog-card-copy"><h3>Framework Logic Analyser</h3><p>Signal capture in a Framework laptop bay.</p></div>
+        </a>
+        <a class="catalog-card" data-v2-project href="/v2/projects/tamagotchi-sd-card/" data-v2-keywords="STM32F072 SD card USB-C 7 pins">
+          <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/tamagotchi-sd-card.webp" width="1600" height="1200" alt="Tamagotchi SD Card" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="catalog-card-copy"><h3>Tamagotchi SD Card</h3><p>An SD card interface for a Tamagotchi.</p></div>
+        </a>
+      </div>
     </section>
-
-    <section class="project-index-section project-index-subsection shell" id="demos" data-v2-project-group="demos" aria-labelledby="demos-title"><div class="index-section-heading"><div><h2 id="demos-title">Demos &amp; tools</h2></div><p>Inspect a device, try its firmware or explore recorded data and teaching models.</p></div><div class="project-list v2-related-tool"><a class="project-list-row" data-v2-project href="/v2/projects/kiku/#simulator"><div><h3>Kiku firmware simulator</h3><p>Turn the dial, change the look and try the player interface.</p></div><small>Real C screen renderer · simulated hardware</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/v2/projects/isolated-glitch-tester/#demo"><div><h3>Isolated Glitch Tester board demo</h3><p>Plug in virtual leads, operate the board and see its fault LEDs light up.</p></div><small>Interactive 3D board</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/v2/projects/dash/#explore"><div><h3>Dash device assembly</h3><p>Inspect the complete enclosure, circuit board, display and power system.</p></div><small>Full-device CAD · component inspection</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/shared/projects/skylabs/f110211/"><div><h3>Replay a Skylabs flight</h3><p>Scrub the recorded route, attitude and sensor timeline. A reference flight is already loaded.</p></div><small>Recorded flight · F110211</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/v2/projects/skylabs/sensor-test-simulator/"><div><h3>Sensor test PCB simulator</h3><p>Try colours, brightness and patterns on a populated 3D LED test board.</p></div><small>Skylabs · visual simulation</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/v2/projects/scopelab/#details"><div><h3>ScopeLab teaching bench</h3><p>Explore micro:bit waveform labs and starter code. Hardware exercises need a board and test equipment.</p></div><small>Teaching tool · GPIO, UART, I2C and SPI</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/v2/projects/mosfet-operating-regions/"><div><h3>MOSFET Region Explorer</h3><p>Change the bias and see the channel, operating region and characteristic curves respond.</p></div><small>Illustrative long-channel model</small><b aria-hidden="true">↗</b></a><a class="project-list-row" data-v2-project href="/v2/projects/lithography-animation/"><div><h3>Optical lithography</h3><p>Explore how exposure, focus and resist tone affect pattern transfer.</p></div><small>Illustrative teaching model</small><b aria-hidden="true">↗</b></a></div></section>
-
     <section class="project-index-section project-index-subsection shell" id="robotics" data-v2-project-group="robotics" aria-labelledby="robotics-title">
-      <div class="index-section-heading"><div><h2 id="robotics-title">Robotics</h2></div></div>
-      <div class="project-list">        <a class="project-list-row" data-v2-project href="/v2/projects/runswift/"><div><h3>rUNSWift</h3><p>Software and hardware for humanoid robot football.</p></div><small>ROS2 &middot; Python &middot; C++</small><b aria-hidden="true">&rarr;</b></a></div>
+      <div class="index-section-heading"><h2 id="robotics-title">Robotics</h2></div>
+      <div class="project-catalog v2-robotics-catalog">
+        <a class="catalog-card v2-robotics-card" data-v2-project href="/v2/projects/runswift/" data-v2-keywords="ROS2 Python C++ NAO RoboCup">
+          <div class="catalog-card-media v2-editorial-photo v2-robotics-preview"><img src="/assets/models/runswift/nao-v6-banner.webp" width="1440" height="900" alt="Original 3D illustration of a NAO V6" loading="lazy" decoding="async"></div>
+          <div class="catalog-card-copy"><h3>rUNSWift</h3><p>Software and hardware for humanoid robot football.</p></div>
+        </a>
+      </div>
     </section>
-
-    <section class="project-index-section project-index-subsection shell" id="archive" data-v2-project-group="archive" aria-labelledby="earlier-title">
-      <div class="index-section-heading"><div><h2 id="earlier-title">Earlier projects</h2></div><p>Small builds in embedded systems and radio.</p></div>
-      <div class="project-list">
-
-        <a class="project-list-row" data-v2-project href="/v2/projects/lora-talkie/"><div><h3>LoRa Talkie</h3><p>A handheld LoRa radio with one-button Morse input.</p></div><small>Heltec V3 &middot; C++</small><b aria-hidden="true">&rarr;</b></a>
-        <a class="project-list-row" data-v2-project href="/v2/projects/dash/"><div><h3>Dash</h3><p>A desk timer with animated eyes and gesture controls.</p></div><small>ESP32 &middot; FreeRTOS</small><b aria-hidden="true">&rarr;</b></a>
+    <section class="project-index-section project-index-subsection shell" id="demos" data-v2-project-group="demos" aria-labelledby="demos-title">
+      <div class="index-section-heading"><h2 id="demos-title">Interactive demos</h2></div>
+      <div class="project-list v2-related-tool">
+        <a class="project-list-row" data-v2-project href="/v2/projects/kiku/#simulator"><div><h3>Kiku firmware simulator</h3><p>Try the player interface.</p></div></a>
+        <a class="project-list-row" data-v2-project href="/v2/projects/isolated-glitch-tester/#demo"><div><h3>Glitch Tester bench demo</h3><p>See how the tester flags a fault.</p></div></a>
+        <a class="project-list-row" data-v2-project href="/v2/projects/dash/#explore"><div><h3>Dash device assembly</h3><p>Inspect the enclosure and electronics.</p></div></a>
+        <a class="project-list-row" data-v2-project href="/shared/projects/skylabs/f110211/"><div><h3>Replay a Skylabs flight</h3><p>Explore an actual flight recording.</p></div></a>
+        <a class="project-list-row" data-v2-project href="/v2/projects/skylabs/sensor-test-simulator/"><div><h3>Skylabs sensor board simulator</h3><p>Try different LED patterns.</p></div></a>
       </div>
     </section>
   </main>
 
-  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
+  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
 </body>
 </html>

@@ -286,6 +286,8 @@ async function browserChecks() {
     // Responsive layout and keyboard scrolling remain inside the calendar.
     for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
+      // Wait for the new responsive layout after native focus, scroll and resize settle.
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth + 1, null, { timeout: 3500 });
       await overflowCheck(page);
       await page.locator('[data-v2-booking-scroll-hint]').waitFor({ state: width <= 720 ? 'visible' : 'hidden' });
       await page.locator('[data-booking-days]').focus();
@@ -293,10 +295,14 @@ async function browserChecks() {
       assert.equal(await page.locator('[data-booking-days]').evaluate(node => node === document.activeElement), true);
       await screenshot(page, `booking-${width}`);
     }
-    await page.locator('[data-v2-menu]').focus(); await page.keyboard.press('Enter');
-    assert.equal(await page.locator('[data-v2-menu]').getAttribute('aria-expanded'), 'true');
+    const menu = page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('button', { name: 'Menu', exact: true });
+    const sheet = page.getByRole('dialog', { name: 'Menu' });
+    await menu.focus(); await page.keyboard.press('Enter');
+    await sheet.waitFor({ state: 'visible' });
+    assert.equal(await menu.getAttribute('aria-expanded'), 'true');
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('[data-v2-menu]').getAttribute('aria-expanded'), 'false');
+    await sheet.waitFor({ state: 'hidden' });
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     await page.locator('.v2-skip').focus(); await page.keyboard.press('Enter');
     assert.equal(new URL(page.url()).hash, '#main');
 

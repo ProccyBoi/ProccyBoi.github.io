@@ -463,7 +463,7 @@
   };
   canvas.addEventListener('pointerup',releasePointer);
   canvas.addEventListener('pointercancel',releasePointer);
-  canvas.addEventListener('wheel',(e)=>{e.preventDefault();targetDistance=clamp(targetDistance*Math.exp(e.deltaY*0.001),Math.max(config.width,config.height)*0.7,Math.max(config.width,config.height)*3.2);markCustomView();},{passive:false});
+  canvas.addEventListener('wheel',(e)=>{if(simplified&&document.activeElement!==canvas)return;e.preventDefault();targetDistance=clamp(targetDistance*Math.exp(e.deltaY*0.001),Math.max(config.width,config.height)*0.7,Math.max(config.width,config.height)*3.2);markCustomView();},{passive:false});
   canvas.addEventListener('keydown',(e)=>{
     if(simplified && (e.key==='[' || e.key===']')) {
       const parts=pickables.filter(part=>part.userData.ref);

@@ -11,7 +11,7 @@ const home = read('v2/index.html'), projects = read('v2/projects/index.html');
 assert.doesNotMatch(home, /data-aircraft-hero|aircraft-story\.css|v3-aircraft-hero\.js|V2TransportPriority/, 'Homepage carries no aircraft scene, controller, style or transport coordinator');
 for (const id of ['skylabs-aircraft', 'skylabs-telemetry']) assert.match(home, new RegExp('id="' + id + '"'), 'Existing homepage fragment remains meaningful');
 assert.match(home, /href="\/v2\/projects\/#skylabs-aircraft"/, 'Homepage links to the moved animation');
-assert.match(read('assets/v2-selected-work.js'), /skipScene\.href='#engineering-range'/, 'Framework skips forward to actual homepage content');
+assert.match(read('assets/v2-selected-work.js'), /skipScene\.href='#about'/, 'Framework skips forward to actual homepage content');
 assert.equal((projects.match(/data-aircraft-hero/g) || []).length, 1);
 assert.match(projects, /data-aircraft-background data-aircraft-collection/);
 assert.equal((projects.match(/<h1\b/g) || []).length, 1);
@@ -20,9 +20,10 @@ assert.ok(projects.indexOf('data-aircraft-hero') < projects.indexOf('id="collect
 assert.match(projects, /class="skip-link" href="\/v2\/projects\/#collection"/);
 assert.match(projects, /id="collection" tabindex="-1"/);
 assert.match(projects, /class="v3-story-skip" href="\/v2\/projects\/#collection"/);
-assert.match(projects, /Browse all 17 projects/);
+assert.match(projects, /class="v3-link v2-collection-jump"[^>]*>Browse projects<\/a>/);
 assert.match(projects, /data-v2-search/);
-assert.equal((projects.match(/data-v2-project href=/g) || []).length, 25, 'Seventeen projects plus eight demo destinations');
+assert.equal((projects.match(/data-v2-project href=/g) || []).length, 21, 'Sixteen primary entries plus five demo destinations');
+assert.match(projects, /data-v2-project-subentry href="\/v2\/projects\/isolated-glitch-tester\/"/);
 assert.deepEqual([...projects.matchAll(/<article id="([^"]+)" data-aircraft-chapter="(\d+)"/g)].map(match => [match[1], match[2]]), [['skylabs-aircraft', '0'], ['skylabs-telemetry', '1']]);
 const source = read('assets/v3-aircraft-hero.js');
 const production = name => {

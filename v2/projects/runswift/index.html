@@ -11,10 +11,9 @@
   <meta property="og:title" content="rUNSWift | Andrew Chung">
   <meta property="og:description" content="Humanoid robotics development across behaviours, hardware integration and robot readiness.">
   <meta property="og:url" content="https://proccyboi.github.io/v2/projects/runswift/">
-  <meta property="og:image" content="https://proccyboi.github.io/assets/images/projects/runswift1-web.jpg">
-  <meta property="og:image:alt" content="rUNSWift robot soccer lab field and monitoring screens">
+  <meta property="og:image" content="https://proccyboi.github.io/assets/models/runswift/nao-v6-banner.webp">
+  <meta property="og:image:alt" content="Original 3D illustration of the NAO V6 humanoid robot">
   <link rel="canonical" href="https://proccyboi.github.io/v2/projects/runswift/">
-  <link rel="preload" as="image" href="assets/images/projects/runswift1-web.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
@@ -24,6 +23,9 @@
   <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=review-20261028" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
+  <link rel="stylesheet" href="/assets/v2-runswift.css?v=1">
+  <script src="/assets/v2-runswift.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
 </head>
 <body class="v2 v2-case">
   <a class="skip-link" href="/v2/projects/runswift/#main">Skip to content</a>
@@ -33,7 +35,7 @@
       <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation" data-v2-nav>
         <a href="/v2/projects/" aria-current="page">Projects</a>
         <a href="/v2/about/">About</a>
-        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV <span aria-hidden="true">↗</span></a><a class="v2-nav-contact" href="/v2/about/#contact">Contact <span aria-hidden="true">↗</span></a>
+        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a><a class="v2-nav-contact" href="/v2/about/#contact">Contact</a>
         <a class="v2-nav-book" href="/v2/book/">Book time</a>
       </nav><button class="v2-menu" data-v2-menu type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation"><span></span><span></span></button>
     </div></header>
@@ -45,8 +47,19 @@
 
             <h1 id="project-title">rUNSWift</h1>
             <p>Humanoid robot software, hardware integration and competition preparation.</p>
-          </div><div class="project-hero-actions"><a href="/v2/projects/runswift/#details">Project details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media">
-          <img src="assets/images/projects/runswift1-web.jpg" width="1600" height="900" alt="rUNSWift robot soccer lab field and monitoring screens">
+          </div><div class="project-hero-actions"><a href="/v2/projects/runswift/#details">Project details</a></div></div><figure class="project-hero-media runswift-hero">
+          <div class="runswift-stage" id="nao-study" data-runswift-stage>
+            <picture>
+              <source media="(max-width: 650px)" srcset="/assets/models/runswift/nao-v6-banner-mobile.webp">
+              <img src="/assets/models/runswift/nao-v6-banner.webp" width="1440" height="900" alt="Original 3D illustration of a NAO V6 humanoid robot, showing its head cameras, torso sensors and articulated limbs" fetchpriority="high" decoding="async">
+            </picture>
+            <canvas data-runswift-canvas tabindex="0" role="img" aria-label="Interactive NAO V6 illustration. Use arrow keys to rotate. Press Escape to show the still." hidden></canvas>
+          </div>
+          <figcaption>
+            <span>NAO V6 <span aria-hidden="true">·</span> original 3D illustration based on <a href="https://doc.aldebaran.com/2-8/family/nao_technical/index_naov6.html">Aldebaran’s reference</a></span>
+            <button type="button" data-runswift-toggle aria-expanded="false" aria-controls="nao-study" hidden>Explore 3D</button>
+            <span class="runswift-status" data-runswift-status role="status"></span>
+          </figcaption>
         </figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Role</dt><dd>Behaviours &amp; hardware team member</dd></div>
@@ -85,7 +98,7 @@
     </div><a class="v2-all-work" href="/v2/projects/#collection">All projects <span aria-hidden="true">↗</span></a></nav>
   </main>
 
-  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
+  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
 
   <dialog class="lightbox" data-lightbox aria-label="Project image viewer">
     <div class="lightbox-frame">

@@ -28,12 +28,15 @@
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
   <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=review-20261028" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-hardware.js?v=physical-20261007" defer></script>
-<link rel="stylesheet" href="/assets/v2-skylabs-fleet.css?v=scene-2">
+<script src="/assets/v2-hardware.js?v=board-view-1" defer></script>
+<link rel="stylesheet" href="/assets/v2-skylabs-fleet.css?v=editorial-1">
 <script src="/assets/v2-skylabs-fleet.js?v=scene-2" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-1">
+  <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
 </head>
 <body class="v2 v2-case project-page">
   <a class="skip-link" href="/v2/projects/skylabs/#main">Skip to content</a>
@@ -43,7 +46,7 @@
       <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation" data-v2-nav>
         <a href="/v2/projects/" aria-current="page">Projects</a>
         <a href="/v2/about/">About</a>
-        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV <span aria-hidden="true">↗</span></a><a class="v2-nav-contact" href="/v2/about/#contact">Contact <span aria-hidden="true">↗</span></a>
+        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a><a class="v2-nav-contact" href="/v2/about/#contact">Contact</a>
         <a class="v2-nav-book" href="/v2/book/">Book time</a>
       </nav><button class="v2-menu" data-v2-menu type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation"><span></span><span></span></button>
     </div></header>
@@ -68,10 +71,24 @@
 
 
     <section class="skylabs-fleet" id="aircraft" data-skylabs-fleet data-fleet-state="static" aria-labelledby="fleet-heading">
-      <header class="skylabs-fleet-header"><div><span class="fleet-eyebrow">Skylabs / Aircraft</span><h2 id="fleet-heading">Trainer and competition aircraft</h2><p>The trainer and competition aircraft share a telemetry system. Scroll to see the competition aircraft deploy, tow and recover its sensor.</p></div><a href="/v2/projects/#skylabs-aircraft">Explore the trainer ↗</a></header>
+      <header class="skylabs-fleet-header">
+        <h2 id="fleet-heading">The aircraft</h2>
+        <p>The trainer and competition aircraft use the same telemetry system.</p>
+      </header>
       <div class="fleet-track"><div class="fleet-stage"><div class="fleet-still fleet-still-pair"><img class="fleet-poster" src="/assets/models/aircraft/skylabs-competition/poster.webp?v=trainer-20261105b" width="1440" height="800" alt="Trainer and competition aircraft together, rendered from the existing trainer asset and supplied competition CAD" loading="lazy"></div><div aria-hidden="true" class="fleet-still fleet-still-trainer"><img class="fleet-trainer-poster" src="/assets/models/aircraft/skylabs-competition/poster.webp?v=trainer-20261105b" width="1440" height="800" alt="" loading="lazy"></div><canvas aria-hidden="true"></canvas><div class="fleet-caption"><strong data-fleet-title>The two airframes</strong><span data-fleet-caption>Trainer and competition taildragger</span></div><div class="fleet-progress" aria-hidden="true"></div></div></div>
       <p class="fleet-status" role="status">Static CAD preview. Scroll animation is available with motion enabled.</p>
-      <div class="fleet-notes"><div><h3>One avionics platform, two airframes.</h3><p>The competition taildragger builds on the trainer’s telemetry platform, with the same ESC provisionally carried forward.</p><p><a href="https://a360.co/4ioq3Ov" target="_blank" rel="noreferrer">Aircraft CAD ↗</a> · <a href="https://a360.co/3WXbmec" target="_blank" rel="noreferrer">Sensor mechanism CAD ↗</a></p></div><div><h3>Out to measure. Back to the aircraft.</h3><p>The cutaway reveals the internal carriage as the sensor lowers through the belly. It then trails at 1.5× the competition aircraft’s wingspan, measured from the towline exit to the sensor’s forward tip. After towing, the sensor reels back through the same exit and stows inside before landing. Read the <a href="https://aiaa.org/wp-content/uploads/2026/10/DBF-2027-Rules-Final.pdf#page=11" target="_blank" rel="noreferrer">AIAA DBF rules (§3.1.2 and §3.3.3.3) ↗</a>.</p><p class="fleet-illustrative">Illustrative deployment and recovery sequence using the supplied CAD, not a full mission or compliance demonstration.</p></div></div>
+      <details class="fleet-notes">
+        <summary>Deployment notes and CAD</summary>
+        <div class="fleet-notes-content">
+          <p>The cutaway shows the competition aircraft lowering the sensor through the bottom of the fuselage. It tows the sensor at 1.5× its wingspan, measured from the towline exit to the sensor’s forward tip, then reels it back through the same opening.</p>
+          <p>This CAD sequence illustrates deployment and recovery, not a full mission or a compliance test.</p>
+          <ul class="fleet-reference-links">
+            <li><a href="https://a360.co/4ioq3Ov" target="_blank" rel="noreferrer">Aircraft CAD</a></li>
+            <li><a href="https://a360.co/3WXbmec" target="_blank" rel="noreferrer">Sensor mechanism CAD</a></li>
+            <li><a href="https://aiaa.org/wp-content/uploads/2026/10/DBF-2027-Rules-Final.pdf#page=11" target="_blank" rel="noreferrer">AIAA DBF rules (§3.1.2 and §3.3.3.3)</a></li>
+          </ul>
+        </div>
+      </details>
     </section>
 
     <section class="project-interactive v2-hardware-section" id="explore" aria-labelledby="skylabs-assembly-title"><span id="assembly" class="v2-anchor-alias" aria-hidden="true"></span><div class="project-interactive-inner">
@@ -139,7 +156,7 @@
     </div><a class="v2-all-work" href="/v2/projects/#collection">All projects <span aria-hidden="true">↗</span></a></nav>
   </main>
 
-  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
+  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
 
   <p class="live-region" aria-live="polite" data-live-region></p>
 </body>
