@@ -306,7 +306,8 @@
 .v2-home .v2-build-reflow:hover .v2-build-open{text-decoration:underline;text-underline-offset:.25em}
 .v2-home .v2-selected-work .v2-gallery-heading{border:0;padding-top:0}
 .v2-home .v2-framework-card{border-radius:clamp(12px,1.6vw,22px);-webkit-tap-highlight-color:transparent}
-.v2-home .v2-framework-card .v2-framework-copy{border:0;border-radius:clamp(10px,1.3vw,16px)}
+.v2-home .v2-framework-card .v2-framework-copy{border:0;border-radius:clamp(10px,1.3vw,16px);padding:12px .55rem;text-align:center}
+.v2-home .v2-framework-card .v2-framework-copy h4{justify-content:center}
 .v2-home .v2-selected-work:not(.is-scene) .v2-framework-card .v2-framework-art{border-radius:inherit}
 .v2-home .v2-selected-work.is-live .v2-framework-card .v2-framework-art{visibility:visible;opacity:0;pointer-events:auto}
 .v2-home .v2-selected-work .v2-selected-progress{height:2px;width:4rem;left:50%;right:auto;transform:translateX(-50%);border-radius:1rem;overflow:hidden;background:transparent;opacity:.62}

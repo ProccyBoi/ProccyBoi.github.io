@@ -14,6 +14,8 @@
   });
   let camera, renderer, scene, assembly, parts, backdrop, ro;
   let angle = [-.12,-.20], size = 1, separated = false, loading = false, drag;
+  let observer, near = false, autoAttempted = false;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const zoom = factor => {size = Math.min(2.05,Math.max(.75,size*factor)); draw();};
   const reset = () => {
     angle = [-.12,-.20];size = 1;separated=false;
@@ -25,15 +27,17 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) renderer.setSize(w,h,false);
-    const width = w/h, halfY = (separated?Math.max(45,64/width):Math.max(33,43/width))/size;
-    camera.left = -halfY*width;camera.right = halfY*width;
+    const width = w/h, halfY = (separated?Math.max(45,70/width):Math.max(33,45/width))/size;
+    const centreX = separated ? 7 : 6; // leave room for the external antenna
+    camera.left = centreX-halfY*width;camera.right = centreX+halfY*width;
     camera.top = halfY;camera.bottom = -halfY;
     camera.updateProjectionMatrix();
-    assembly.rotation.set(angle[0]-(separated?.26:0),angle[1]+(separated?.72:0),.012);
+    assembly.rotation.set(angle[0]-(separated?.26:0),angle[1]+(separated?.94:0),.012);
     parts.front.position.set(0,0,separated?25:0);
     parts.rear.position.set(0,0,separated?-34:0);
     parts.buttons.position.set(separated?-23:0,0,separated?10:0);
     parts.board.position.set(0,0,separated?-7:0);
+    parts.antenna.position.set(separated?18:0,separated?3:0,separated?14:0);
     renderer.render(scene,camera);
   };
   const toggleParts = () => {
@@ -45,15 +49,18 @@
   };
   const fail = () => {
     ro?.disconnect(); backdrop?.dispose(); renderer?.dispose();renderer = null;
-    canvas.hidden = true;panel.hidden = true;poster.hidden = false;start.hidden = false;start.disabled = false;
+    canvas.hidden = true;panel.hidden = true;poster.hidden = false;start.hidden = false;start.removeAttribute('aria-disabled');
     loading = false;start.textContent = stock;status.textContent = 'The 3D view could not load. The project image is still available.';
-    if (stage.contains(document.activeElement) || document.activeElement === document.body) start.focus({preventScroll:true});
+    if (stage.contains(document.activeElement) && document.activeElement !== start) start.focus({preventScroll:true});
   };
-  start.addEventListener('click',async () => {
+  async function open3D(manual = false) {
     if (loading || renderer) return;
-    loading = true;start.textContent = 'Loading 3D…';start.disabled = true;status.textContent = 'Loading the assembly';
+    if (!manual && (autoAttempted || document.hidden || reducedMotion.matches || navigator.connection?.saveData)) return;
+    autoAttempted = true;
+    observer?.disconnect();
+    loading = true;start.textContent = 'Loading 3D…';start.setAttribute('aria-disabled','true');status.textContent = 'Loading the assembly';
     try {
-      const modelRequest=fetch('/assets/models/lora-talkie/assembly.glb.gz?v=black-1').then(async response=>{
+      const modelRequest=fetch('/assets/models/lora-talkie/assembly.glb.gz?v=antenna-detail-1').then(async response=>{
         if(!response.ok || !response.body || typeof DecompressionStream !== 'function') throw Error('Assembly data unavailable');
         return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       });
@@ -86,17 +93,30 @@
       const fill = new T.DirectionalLight(0xcfdce4,.75);fill.position.set(55,-30,30);scene.add(fill);
       const gltf = await new Promise((resolve,reject)=>new T.GLTFLoader().parse(bytes,'',resolve,reject));
       assembly = gltf.scene;
-      parts = Object.fromEntries([['front','Front_shell'],['rear','Rear_shell'],['buttons','Buttons'],['board','Heltec_V3_reference_board']].map(([k,n])=>[k,assembly.getObjectByName(n)]));
+      parts = Object.fromEntries([['front','Front_shell'],['rear','Rear_shell'],['buttons','Buttons'],['board','Heltec_V3_reference_board'],['antenna','Stub_antenna']].map(([k,n])=>[k,assembly.getObjectByName(n)]));
       if (Object.values(parts).some(x=>!x)) throw Error('Missing assembly layer');
       scene.add(assembly);
+      const restoreFocus = manual && document.activeElement === start;
       start.hidden = true;poster.hidden = true;canvas.hidden = false;panel.hidden = false;
       reset();
       ro = new ResizeObserver(draw);ro.observe(canvas);
       status.textContent = 'Assembled view';
-      toggle.focus({preventScroll:true});
+      if (restoreFocus) toggle.focus({preventScroll:true});
       loading = false;
     } catch (_) { fail(); }
-  });
+  }
+  start.addEventListener('click', () => open3D(true));
+  const maybeOpen = () => { if (near) open3D(); };
+  if (window.IntersectionObserver && typeof DecompressionStream === 'function') {
+    observer = new IntersectionObserver(entries => {
+      near = entries.some(entry => entry.isIntersecting);
+      maybeOpen();
+    }, {rootMargin:'160px 0px'});
+    observer.observe(canvas.parentElement);
+    document.addEventListener('visibilitychange', maybeOpen);
+    reducedMotion.addEventListener?.('change', maybeOpen);
+    navigator.connection?.addEventListener?.('change', maybeOpen);
+  }
   toggle.addEventListener('click',toggleParts);
   panel.addEventListener('click', e => {
     const action = e.target.closest('[data-board-command]')?.dataset.boardCommand;

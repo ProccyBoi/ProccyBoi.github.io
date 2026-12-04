@@ -12,12 +12,14 @@ const base=process.env.V2_BASE_URL||'http://127.0.0.1:8841';
    p.on('request',r=>requests.push(r.url()));p.on('pageerror',e=>errs.push(e.message));
    await p.goto(base+'/v2/projects/lora-talkie/');
    const viewer=p.locator('[data-talkie]'), poster=viewer.locator('[data-talkie-poster]');
-   await poster.scrollIntoViewIfNeeded();await poster.evaluate(e=>e.decode());
+   await poster.evaluate(e=>e.decode());
    assert.equal(await poster.isVisible(),true);
    assert.equal(requests.some(u=>u.includes('/assembly.glb.gz')),false);
    assert.ok(await viewer.getByRole('link',{name:'Muzi Works',exact:true}).isVisible());
-   await viewer.getByRole('button',{name:'Open 3D view'}).click();
+   await viewer.scrollIntoViewIfNeeded();
    await viewer.locator('canvas').waitFor({state:'visible'});
+   assert.equal(requests.filter(u=>u.includes('/assembly.glb.gz')).length,1);
+   assert.equal(await p.evaluate(()=>document.activeElement===document.body),true,'automatic load does not take focus');
    const panel=viewer.getByRole('group',{name:'Camera controls'});
    await panel.getByRole('button',{name:'Zoom in',exact:true}).click();
    const toggle=viewer.locator('[data-talkie-toggle]');
@@ -29,10 +31,27 @@ const base=process.env.V2_BASE_URL||'http://127.0.0.1:8841';
    if(process.env.TALKIE_SCREENSHOTS){await toggle.click();await p.screenshot({path:process.env.TALKIE_SCREENSHOTS+'/talkie-'+(phone?'390':'1360')+'.png'});}
    await p.close();
   }
+  for (const manualMode of ['reduced motion','save data']) {
+    const p=await b.newPage({reducedMotion:manualMode==='reduced motion'?'reduce':'no-preference'});
+    if(manualMode==='save data')
+       await p.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
+    const requests=[];p.on('request',r=>requests.push(r.url()));
+    await p.goto(base+'/v2/projects/lora-talkie/#assembly');
+    const launch=p.getByRole('button',{name:'Open 3D view'});
+    await launch.scrollIntoViewIfNeeded();await p.waitForTimeout(400);
+    assert.equal(requests.some(u=>u.includes('/assembly.glb.gz')),false,manualMode);
+    assert.ok(await p.locator('[data-talkie-poster]').isVisible());
+    await launch.focus();
+    await p.keyboard.press('Enter');
+    const toggle=p.getByRole('button',{name:'Disassemble'});
+    await toggle.waitFor({state:'visible'});
+    assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
+    await p.close();
+  }
   const p=await b.newPage();
   await p.route('**/assembly.glb.gz?*',r=>r.abort());
-  await p.goto(base+'/v2/projects/lora-talkie/');await p.getByRole('button',{name:'Open 3D view'}).click();
+  await p.goto(base+'/v2/projects/lora-talkie/#assembly');
   await p.getByText(/view could not load/).waitFor();assert.equal(await p.locator('[data-talkie-poster]').isVisible(),true);
-  console.log('PASS LoRa Talkie compressed CAD loads on demand at desktop and phone; controls, credit and fallback verified');
+  console.log('PASS LoRa Talkie detailed compressed CAD starts near viewport without taking focus; desktop and phone, motion/data preferences, controls, credit and fallback verified');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
