@@ -62,6 +62,7 @@
   let width=1,height=1,top=0,distance=1,progress=0,current=0,previousTime=0,currentChapter=-1,direct=false,capturePose,pinnedReading=false;
   const assemblies = {};
   const lift = names.map(()=>0);
+  let frameworkColumns;
   let pointedCard=-1, keyboardCard=-1, liftTime=0;
   const selectedCard=()=>keyboardCard>=0?keyboardCard:pointedCard;
   const liftPending=()=>lift.some((amount,index)=>Math.abs(amount-Number(index===selectedCard()))>.001);
@@ -183,6 +184,13 @@
     const previousProgress=progress;
     if(sizeChanged||dprChanged){invalidate();mask();poseRevision++;}
     width=nextWidth;height=nextHeight;layoutDPR=nextDPR;distance=height*1.15;
+    // Use the actual CSS grid (including the tablet container breakpoint),
+    // not a separate set of world-space guesses for the clickable columns.
+    const {left, width: stageWidth}=stage.getBoundingClientRect();
+    frameworkColumns=stageWidth>0?frameworkCards.map(card=>{
+      const box=card.getBoundingClientRect();
+      return (box.left + box.width * .5 - left) * 2 / stageWidth - 1;
+    }):undefined;
     track.style.height=`${distance+height}px`;track.style.marginTop=`${-height}px`;
     const padding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
     const pinned=parseFloat(getComputedStyle(stage).top)||0;
@@ -226,7 +234,7 @@
     // variants and uploads. Both complete composition stages and every live
     // frame retain the accepted full-resolution shadow map.
     prepareShadowSize(warm&&longSide===64?64:1536);
-    const pose=composition.frame(camera,value,width,height,interaction);fitLight(pose);
+    const pose=composition.frame(camera,value,width,height,interaction,frameworkColumns);fitLight(pose);
     // r128 resets its counters after the shadow pass by default. Explicitly
     // bracket the full draw so diagnostics include both shadow and main work.
     const autoReset=renderer.info.autoReset;renderer.info.autoReset=false;renderer.info.reset();
@@ -296,7 +304,7 @@
       window.V2HeroAssets?Promise.resolve():script('/assets/v2-hero-assets.js?v=speed-20261029'),
       window.V2HeroEnvironment?Promise.resolve():script('/assets/v2-hero-environment.js?v=speed-20261029'),
       script('/assets/v2-selected-assets.js?v=load-20261012'),
-      script('/assets/v2-framework-scene.js?v=editorial-lift-1'),
+      script('/assets/v2-framework-scene.js?v=column-alignment-1'),
       script('/assets/v2-gpu-preparation.js?v=paced-20261011')
     ]).then(()=>{if(allowed()&&!failed&&preparationEligible()&&activePage&&!document.hidden)window.V2HeroEnvironment.prefetch().catch(()=>{});});
   }
@@ -423,7 +431,7 @@
       }
       // Restore CPU pose without another GPU frame. Even on an early jump the
       // poster stays until a full-size draw of the latest live pose completes.
-      composition.frame(camera,progress,width,height);backgroundDone=true;root.dataset.selectedBackgroundReady='true';root.dataset.selectedBackgroundReadyMs=performance.now().toFixed(1);root.dataset.selectedBackgroundState='ready';root.dataset.selectedPreparationStage='complete';settleBackground({state:'ready',at:performance.now()});
+      composition.frame(camera,progress,width,height,undefined,frameworkColumns);backgroundDone=true;root.dataset.selectedBackgroundReady='true';root.dataset.selectedBackgroundReadyMs=performance.now().toFixed(1);root.dataset.selectedBackgroundState='ready';root.dataset.selectedPreparationStage='complete';settleBackground({state:'ready',at:performance.now()});
     }catch(error){fail(error);}
     finally{
       backgroundBusy=false;

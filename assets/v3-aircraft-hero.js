@@ -13,6 +13,8 @@
   // Opt-in v2 wheel interpolation leaves the accepted v3 controller unchanged.
   const scrub = root.hasAttribute('data-aircraft-smooth') && window.V2ScrollSmoothing;
   let renderedProgress = 0, scrubTime = 0, directScrub = false;
+  let lastMotionInputAt = -Infinity, motionQuietTimer = 0;
+  const motionQuietMs = 140;
   const stage = root.querySelector('[data-aircraft-stage]'), canvas = root.querySelector('canvas');
   const poster = root.querySelector('[data-aircraft-poster]'), skip = root.querySelector('[data-aircraft-skip]');
   const posterSources = [...root.querySelectorAll('[data-aircraft-picture] source')];
@@ -109,9 +111,12 @@
     if (!background) return;
     liveGeneration++; liveAbort?.abort(); needsDrain = true; revisePose(mask);
   }
-  function pixelRatio(warm = false) {
+  function pixelRatio(warm = false, moving = false) {
     const live = desiredRatio;
-    const ratio = warm ? Math.min(live, 640 / Math.max(1, width, height)) : live;
+    // Put a ceiling on fill-rate during visible Projects motion, not on
+    // geometry, shadow fidelity or the final still. Other routes stay exact.
+    const motion = sonoran && moving ? Math.max(.55, Math.sqrt(820000 / Math.max(1, width * height))) : live;
+    const ratio = warm ? Math.min(live, 640 / Math.max(1, width, height)) : Math.min(live, motion);
     // Buffer mutations happen only after the preceding batch has drained.
     // A layout observer records desired dimensions without clearing a pending
     // or already-presented frame through an unchanged setSize call.
@@ -199,7 +204,10 @@
     }
     if ((!deferred && Math.abs(scrollY - lastScroll) > 4) || next > .005) endLanding();
     const jumped = Boolean(scrub && Math.abs(next - progress) > scrub.jump);
-    if (background && next !== progress) revisePose(jumped);
+    if (background && next !== progress) {
+      if (sonoran) lastMotionInputAt = performance.now();
+      revisePose(jumped);
+    }
     if (scrub && (!visible || directScrub || jumped)) renderedProgress = next;
     lastScroll = scrollY; progress = next;
     const effective = flight && !flight.telemetryReady ? Math.min(progress, .61) : progress;
@@ -228,9 +236,9 @@
   function fitLight(focus, bounds) {
     if (bounds) shadowBox.copy(bounds);
     else shadowBox.setFromObject(flight.group);
-    if (flight.telemetryReady) {
+    const amount = smooth((focus - .25) / .70);
+    if (flight.telemetryReady && (!sonoran || amount > 0)) {
       boardBox.setFromObject(flight.board);
-      const amount = smooth((focus - .25) / .70);
       shadowBox.min.lerp(boardBox.min, amount); shadowBox.max.lerp(boardBox.max, amount);
     }
     const span = Math.max(...shadowBox.getSize(corner).toArray(), .07303), padding = span * .06;
@@ -355,7 +363,8 @@
       const capture = capturePose, revision = poseRevision, drawnLayout = layoutRevision;
       const kind = capture?.type || (!landingDone ? 'landing' : 'progress');
       const value = capture?.type === 'progress' ? capture.value : effective;
-      const started = performance.now(), ratio = pixelRatio(false);
+      const moving = !capture && (kind === 'landing' || effective !== targetProgress || performance.now() - lastMotionInputAt < motionQuietMs);
+      const started = performance.now(), ratio = pixelRatio(false, moving);
       const pose = capture?.type === 'landing' ? flight.setLanding(capture.value) : capture?.type === 'progress' ? flight.setProgress(capture.value) : !landingDone ? flight.setLanding(landingElapsed / 5400) : flight.setProgress(effective);
       const sky = drawPose(pose), assemblyError = flight.assemblyError();
       needsDrain = true;
@@ -388,10 +397,11 @@
       canvas.style.visibility = ''; root.dataset.aircraftWarmMask = 'false'; root.classList.add('is-ready');
       presentedRevision = revision; root.dataset.aircraftPresentedRevision = String(revision);
       report.published = true; root.dataset.aircraftFrames = String(++frameCount);
-      if (!root.dataset.aircraftFirstLiveMs) {
-        root.dataset.aircraftFirstLiveMs = performance.now().toFixed(1);
-        if (sonoran) ensureTelemetry();
-      }
+      root.dataset.aircraftFirstLiveMs ||= performance.now().toFixed(1);
+      // Raw transfer follows trainer initialisation, but reconstructing the
+      // avionics can monopolise the same thread as an in-progress runway draw.
+      // Build only after landing or on scroll towards the telemetry chapter.
+      if (sonoran && !flight.telemetryReady && kind === 'progress' && (shownProgress >= .34 || (shownProgress === 0 && progress === 0))) ensureTelemetry();
       if (!landingClockStarted && !landingDone && landingEntered && !capture) { landingClockStarted = true; previousTime = performance.now(); }
       skip.hidden = !(!landingDone && landingEntered && !capture);
       if (capture || renderedProgress === (flight.telemetryReady ? progress : Math.min(progress, .61))) scrubTime = 0;
@@ -402,6 +412,13 @@
       liveBusy = false;
       if (!failed && aircraftVisible() && (needsDrain || presentedRevision !== poseRevision || root.dataset.aircraftWarmMask === 'true' || (!capturePose && ((!landingDone && landingEntered) || (scrub && renderedProgress !== (flight.telemetryReady ? progress : Math.min(progress, .61))))))) request();
       else if (!failed && !visible) prepareInBackground();
+      else if (sonoran && !failed && !capturePose && aircraftVisible() && bufferRatio < desiredRatio && !motionQuietTimer) {
+        // An input frame may catch the target immediately on a slow device.
+        // Hold motion resolution through that native wheel burst, then issue
+        // one full-resolution repaint rather than cycling DPR on every tick.
+        motionQuietTimer = setTimeout(() => { motionQuietTimer = 0; request(); },
+          Math.max(0, motionQuietMs - (performance.now() - lastMotionInputAt)));
+      }
     }
   }
   function fail(error) {
@@ -529,7 +546,7 @@
     enable();
     if (ready) {
       layout(); request();
-      if (!sonoran || root.dataset.aircraftFirstLiveMs || !visible) ensureTelemetry();
+      if (!sonoran || !visible) ensureTelemetry();
       return;
     }
     if (loading) return;

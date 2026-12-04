@@ -51,7 +51,7 @@ function sourceHarness(sonoran = false) {
     desiredRatio: 1, bufferWidth: 0, bufferHeight: 0, bufferRatio: 0,
     width: 1440, height: 900, rootTop: 1000, distance: 2790, progress: 0, lastScroll: 1000, scrollY: 1000, innerHeight: 900, devicePixelRatio: 1,
     landingDone: false, landingElapsed: 0, previousTime: 0, landingEntered: true, landingClockStarted: false, capturePose: undefined,
-    renderedProgress: 0, scrubTime: 0, directScrub: false, scrub: require('../assets/v2-scroll-smoothing.js'),
+    renderedProgress: 0, scrubTime: 0, directScrub: false, lastMotionInputAt: -Infinity, motionQuietTimer: 0, motionQuietMs: 140, scrub: require('../assets/v2-scroll-smoothing.js'),
     clamp: value => Math.max(0, Math.min(1, value)), allowed: () => true,
     skip: { hidden: true }, links: [{ focus() {} }], bar: { style: {} },
     flight: { telemetryReady: true, setLanding(value) { return { landing: Math.max(0, Math.min(1, value)), progress: 0, phase: value >= 1 ? 'stopped' : 'approach', separated: false }; }, setProgress(value) { return { landing: 1, progress: value, phase: value === 0 ? 'stopped' : 'progress', separated: value > .62 }; }, assemblyError: () => 0 },
@@ -109,16 +109,46 @@ async function sourceTests() {
   }
   {
     const h = sourceHarness(true);
+    h.context.flight.telemetryReady = false;
     h.context.needsDrain = false; h.hold(); h.request(); await h.frame();
     assert.equal(h.telemetryStarts.length, 0, 'A submitted runway frame cannot start next-chapter reconstruction');
     h.releaseExisting(); await h.advance(4);
-    assert.equal(h.telemetryStarts.length, 1, 'Only the first completed runway frame unlocks telemetry');
-    assert.equal(h.telemetryStarts[0].firstLive, h.snapshot().aircraftFirstLiveMs);
-    assert.equal(h.telemetryStarts[0].pending, 0);
+    assert.equal(h.telemetryStarts.length, 0, 'Completing the first frame does not interrupt the visible landing with reconstruction');
+    assert.equal(h.snapshot().aircraftFrames, '1');
+    assert.ok(h.canvas.width * h.canvas.height <= 820000, 'Moving runway draw is bounded by the Projects fill-rate budget');
     h.hold(false); await h.frame();
-    assert.equal(h.telemetryStarts.length, 1, 'Continued landing frames do not retrigger the first-frame hook');
+    assert.equal(h.telemetryStarts.length, 0, 'No telemetry reconstruction mid-landing');
+    await h.frame(5500);
+    assert.equal(h.telemetryStarts.length, 1, 'Settling at the end of the landing unlocks reconstruction');
+    assert.equal(h.telemetryStarts[0].firstLive, h.snapshot().aircraftFirstLiveMs);
+    assert.equal(h.telemetryStarts[0].pending, 0, 'Not while a runway draw is in flight');
+    assert.equal(h.canvas.width, 1440, 'Settled runway restores exact full-resolution buffer');
     assert.deepEqual(h.failures, []);
-    reports.push({ name: 'projects-telemetry-reconstruction-after-runway-fence' });
+    reports.push({ name: 'projects-telemetry-reconstruction-after-landing-and-full-still' });
+  }
+  {
+    const h = sourceHarness(true);
+    h.context.flight.telemetryReady = false;
+    h.context.needsDrain = false; h.request(); await h.frame();
+    h.scroll(.12); await h.settle();
+    assert.equal(h.telemetryStarts.length, 0, 'A scroll into the early peel does not decode late telemetry');
+    h.scroll(.46); await h.frame();
+    assert.ok(h.telemetryStarts.length > 0, 'Skipping ahead toward telemetry prepares the board');
+    assert.deepEqual(h.failures, []);
+    reports.push({ name: 'projects-telemetry-reconstruction-on-early-skip-toward-board' });
+  }
+  {
+    const h = sourceHarness(true);
+    h.context.landingDone = true; h.context.needsDrain = false; h.context.directScrub = true;
+    h.scroll(.20); await h.frame();
+    near(h.snapshot().lastFrame.value, .20, 'Direct native input retains pass-through');
+    assert.ok(h.canvas.width * h.canvas.height <= 820000, 'Direct input retains motion resolution even when it instantly reaches the target');
+    h.scroll(.21); await h.frame();
+    assert.ok(h.canvas.width < 1440);
+    await h.settle();
+    assert.equal(h.canvas.width, 1440, 'Exactly one full-resolution still repaints after native input goes quiet');
+    assert.equal(h.draws.filter(x => x.width === 1440).length, 1);
+    reports.push({ name: 'projects-wheel-or-touch-burst-keeps-one-motion-buffer-until-quiet' });
   }
   {
     const h = sourceHarness(); h.context.needsDrain = false; h.hold(); h.request(); await h.frame();

@@ -120,6 +120,7 @@
       bounds.set(name, new T.Box3());
     });
     const target = new T.Vector3(), direction = new T.Vector3(), corner = new T.Vector3();
+    const cameraRight = new T.Vector3(), shift = new T.Vector3();
     let mobile = false, lastWidth = 0, lastHeight = 0, endpoints;
     function place(progress, compact, interaction) {
       const settle = range(progress, 0, .311);
@@ -166,7 +167,39 @@
       }
       return {target:aim, direction:ray, distance:distance*1.035, visualCentre:(mobile ? .535 : .555)+midY*.5/1.035};
     }
-    function frame(camera, progress, width, height, interaction) {
+    function alignColumns(camera, columns) {
+      if (!columns || columns.length !== names.length) return;
+      // Translate along the camera's horizontal axis (parallel to the floor).
+      // It does not change camera depth, so every projected corner moves
+      // linearly with the translation, even with perspective and hover lift.
+      cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
+      names.forEach((name, index) => {
+        if (!Number.isFinite(columns[index])) return;
+        const box = bounds.get(name), wrapper = objects.get(name).wrapper;
+        const centre = offset => {
+          let min = Infinity, max = -Infinity;
+          for (let i = 0; i < 8; i++) {
+            corner.set(i&1?box.max.x:box.min.x,i&2?box.max.y:box.min.y,i&4?box.max.z:box.min.z);
+            const x = corner.addScaledVector(cameraRight, offset).project(camera).x;
+            min = Math.min(min, x); max = Math.max(max, x);
+          }
+          return (min + max) * .5;
+        };
+        const initial = centre(0), slope = centre(1) - initial;
+        if (!Number.isFinite(slope) || slope <= 0) return;
+        let offset = (columns[index] - initial) / slope;
+        // The extremal corner can change as the axis-aligned box slides.
+        // Refine at the provisional position rather than moving the camera.
+        for (let i = 0; i < 2; i++) {
+          const at = centre(offset), localSlope = centre(offset + .01) - at;
+          offset += (columns[index] - at) * .01 / (localSlope || slope * .01);
+        }
+        shift.copy(cameraRight).multiplyScalar(offset);
+        wrapper.position.add(shift); box.translate(shift);
+      });
+      group.updateMatrixWorld(true);
+    }
+    function frame(camera, progress, width, height, interaction, columns) {
       const compact = width <= 760;
       if (!endpoints || compact!==mobile || width!==lastWidth || height!==lastHeight) {
         mobile=compact;lastWidth=width;lastHeight=height;
@@ -186,12 +219,15 @@
       const journey = 0, zoom = 0, a=endpoints[0], b=endpoints[1];
       target.copy(a.target).lerp(b.target,journey);
       direction.copy(a.direction).lerp(b.direction,journey).normalize();
-      const distance = a.distance + (b.distance-a.distance)*zoom;
+      // Leave a fixed margin for the outer cards at the widest exploded pose
+      // and on hover. The world scale and part transforms do not change.
+      const distance = (a.distance + (b.distance-a.distance)*zoom) * (columns ? 1.18 : 1);
       // Preserve depth precision for thin native board and mask surfaces.
       camera.near=Math.max(.1,distance*.12);camera.far=Math.max(80,distance*3);
       camera.clearViewOffset();camera.aspect=width/height;camera.position.copy(target).addScaledVector(direction,distance);camera.lookAt(target);camera.updateProjectionMatrix();
       const visualCentre = a.visualCentre+(b.visualCentre-a.visualCentre)*journey;
       camera.setViewOffset(width,height,0,(.5-visualCentre)*height,width,height);camera.updateMatrixWorld(true);
+      alignColumns(camera, columns);
       return {target:target.clone(), distance, journey, chapter:0};
     }
     function stats() {
