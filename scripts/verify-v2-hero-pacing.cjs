@@ -55,7 +55,7 @@ function harness({ unsupported = false, withoutLoadingEffect = false, withBlink 
   const nodes = new Map([['[data-assembly-canvas]', canvas], ['.v2-assembly-sticky', stage]]);
   root.querySelector = key => { if (!nodes.has(key)) nodes.set(key, node()); return nodes.get(key); };
   root.querySelectorAll = key => key === '[data-assembly-select]' ? selectors : posters;
-  const document = { ...events(), hidden: false, querySelector: selector => selector === '.v2-header' ? header : root, head: { append() { throw new Error('Unexpected script transport'); } }, createElement(name) {
+  const document = { ...events(), documentElement: node(), hidden: false, querySelector: selector => selector === '.v2-header' ? header : root, head: { append() { throw new Error('Unexpected script transport'); } }, createElement(name) {
     assert.equal(name, 'canvas'); return { getContext: () => ({ createRadialGradient: () => ({ addColorStop() {} }), fillRect() {}, drawImage() {} }) };
   } };
   class Vector {
@@ -100,6 +100,11 @@ function harness({ unsupported = false, withoutLoadingEffect = false, withBlink 
   };
   const loaderReady = [], loaderFailed = [];
   const reduced = { ...events(), matches: false };
+  const media = new Map([['(prefers-reduced-motion: reduce)', reduced]]);
+  const matchMedia = query => {
+    if (!media.has(query)) media.set(query, { ...events(), matches: false });
+    return media.get(query);
+  };
   const connection = { ...events(), saveData: false };
   let intersection;
   const window = { ...events(), THREE, V2HeroAssets: { prefetch: async () => {}, load: name => gates[name].promise },
@@ -107,7 +112,7 @@ function harness({ unsupported = false, withoutLoadingEffect = false, withBlink 
     V2HeroMotion: { apply() {}, prepare() {} }, V2HeroLoading: { create: () => ({ setPose() {}, modelReady(index) { loaderReady.push(index); }, modelFailed(index) { loaderFailed.push(index); }, suspend() {} }) },
   };
   if (withoutLoadingEffect) delete window.V2HeroLoading;
-  const context = vm.createContext({ window, document, navigator: { connection }, matchMedia: () => reduced, performance: { now: () => now },
+  const context = vm.createContext({ window, document, navigator: { connection }, matchMedia, performance: { now: () => now },
     AbortController, Map, console: { warn: (...args) => warnings.push(args.map(String).join(' ')) },
     innerWidth: stage.clientWidth, innerHeight: stage.clientHeight, devicePixelRatio: 1, scrollY: 0, scrollTo() {}, CustomEvent: class { constructor(type, options) { Object.assign(this, { type }, options); } },
     addEventListener: window.addEventListener, requestAnimationFrame(callback) { const id = ++sequence; raf.set(id, callback); return id; }, cancelAnimationFrame(id) { raf.delete(id); },
