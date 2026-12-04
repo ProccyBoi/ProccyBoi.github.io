@@ -2501,3 +2501,34 @@ p { line-height: 1.65; }
 .v1-find-status:not(:empty) { margin:.6rem 0 0; color:var(--muted); font:400 .875rem/1.5 var(--sans); }
 .v1-find-status:empty { margin:0; }
 [data-v1-results] [hidden], [data-v1-results] .project-jumpbar[hidden] { display:none !important; }
+
+/* The original portfolio keeps its layout; typography carries the hierarchy. */
+.legacy-editorial :is(.home-intro-copy h1, .about-hero-copy h1, .page-hero-inner h1) {
+  font-weight: 550;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.legacy-editorial .home-intro-copy > .home-kicker {
+  font: 450 .875rem/1.5 var(--sans);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.legacy-editorial .home-role {
+  font-weight: 450;
+  max-width: 28ch;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+.legacy-editorial :is(.home-intro-copy > p:not(.home-kicker, .home-role), .about-hero-copy > p, .page-hero-inner > p) {
+  max-width: 44ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.legacy-editorial .home-project-caption {
+  grid-template-columns: minmax(0, 1fr);
+}
+.legacy-editorial .home-project-caption::before { content: none; }
+.legacy-editorial .home-project-caption > :is(strong, span) { grid-column: 1; }
+.legacy-editorial .home-project-caption strong { font-weight: 550; }
+.legacy-editorial .home-project-caption > span { line-height: 1.55; }

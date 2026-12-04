@@ -19,6 +19,12 @@ assert.match(legacy, /href="\/v1\/#main"/);
 assert.match(legacy, /<main id="main"/);
 assert.match(legacy, /<a href="projects\/">/);
 assert.match(legacy, /<a href="book\/">/);
+for (const route of ['v1/', 'projects/', 'about/']) {
+  const document = read(route+'index.html');
+  const brand = document.match(/<a class="brand brand-plain" href="([^"]+)">/)?.[1];
+  assert.ok(brand, route+' must provide a home link');
+  assert.equal(new URL(brand, 'https://proccyboi.github.io/').pathname, '/v1/', route+' must return to the original home');
+}
 const promotion = entry.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(promotion, 'inline redirect must run before fallback');
 assert.ok(entry.indexOf(promotion) < entry.indexOf('http-equiv="refresh"'));

@@ -1,4 +1,4 @@
-/* Keep primary phone destinations in reach; build the text-only menu on demand. */
+/* A quiet masthead on phones; build the text-only menu on demand. */
 (() => {
   'use strict';
   const header = document.querySelector('.v2-header'), primary = header?.querySelector('.v2-nav');
@@ -10,12 +10,8 @@
   const nativeProject = originals.find(a => new URL(a.href).pathname === '/v2/projects/');
   if (!nativeProject) return;
   const current = location.pathname, listing = '/v2/projects/', marker = 'v2WayfinderOpen';
-  const nativeAbout = originals.find(a => new URL(a.href).pathname === '/v2/about/' && !new URL(a.href).hash);
   const icons = {
-    home:'M3.5 10 12 3.5l8.5 6.5M6 9v10h4v-5h4v5h4V9',
-    projects:'M3.5 5.5h17v13h-17zM7 9h3v3h4v3h3M7 15h1',
-    about:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 20v-1a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v1',
-    menu:'M4 6h16M4 12h16M4 18h16',
+    menu:'M3 9h18M8 15h13',
     close:'m6 6 12 12M18 6 6 18'
   };
   const node = (tag, cls, text) => {
@@ -49,23 +45,21 @@
     }
     return result.pathname + result.search + '#collection';
   };
-  let rail, home, projects, about, trigger, sheet, close, panelTitle, pending, historyEntry = false;
+  let rail, home, projects, trigger, sheet, close, panelTitle, pending, historyEntry = false;
   const hasMarker = () => history.state?.[marker] === true;
   const stripMarker = () => { if (hasMarker()) { const state = {...history.state}; delete state[marker]; history.replaceState(state,''); } };
   const makeRail = () => {
     rail = node('nav','v2-waybar'); rail.setAttribute('aria-label','Primary navigation');
-    home = link('Home','/v2/'); home.prepend(icon('home'));
-    projects = link('Projects',collectionURL()); projects.prepend(icon('projects'));
+    home = link('AC','/v2/','v2-way-mark'); home.setAttribute('aria-label','Home');
+    projects = link('Projects',collectionURL());
     for (const type of ['focus','pointerdown','click']) projects.addEventListener(type,() => projects.href = collectionURL());
-    about = link('About',nativeAbout?.href || '/v2/about/'); about.prepend(icon('about'));
     trigger = node('button','','Menu'); trigger.type='button'; trigger.dataset.wayMenu='';
     trigger.setAttribute('aria-haspopup','dialog'); trigger.setAttribute('aria-expanded','false');
-    trigger.prepend(icon('menu')); trigger.addEventListener('click',open);
+    trigger.append(icon('menu')); trigger.addEventListener('click',open);
     if (current === '/v2/') home.setAttribute('aria-current','page');
     else if (current.startsWith(listing)) projects.setAttribute('aria-current',current === listing ? 'page' : 'location');
-    else if (current === '/v2/about/') about.setAttribute('aria-current','page');
-    else if (originals.some(a => a !== nativeProject && a !== nativeAbout && new URL(a.href).pathname === current)) trigger.dataset.current='';
-    rail.append(home,projects,about,trigger); header.before(rail);
+    else if (originals.some(a => a !== nativeProject && new URL(a.href).pathname === current)) trigger.dataset.current='';
+    rail.append(home,projects,trigger); header.before(rail);
   }
   function makeSheet() {
     sheet = node('dialog','v2-way-sheet'); sheet.id='v2-way-sheet';
@@ -90,7 +84,7 @@
     }
 
     const more=node('nav','v2-way-links'); more.setAttribute('aria-label','Portfolio links');
-    for (const original of originals.filter(a=>a!==nativeProject && a!==nativeAbout)) {
+    for (const original of originals.filter(a=>a!==nativeProject)) {
       const url=new URL(original.href);
       const name=original.textContent.replace(/↗/g,'').trim().replace(/^CV$/,'View CV');
       const a=link(name,url.pathname+url.search+url.hash);
@@ -184,7 +178,7 @@
       if(!rail)makeRail();
       root.setAttribute('data-v2-way','');
       if(last && header.contains(last)){
-        const target=last===header.querySelector('.v2-brand')?home:last===nativeProject?projects:last===nativeAbout?about:trigger;
+        const target=last===header.querySelector('.v2-brand')?home:last===nativeProject?projects:trigger;
         target.focus({preventScroll:true});
       }
     } else {

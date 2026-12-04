@@ -29,7 +29,9 @@
   const backgroundSettled = new Promise(resolve => { settleBackground = resolve; });
   window.V2SelectedWork = Object.freeze({backgroundSettled,preparationState:()=>failed?'unavailable':!allowed()?'static':backgroundDone?'ready':preparationEligible()?'requested':'deferred',isPreparing:()=>Boolean((backgroundBusy||initialization)&&preparationEligible()),isDeferred:()=>!preparationEligible()&&!backgroundDone,isVisible:()=>Boolean(visible&&track&&!failed&&activePage&&!document.hidden&&allowed())});
   const reduced = matchMedia('(prefers-reduced-motion: reduce)'), short = matchMedia('(max-height:600px)');
-  const allowed = () => !reduced.matches && !short.matches && !navigator.connection?.saveData && Boolean(window.DecompressionStream);
+  const phone = matchMedia('(max-width: 640px)');
+  const plainPhone = () => phone.matches && !document.documentElement.classList.contains('v2-3d-requested');
+  const allowed = () => !plainPhone() && !reduced.matches && !short.matches && !navigator.connection?.saveData && Boolean(window.DecompressionStream);
   const scripts = window.V2HeroScripts ||= new Map();
   const script = url => {
     if (!scripts.has(url)) scripts.set(url, new Promise((resolve,reject) => {
@@ -415,6 +417,7 @@
   document.addEventListener('visibilitychange',()=>{invalidate();publishPriority();previousTime=0;current=progress;if(document.hidden){cancelAnimationFrame(frame);frame=0;}else{updateScroll();prepareInBackground();}});
   addEventListener('pagehide',()=>{activePage=false;invalidate();publishPriority();cancelAnimationFrame(frame);frame=0;previousTime=0;});
   addEventListener('pageshow',()=>{activePage=true;previousTime=0;updateScroll();prepareInBackground();});
+  phone.addEventListener?.('change', start);
   reduced.addEventListener?.('change',start);short.addEventListener?.('change',start);navigator.connection?.addEventListener?.('change',start);
   root.dataset.selectedFrames='0';root.dataset.selectedSubmittedFrames='0';root.dataset.selectedCompletedFrames='0';root.dataset.selectedWarmFrames='0';root.dataset.selectedPreparationFrames='0';root.dataset.selectedWarmPosesCompleted='0';root.dataset.selectedModelsReady='0';
   start();
