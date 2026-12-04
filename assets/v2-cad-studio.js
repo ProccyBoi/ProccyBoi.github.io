@@ -18,12 +18,12 @@
     const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 50);
     camera.position.set(0, 0, 8);
     camera.lookAt(0, 0, 0);
-    scene.add(new T.HemisphereLight(0xffffff, 0xb6c0c2, 0.72));
+    scene.add(new T.HemisphereLight(0xffffff, 0xbdbdb5, 0.78));
 
     const lights = [
-      [0xfff5e6, 1.35, -4, 7, 8],
-      [0xdaeaff, 0.7, 5, 2, 4],
-      [0xffffff, 0.45, -5, -4, 3]
+      [0xfff9ef, 1.27, -4, 7, 8],
+      [0xe4ebea, 0.64, 5, 2, 4],
+      [0xfff5e9, 0.51, -5, -4, 3]
     ];
     lights.forEach(([color, power, x, y, z], index) => {
       const light = new T.DirectionalLight(color, power);
@@ -39,7 +39,7 @@
     });
 
     const room = new T.Scene();
-    room.background = new T.Color(0xb5bfc1);
+    room.background = new T.Color(0xb9beb8);
     const material = new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide });
     material.color.multiplyScalar(3);
     const panel = new T.Mesh(new T.PlaneGeometry(8, 12), material);

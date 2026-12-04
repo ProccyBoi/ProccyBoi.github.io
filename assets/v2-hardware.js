@@ -94,7 +94,7 @@
       if(loading||ready)return;loading=true;start.disabled=true;showRetry(false);showStatus('Loading assembly…');root.dataset.hardwareState='loading';const token=++generation;
       try{
         if(!window.THREE)await script('/assets/vendor/three.min.js');if(!window.THREE.GLTFLoader)await script('/assets/vendor/GLTFLoader.js');
-        if(!window.V2CadStudio)await script('/assets/v2-cad-studio.js');
+        if(!window.V2CadStudio)await script('/assets/v2-cad-studio.js?v=board-view-1');
         if(!window.V2CadGeometry)await script('/assets/v2-assembly-models.js?v=mechanics-20261003');if(!window.V2HardwareModels)await script('/assets/v2-hardware-models.js?v=dash-refined-20261025');
         if(token!==generation)return;const T=window.THREE;
         if(!renderer){

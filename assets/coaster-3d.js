@@ -673,6 +673,7 @@
   stage.addEventListener('pointerup', stopDrag);
   stage.addEventListener('pointercancel', stopDrag);
   stage.addEventListener('wheel', (event) => {
+    if (compactViewer && document.activeElement !== stage) return;
     event.preventDefault();
     targetDistance = THREE.MathUtils.clamp(targetDistance + event.deltaY * 0.06, 92, 205);
     invalidate();
@@ -729,6 +730,12 @@
 
   stage.addEventListener('keydown', (event) => {
     if (compactViewer && event.key === 'Escape') { hoverPoint = null; setPartPanel(null); event.preventDefault(); return; }
+    if (compactViewer && event.key === 'Home') { event.preventDefault(); setPreset('iso'); invalidate(); return; }
+    if (compactViewer && ['+', '=', '-'].includes(event.key)) {
+      event.preventDefault();
+      targetDistance = THREE.MathUtils.clamp(targetDistance + (event.key === '-' ? 8 : -8), 92, 205);
+      invalidate(); return;
+    }
     if (event.key === '1') { setVessel('none'); event.preventDefault(); return; }
     if (event.key === '2') { setVessel('cup'); event.preventDefault(); return; }
     const step = THREE.MathUtils.degToRad(4);

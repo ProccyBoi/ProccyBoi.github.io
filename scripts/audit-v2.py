@@ -368,7 +368,9 @@ def main() -> int:
     category_counts = Counter()
     if collection:
         for link in collection.tags("a"):
-            if "data-v2-project" not in link.attrs:
+            primary = "data-v2-project" in link.attrs
+            subproject = "data-v2-project-subentry" in link.attrs
+            if not primary and not subproject:
                 continue
             # Demo shortcuts are indexed separately, including links into
             # existing projects. Full URL/fragment validation still runs below.
@@ -381,8 +383,9 @@ def main() -> int:
                 if match.group(1) in collection_projects:
                     error(collection.path, f"duplicate collection project: {match.group(1)}", link.line)
                 collection_projects.add(match.group(1))
-                category_counts[link.project_group] += 1
-                category_counts["all"] += 1
+                if primary:
+                    category_counts[link.project_group] += 1
+                    category_counts["all"] += 1
         expected_projects = v2_projects - STANDALONE_TOOLS
         if collection_projects != expected_projects:
             error(collection.path, f"collection and project inventory differ: {', '.join(sorted(collection_projects ^ expected_projects))}")
@@ -394,7 +397,8 @@ def main() -> int:
                     error(collection.path, f"category count must be {expected} for {link.attrs['data-v2-category']}", link.line)
     try:
         sitemap_urls = {node.text for node in ET.parse(ROOT / "sitemap.xml").iter() if node.tag.rsplit("}", 1)[-1] == "loc"}
-        for slug in v2_projects:
+        # Standalone teaching tools remain available by direct URL but are not public catalogue entries.
+        for slug in v2_projects - STANDALONE_TOOLS:
             if f"{ORIGIN}/v2/projects/{slug}/" not in sitemap_urls:
                 error(ROOT / "sitemap.xml", f"missing project route: {slug}")
         for url in sitemap_urls:

@@ -33,8 +33,9 @@
     const clear = document.querySelector('[data-v2-clear-filters]');
     const controls = document.querySelector('.v2-collection-controls');
     const normalize = value => value.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
-    const searchable = new Map(groups.flatMap(group => [...group.querySelectorAll('[data-v2-project]')].map(card => [card, normalize(card.textContent)])));
-    const validCategory = value => categories.some(link => link.dataset.v2Category === value) ? value : 'all';
+    const searchable = new Map(groups.flatMap(group => [...group.querySelectorAll('[data-v2-project]')].map(card => [card, normalize([card.textContent, card.dataset.v2Keywords, card.closest('.v2-project-family')?.querySelector('[data-v2-project-subentry]')?.textContent].filter(Boolean).join(' '))])));
+    const editorial = document.body.classList.contains('v2-collection-editorial');
+    const validCategory = value => editorial && value === 'archive' ? 'hardware' : categories.some(link => link.dataset.v2Category === value) ? value : 'all';
     const params = new URLSearchParams(location.search);
     let category = validCategory(params.get('category'));
     search.value = params.get('q') || '';
@@ -71,11 +72,14 @@
       categories.forEach(link => link.dataset.v2Category === category ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
       status.hidden = !query && category === 'all';
       if (clear) clear.hidden = status.hidden;
+      document.querySelectorAll('.v2-project-family').forEach(family => {
+        family.hidden = Boolean(family.querySelector('[data-v2-project]')?.hidden);
+      });
       const resultParts = [];
       if (total) resultParts.push(`${total} ${total === 1 ? 'project' : 'projects'}`);
-      if (relatedTools) resultParts.push(`${relatedTools} ${relatedTools === 1 ? 'demo or tool' : 'demos and tools'}`);
+      if (relatedTools) resultParts.push(`${relatedTools} ${editorial ? (relatedTools === 1 ? 'interactive demo' : 'interactive demos') : (relatedTools === 1 ? 'demo or tool' : 'demos and tools')}`);
       const resultSummary = total && relatedTools ? `${total + relatedTools} results: ${resultParts.join('; ')}` : resultParts.join('');
-      status.textContent = resultParts.length ? `${resultSummary}${query ? ` matching “${search.value.trim()}”` : ''}.` : 'No results match these filters. Clear filters to see all projects, demos and tools, or try another term.';
+      status.textContent = resultParts.length ? `${resultSummary}${query ? ` matching “${search.value.trim()}”` : ''}.` : editorial ? 'No results match. Reset the filters or try another term.' : 'No results match these filters. Clear filters to see all projects, demos and tools, or try another term.';
       if (anchoredResults) categories.forEach(link => {
         link.href = resultURL(search.value.trim(), link.dataset.v2Category);
       });
@@ -86,7 +90,7 @@
       event.preventDefault();
       category = link.dataset.v2Category;
       apply(true);
-      const headerHeight = document.querySelector('.v2-header')?.offsetHeight || 0;
+      const headerHeight = document.querySelector('.v2-waybar')?.offsetHeight || document.querySelector('.v2-header')?.offsetHeight || 0;
       if (controls.getBoundingClientRect().top < headerHeight) scrollTo({top: controls.offsetTop - headerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
     }));
     search.addEventListener('input', () => apply(true));

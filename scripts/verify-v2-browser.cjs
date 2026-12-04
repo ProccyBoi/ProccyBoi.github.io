@@ -41,8 +41,8 @@ async function posters(page) {
     assert.equal(await page.locator('[data-assembly-explore]').getAttribute('href'),routes[0],'First screen has a genuine project link independently of scene selectors');
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('#overview .v2-proof-row').count(),3,'Three concise proof rows');
-    assert.deepEqual(await page.locator('#overview .v2-proof-image').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/skylabs/','/v2/projects/kiku/','/v2/projects/tramtrace/']);
-    assert.deepEqual(await page.locator('#demos .v2-build-links > a').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/dash/#explore','/v2/projects/kiku/#overview','/v2/projects/skylabs/reflow/'],'Three purposeful build destinations');
+    assert.deepEqual(await page.locator('#overview .v2-proof-image').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/skylabs/','/v2/projects/isolated-glitch-tester/','/v2/projects/tramtrace/']);
+    assert.deepEqual(await page.locator('#demos .v2-build-links > a').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/skylabs/reflow/','/v2/projects/dash/#explore','/v2/projects/kiku/#overview'],'Three purposeful build destinations');
     assert.deepEqual(await page.locator('[data-framework-collection] .v2-framework-card').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/framework-expansion-card/','/v2/projects/framework-dual-usb/','/v2/projects/framework-raspberry-pi/','/v2/projects/framework-logic-analyser/'],'Four Framework assemblies remain discoverable');
     await page.locator('[data-assembly-select="1"]').click();
     await page.waitForFunction(()=>document.querySelector('[data-assembly]').dataset.assemblyActive==='dash');
@@ -63,10 +63,10 @@ async function posters(page) {
     await page.locator('[data-v2-menu]').click();
     await page.locator('[data-v2-nav] a[href="/v2/projects/"]').click();
     await page.waitForURL('**/v2/projects/');
-    assert.equal(await page.locator(primary).count(),17,'17 primary projects');
-    assert.equal(await page.locator(demos).count(),8,'Eight interactive entries are separate from the 17 projects');
+    assert.equal(await page.locator(primary).count(),16,'16 primary projects and the Switchmode subproject linked directly');
+    assert.equal(await page.locator(demos).count(),5,'Five interactive entries are separate from the project inventory');
     for(const tool of ['scopelab','lithography-animation','mosfet-operating-regions']){
-      assert.equal(await page.locator(primary+'[href="/v2/projects/'+tool+'/"]').count(),0);
+      assert.equal(await page.locator('[data-v2-project][href^="/v2/projects/'+tool+'/"]').count(),0);
     }
     const search=page.locator('[data-v2-search]');
     await search.fill('Framework');
@@ -91,14 +91,14 @@ async function posters(page) {
     assert.equal(await page.locator('[data-v2-project]:visible').count(),0);
     assert.match(await page.locator('[data-v2-search-status]').textContent(),/No results match/);
     await search.press('Escape');
-    assert.equal(await page.locator(primary+':visible').count(),17);
+    assert.equal(await page.locator(primary+':visible').count(),16);
     await page.locator('[data-v2-category="hardware"]').click();
-    assert.equal(await page.locator(primary+':visible').count(),14);
-    assert.match(await page.locator('[data-v2-search-status]').textContent(),/14 projects/);
+    assert.equal(await page.locator(primary+':visible').count(),15);
+    assert.match(await page.locator('[data-v2-search-status]').textContent(),/15 projects/);
     await page.locator('[data-v2-category="demos"]').click();
     assert.equal(await page.locator(primary+':visible').count(),0);
-    assert.equal(await page.locator(demos+':visible').count(),8);
-    assert.match(await page.locator('[data-v2-search-status]').textContent(),/8 demos and tools/);
+    assert.equal(await page.locator(demos+':visible').count(),5);
+    assert.match(await page.locator('[data-v2-search-status]').textContent(),/5 interactive demos/);
     await search.fill('firmware');
     assert.equal(await page.locator(demos+':visible').count(),1);
     await page.reload({waitUntil:'networkidle'});
@@ -107,11 +107,17 @@ async function posters(page) {
     await search.fill('Kiku');
     assert.equal(await page.locator(primary+':visible').count(),1);
     assert.equal(await page.locator(demos+':visible').count(),1);
-    assert.match(await page.locator('[data-v2-search-status]').textContent(),/2 results: 1 project; 1 demo or tool/);
+    assert.match(await page.locator('[data-v2-search-status]').textContent(),/2 results: 1 project; 1 interactive demo/);
+    await search.fill('RP2354B');
+    assert.equal(await page.locator(primary+':visible').count(),1,'Hidden specifications remain searchable');
+    assert.equal(await page.getByText('RP2354B',{exact:false}).count(),0,'Technical identifiers are not shown in the index');
+    await search.fill('isolated glitch tester');
+    assert.equal(await page.locator(primary+':visible').count(),1,'Searching the nested tester keeps its parent visible');
+    assert.ok(await page.locator('[data-v2-project-subentry]').isVisible());
     await search.press('Escape');
     await page.setViewportSize({width:320,height:900});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Collection overflows at 320px');
-    console.log('PASS TramTrace/Dash/Pi hero packs, three proof rows and build destinations, four Framework cards, keyboard/menu navigation, 17 projects plus 8 separate interactive entries, search and categories');
+    console.log('PASS TramTrace/Dash/Pi hero packs, three proof rows and build destinations, four Framework cards, keyboard/menu navigation, 16 projects plus one nested and five separate demos, search and categories');
     await page.setViewportSize({width:1280,height:900});
     for(const [route,prefix] of [['framework-expansion-card','framework'],['framework-dual-usb','dual-usb']]){
       await page.goto(base+'/v2/projects/'+route+'/',{waitUntil:'networkidle'});
@@ -182,8 +188,8 @@ async function posters(page) {
     await posters(staticPage);
     assert.equal(await staticPage.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await staticPage.goto(base+'/v2/projects/',{waitUntil:'networkidle'});
-    assert.equal(await staticPage.locator(primary+':visible').count(),17);
-    assert.equal(await staticPage.locator(demos+':visible').count(),8,'Demo destinations remain visible without JavaScript');
+    assert.equal(await staticPage.locator(primary+':visible').count(),16);
+    assert.equal(await staticPage.locator(demos+':visible').count(),5,'Demo destinations remain visible without JavaScript');
     await noJS.close();
     const reduced=await browser.newContext({reducedMotion:'reduce',viewport:{width:390,height:844}});
     const reducedPage=await reduced.newPage();observe(reducedPage);

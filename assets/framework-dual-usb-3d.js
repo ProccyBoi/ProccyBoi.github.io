@@ -954,6 +954,7 @@
   stage.addEventListener('pointerleave', event => { if (event.pointerType!=='touch'&&!pointers.size) resetPartPanel(); });
 
   stage.addEventListener('wheel', (event) => {
+    if (simplified && document.activeElement !== stage) return;
     event.preventDefault();
     targetDistance = limitZoom(targetDistance + event.deltaY * 0.035);
   }, { passive: false });
@@ -969,6 +970,7 @@
       showPartInfo(parts[keyboardPartIndex]); return;
     }
     if(simplified && event.key==='Escape'){event.preventDefault();resetPartPanel();return;}
+    if (simplified && event.key === 'Home') { event.preventDefault(); setPreset('iso'); return; }
     let handled = true;
     if (event.key === 'ArrowLeft') targetYaw += 0.12;
     else if (event.key === 'ArrowRight') targetYaw -= 0.12;

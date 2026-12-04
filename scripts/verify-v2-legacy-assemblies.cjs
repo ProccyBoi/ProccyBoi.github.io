@@ -170,7 +170,7 @@ function changed(before,after){
       if((process.env.LEGACY_SKIP_DESKTOP||'').split(',').includes(config.slug))continue;
       await page.goto(base+'/v2/projects/'+config.slug+'/',{waitUntil:'networkidle'});
       await page.locator(config.stage).scrollIntoViewIfNeeded();await page.locator(config.ready).waitFor({state:'attached',timeout:60000});await idle(page,config.root);
-      assert.equal(await page.locator(config.root+' button:visible').count(),1,'Only assembly toggle is visible');
+      assert.equal(await page.locator(config.root+' button:not([data-board-command]):visible').count(),1,'Only assembly toggle is visible');
       assert.equal(await page.locator(config.root+' select, '+config.root+' input').count(),0);
       assert.equal(await page.locator(config.button).textContent(),'Disassemble');
       const original=await snapshot(page);assert.ok(original.parts.length>10);

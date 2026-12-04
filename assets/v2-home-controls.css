@@ -1,23 +1,35 @@
-/* Compact V2 preview controls, with one quiet surface and a clear active item. */
-/* This versioned homepage sheet also updates visitors with a cached base sheet. */
+/* On entry, let the animation be the first thing visitors see. Re-show
+   navigation with scrolling or Tab; the no-JS header always stays available. */
 body.v2.v2-home:not(.v3-product){--v2-accent:#7bbcff;--v2-copper:#7bbcff;--v2-on-accent:#101820}
 body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbcff22}
-.v2-assembly-choices{position:relative;gap:4px;width:min(500px,52%);padding:4px;border:1px solid var(--v2-line);border-radius:12px;background:var(--v2-bg);counter-reset:none}
-.v2-assembly-preview-label{position:absolute;left:4px;bottom:calc(100% + 8px);color:var(--v2-muted);font-size:12px;line-height:1.4}
-.v2-assembly-choices button{justify-content:center;align-items:center;min-height:44px;padding:10px 8px;border:0;border-radius:8px;background:transparent;font-size:14px;text-align:center;counter-increment:none;transition:background .18s,color .18s}
-.v2-assembly-choices button::before,.v2-assembly-choices button::after{display:none}
-.v2-assembly-choices button[aria-pressed=true]{background:#7bbcff18;color:var(--v2-accent);box-shadow:inset 0 0 0 1px #7bbcff32}
-.v2-assembly-choices button:focus-visible{outline-offset:2px}
-.v2-assembly-explore{border-bottom-color:var(--v2-accent)}
-.v2-assembly-caption>p:last-child{margin-top:18px}
-@media(hover:hover){.v2-assembly-choices button:hover{background:var(--v2-panel);color:var(--v2-ink)}}
-@media(max-width:900px){.v2-assembly-choices{width:100%}.v2-assembly-caption{bottom:166px}}
-@media(max-width:600px){
-  .v2-assembly-choices button{flex-direction:row;font-size:13px;letter-spacing:0;padding-inline:4px;min-height:44px}
-  .v2-assembly-caption{bottom:160px}
-  .v2-assembly-caption>p:last-child{margin-top:12px}
+.v2-home > :is(.v2-header,.v2-waybar){transition:opacity .22s ease}
+.v2-home-quiet .v2-home > :is(.v2-header,.v2-waybar){visibility:hidden;opacity:0;pointer-events:none}
+.v2-home .v2-assembly-bottom{justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.v2-home .v2-assembly-navigation{align-items:center;justify-content:center;gap:2px 5px}
+.v2-home .v2-assembly-navigation a{border:0;padding:0 13px;min-height:44px;border-radius:999px}
+.v2-home .v2-assembly-navigation .v2-assembly-explore{background:rgba(236,235,227,.055);color:var(--v2-ink)}
+.v2-home .v2-assembly-navigation .v2-assembly-explore:hover{background:#7bbcff18;color:var(--v2-accent)}
+.v2-home .v2-assembly-choices{position:relative;width:auto;max-width:100%;display:flex;justify-content:center;gap:2px;counter-reset:none}
+.v2-home .v2-assembly-choices[hidden]{display:none}
+.v2-home .v2-assembly-choices button{justify-content:center;align-items:center;min-height:44px;padding:8px 13px;border:0;border-radius:999px;background:transparent;font-size:14px;line-height:1.25;text-align:center;counter-increment:none;transition:background .18s,color .18s}
+.v2-home .v2-assembly-choices button::before,.v2-home .v2-assembly-choices button::after{display:none}
+.v2-home .v2-assembly-choices button[aria-pressed=true]{background:#7bbcff18;color:var(--v2-accent)}
+.v2-home .v2-assembly-choices button:focus-visible{outline-offset:2px}
+.v2-home .v2-assembly-caption>p:last-child{margin-top:18px}
+@media(hover:hover){.v2-home .v2-assembly-choices button:hover{background:var(--v2-panel);color:var(--v2-ink)}}
+@media(max-width:900px){
+  .v2-home .v2-assembly-caption{bottom:155px}
+  .v2-home .v2-assembly-intro .v2-assembly-summary{margin-top:10px}
+  .v2-home .v2-assembly-bottom{gap:2px;flex-direction:column}
 }
-@media(max-width:360px){.v2-assembly-caption{bottom:184px}}
+@media(max-width:600px){
+  .v2-home .v2-assembly-bottom{left:16px;right:16px}
+  .v2-home .v2-assembly-choices button{flex-direction:row;font-size:13px;padding-inline:10px}
+  .v2-home .v2-assembly-caption{bottom:142px}
+  .v2-home .v2-assembly-caption>p:last-child{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.v2-home .v2-assembly-choices button,.v2-home > :is(.v2-header,.v2-waybar){transition:none}}
+
 /* The Framework quartet is a non-interactive background. Project names stay
    above it as ordinary links; the scene never takes pointer or touch input. */
 .v2-home [data-framework-background].is-scene .v2-selected-stage{background:transparent}

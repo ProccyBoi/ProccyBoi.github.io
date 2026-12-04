@@ -263,3 +263,59 @@ body.v2-book {
   .v2-book:not(.v2-ready) .v2-brand { width: 100%; }
   .v2-book:not(.v2-ready) .v2-nav { flex-wrap: wrap; column-gap: 20px; }
 }
+
+/* One quiet photographic opening. Booking remains an ordinary, focused form. */
+.v2-book .booking-hero{border:0}
+.v2-book .booking-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(1.5rem,4vw,4.5rem);padding-block:clamp(1.5rem,4vw,4rem) clamp(1.6rem,3.6vw,3.6rem);align-items:center}
+.v2-book .booking-hero-copy h1{max-width:none;margin:0 0 .25em;font-size:clamp(3.15rem,6.2vw,6rem);line-height:1;letter-spacing:-.062em;text-wrap:balance}
+.v2-book .booking-hero-copy>p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.55;max-width:34ch;color:#c4c4bd}
+.v2-book .booking-clock{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .6rem;margin-top:1.5rem;padding:0;border:0;background:none}
+.v2-book .booking-clock strong{margin:0;font:500 .96rem/1.45 var(--v2-font)}
+.v2-book .booking-clock span,.v2-book .booking-clock small{font:400 .82rem/1.5 var(--v2-font);text-transform:none;letter-spacing:0}
+.v2-book .booking-clock small{flex:0 0 100%}
+.v2-book .booking-hero-art{position:relative;margin:0;aspect-ratio:2.05;overflow:hidden;border-radius:clamp(1.1rem,2.5vw,2.3rem);background:#1d211f;isolation:isolate}
+.v2-book .booking-hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.v2-book .booking-hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#1021313a,transparent 60%);pointer-events:none}
+.v2-book .booking-desk{padding-block:clamp(2rem,4vw,4.5rem)}
+.v2-book .booking-notes h2{font-size:clamp(1.35rem,2.5vw,2.15rem);margin-bottom:1.15rem}
+.v2-book .booking-choice-group legend{border:0;padding-top:0}
+.v2-book :is(.duration-options,.format-options){border:0;border-radius:1.15rem;gap:.3rem;padding:.3rem;background:#1d1e1b;overflow:visible}
+.v2-book :is(.duration-options,.format-options) label>span{border-radius:.9rem}
+.v2-book .booking-card{border:0;border-radius:clamp(1rem,2vw,1.75rem);background:#20211e}
+.v2-book .booking-card-head{border:0;border-radius:inherit;background:transparent;padding-bottom:.6rem}
+.v2-book .booking-week-nav{border:0}
+.v2-book .booking-week-button{border:0;border-radius:50%;background:#2c2e29}
+.v2-book .booking-days{border:0;background:transparent;gap:.35rem}
+.v2-book .booking-day{border-radius:.88rem;overflow:hidden}
+.v2-book .booking-day-head{border:0;background:transparent}
+.v2-book .booking-slot{border:0;border-radius:.6rem}
+.v2-book .booking-details{border:0}
+.v2-book .booking-selection{border:0;border-radius:1rem}
+.v2-book :is(.booking-form-row input,.booking-form-row textarea){border-radius:.8rem}
+.v2-book .button{border-radius:100vw}
+.v2-book .booking-fallback{display:block;border:0;padding-block:clamp(2.4rem,5vw,5rem)}
+.v2-book .booking-fallback h2{font-size:clamp(1.65rem,3vw,2.5rem);margin-bottom:.65rem}
+.v2-book .v2-footer{border:0}
+@media(max-width:760px){.v2-book .booking-hero-inner{grid-template-columns:minmax(0,1fr);gap:1rem}.v2-book .booking-clock{margin-top:.85rem}.v2-book .booking-hero-art{aspect-ratio:2.45;max-height:10.5rem}.v2-book .booking-hero-art img{object-position:50% 51%}}
+.v2-book :is(.booking-notes,.booking-card,.booking-calendar,.booking-days){min-width:0}
+.v2-book .booking-week-button svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1040px){.v2-book .booking-desk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .v2-book .booking-desk{gap:1.5rem}
+  .v2-book .booking-notes h2{margin-bottom:.55rem}
+  .v2-book .booking-choice-group{margin-top:.65rem}
+  .v2-book .booking-choice-group legend{margin-bottom:.3rem;text-transform:none;font:500 .86rem/1.4 var(--v2-font)}
+  .v2-book .duration-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .v2-book .format-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v2-book .duration-options label>span{padding:.45rem .16rem;min-height:44px;gap:.12rem}
+  .v2-book .format-options label>span{padding:.6rem .58rem;min-height:53px}
+  .v2-book .duration-options strong{font-size:1.02rem}
+  .v2-book .booking-facts{margin-top:.85rem;gap:.38rem;padding:0}
+}
+.v2-book .booking-facts div{border:0;padding-block:.45rem}
+
+.v2-book .booking-main{overflow-x:clip}
+.v2-book .booking-facts{border:0}
+@media(min-width:721px) and (max-width:1040px){
+  .v2-book .booking-days{grid-template-columns:repeat(var(--booking-day-count,5),minmax(0,1fr))}
+}
