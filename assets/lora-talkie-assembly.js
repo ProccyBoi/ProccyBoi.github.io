@@ -13,10 +13,10 @@
     document.head.append(script);
   });
   let camera, renderer, scene, assembly, parts, backdrop, ro;
-  let angle = [-.32,.46], size = 1, separated = false, loading = false, drag;
+  let angle = [-.12,-.20], size = 1, separated = false, loading = false, drag;
   const zoom = factor => {size = Math.min(2.05,Math.max(.75,size*factor)); draw();};
   const reset = () => {
-    angle = [-.32,.46];size = 1;separated=false;
+    angle = [-.12,-.20];size = 1;separated=false;
     toggle.setAttribute('aria-pressed','false');toggle.textContent='Disassemble';
     status.textContent='Assembled view';draw();
   };
@@ -25,11 +25,11 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) renderer.setSize(w,h,false);
-    const width = w/h, halfY = Math.max(46,68/width)/size;
+    const width = w/h, halfY = (separated?Math.max(45,64/width):Math.max(33,43/width))/size;
     camera.left = -halfY*width;camera.right = halfY*width;
     camera.top = halfY;camera.bottom = -halfY;
     camera.updateProjectionMatrix();
-    assembly.rotation.set(angle[0],angle[1],.06);
+    assembly.rotation.set(angle[0]-(separated?.26:0),angle[1]+(separated?.72:0),.012);
     parts.front.position.set(0,0,separated?25:0);
     parts.rear.position.set(0,0,separated?-34:0);
     parts.buttons.position.set(separated?-23:0,0,separated?10:0);
@@ -53,7 +53,7 @@
     if (loading || renderer) return;
     loading = true;start.textContent = 'Loading 3D…';start.disabled = true;status.textContent = 'Loading the assembly';
     try {
-      const modelRequest=fetch('/assets/models/lora-talkie/assembly.glb.gz?v=1').then(async response=>{
+      const modelRequest=fetch('/assets/models/lora-talkie/assembly.glb.gz?v=black-1').then(async response=>{
         if(!response.ok || !response.body || typeof DecompressionStream !== 'function') throw Error('Assembly data unavailable');
         return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       });
