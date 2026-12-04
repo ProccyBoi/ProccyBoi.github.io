@@ -5,9 +5,9 @@
 .v2 [data-hardware].v2-board-viewer,.v2 [data-pi-inspector].v2-board-viewer{background:transparent;border:0;overflow:visible}
 .v2 .v2-board-toolbar,.v2 [data-glitch-viewer] .mct-viewer__bar{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 4px;border:0;background:none}
 .v2 .v2-board-toolbar[hidden],.v2 .v2-board-camera[hidden],.v2 .v2-board-unavailable .v2-board-toolbar{display:none!important}
-.v2 .v2-board-camera{display:inline-flex;justify-content:center;align-items:center;gap:3px;padding:0;border-radius:99px}
-.v2 .v2-board-toolbar button,.v2 [data-glitch-viewer] .mct-viewer__bar button{min-width:44px;min-height:44px;padding:.6rem .78rem;line-height:1.2;font:500 .875rem/1.2 var(--v2-font);border:0;border-radius:99px;background:#292b29;color:#e6e6de;box-shadow:none}
-.v2 .v2-board-toolbar button:is([aria-pressed=true],[data-hardware-explode],[data-pcb-explode],[data-pi-explode],[data-framework-explode],[data-dual-usb-explode],[data-coaster-explode]),.v2 [data-glitch-viewer] .mct-viewer__bar button[aria-pressed=true]{background:#dedfd6;color:#1a1b18}
+.v2 .v2-board-camera{display:inline-flex;justify-content:center;align-items:center;flex-wrap:wrap;max-width:100%;gap:3px;padding:0;border-radius:99px}
+.v2 .v2-board-viewer .v2-board-toolbar button,.v2 [data-glitch-viewer] .mct-viewer__bar button{min-width:44px;min-height:44px;padding:.6rem .78rem;line-height:1.2;font:500 .875rem/1.2 var(--v2-font);border:0;border-radius:99px;background:#292b29;color:#e6e6de;box-shadow:none}
+.v2 .v2-board-viewer .v2-board-toolbar button:is([aria-pressed=true],[data-hardware-explode],[data-pcb-explode],[data-pi-explode],[data-framework-explode],[data-dual-usb-explode],[data-coaster-explode]),.v2 [data-glitch-viewer] .mct-viewer__bar button[aria-pressed=true]{background:#dedfd6;color:#1a1b18}
 .v2 .v2-board-toolbar button:is(:hover,:focus-visible),.v2 [data-glitch-viewer] .mct-viewer__bar button:is(:hover,:focus-visible){filter:brightness(1.18)}
 .v2 .v2-board-toolbar button:focus-visible,.v2 [data-glitch-viewer] .mct-viewer__bar button:focus-visible{outline:2px solid #bad0db;outline-offset:2px}
 .v2 .v2-board-native-reset{display:none!important}

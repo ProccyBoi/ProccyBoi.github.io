@@ -1,5 +1,5 @@
 /* Editorial spacing, one framed photograph and a clear contact destination. */
-.v2-about :is(.about-hero,.about-section,.timeline-item,.skill-group){border:0}
+.v2-about :is(.about-hero,.about-section,.timeline,.timeline-item,.about-facts,.about-fact,.skill-grid,.skill-group){border:0}
 .v2-about .about-hero{padding-block:clamp(2.25rem,5vw,5rem) clamp(2.25rem,6.5vw,6rem)}
 .v2-about .about-hero-grid{align-items:center;gap:clamp(1.8rem,6vw,6rem)}
 .v2-about .about-hero-copy h1{margin:0 0 clamp(1.2rem,2vw,1.8rem)}
@@ -11,7 +11,7 @@
 .v2-about .about-hero-aside figcaption{padding:.75rem .12rem 0;font-family:inherit;font-size:.8125rem;line-height:1.5}
 .v2-about .about-section:not(.about-contact){grid-template-columns:minmax(9rem,.68fr) minmax(0,2fr);gap:clamp(1.5rem,4.7vw,4.75rem);padding-block:clamp(2rem,5vw,4.8rem);align-items:start}
 .v2-about .v2-about-section-label h2{margin:0}
-.v2-about .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.8rem,4vw,3.6rem) clamp(1.4rem,3vw,3rem)}
+.v2-about .timeline{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(1.8rem,3vw,2.8rem);max-width:67ch}
 .v2-about :is(.timeline-item,.timeline-item:first-child){gap:.4rem;padding:0;border:0;min-width:0;align-content:start}
 .v2-about .timeline-item>div:last-child{margin-top:.22rem}
 .v2-about .timeline-item h3{margin:0 0 .2rem;font-size:clamp(1.12rem,1vw + .55rem,1.42rem);line-height:1.26}
@@ -29,5 +29,4 @@
 .v2-about :is(.home-links a:first-child,.contact-actions a.button-primary){background:#ededeb;color:#161719}
 .v2-about :is(.home-links,.contact-actions) :is(a,button):focus-visible{outline:2px solid #92bee9;outline-offset:3px}
 @media(hover:hover){.v2-about :is(.home-links,.contact-actions) :is(a,button):hover{background:#363b3e}.v2-about :is(.home-links a:first-child,.contact-actions a.button-primary):hover{background:#b9d6f1}}
-@media(max-width:950px){.v2-about .timeline{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.v2-about .about-section:not(.about-contact){grid-template-columns:minmax(0,1fr);gap:1.4rem}.v2-about .skill-grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}.v2-about .skill-group h3{margin-bottom:.23rem}}

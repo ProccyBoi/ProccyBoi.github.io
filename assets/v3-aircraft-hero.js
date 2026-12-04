@@ -225,9 +225,9 @@
     rootTop = scrollY + root.getBoundingClientRect().top;
     if (!background) renderer?.setSize(width, height, false); updateScroll();
   }
-  function fitLight(focus) {
-    const T = window.THREE;
-    shadowBox.setFromObject(flight.group);
+  function fitLight(focus, bounds) {
+    if (bounds) shadowBox.copy(bounds);
+    else shadowBox.setFromObject(flight.group);
     if (flight.telemetryReady) {
       boardBox.setFromObject(flight.board);
       const amount = smooth((focus - .25) / .70);
@@ -265,7 +265,7 @@
       tucson.update(pose, framing, camera, width, height, sky, flight);
       key.userData.direction.set(-3 - 3.56 * sky, 8 - 4.88 * sky, 5 - 8.68 * sky).normalize();
     }
-    fitLight(framing.focus);
+    fitLight(framing.focus, framing.bounds);
     groundUniforms.sky.value = sky;
     groundUniforms.near.value = Math.max(3.5, framing.distance) * (width < 761 ? 1.08 : 1.28);
     groundUniforms.far.value = Math.max(3.5, framing.distance) * (width < 761 ? 1.48 : 2.6);
@@ -388,7 +388,10 @@
       canvas.style.visibility = ''; root.dataset.aircraftWarmMask = 'false'; root.classList.add('is-ready');
       presentedRevision = revision; root.dataset.aircraftPresentedRevision = String(revision);
       report.published = true; root.dataset.aircraftFrames = String(++frameCount);
-      root.dataset.aircraftFirstLiveMs ||= performance.now().toFixed(1);
+      if (!root.dataset.aircraftFirstLiveMs) {
+        root.dataset.aircraftFirstLiveMs = performance.now().toFixed(1);
+        if (sonoran) ensureTelemetry();
+      }
       if (!landingClockStarted && !landingDone && landingEntered && !capture) { landingClockStarted = true; previousTime = performance.now(); }
       skip.hidden = !(!landingDone && landingEntered && !capture);
       if (capture || renderedProgress === (flight.telemetryReady ? progress : Math.min(progress, .61))) scrubTime = 0;
@@ -495,17 +498,19 @@
           // The decoder is independent of Three and the scene factory. Start
           // both helpers together so their round trips do not serialize.
           await Promise.all([
-            window.V3AircraftScene ? Promise.resolve() : script('/assets/v3-aircraft-scene.js?v=' + (background ? 'trainer-20261105b' : 'aircraft-transition-20261010')),
+            window.V3AircraftScene ? Promise.resolve() : script('/assets/v3-aircraft-scene.js?v=' + (sonoran ? 'sonoran-perf-1' : background ? 'trainer-20261105b' : 'aircraft-transition-20261010')),
             background && !window.MeshoptDecoder ? script('/assets/vendor/meshopt_decoder.js').catch(() => {}) : Promise.resolve()
           ]);
           if (!sourceEligible()) return;
           prepareAirframe(!background || nearStory()).catch(() => {});
+          if (sonoran) window.V3AircraftScene.prefetchFieldLivery();
         })(),
         background ? (async () => {
           if (!window.V2HeroAssets) await script('/assets/v2-hero-assets.js?v=speed-20261029');
-          // Full-detail readiness includes this board. Its bytes can arrive
-          // while the airframe downloads; attachment still waits for flight.
-          if (sourceEligible()) window.V2HeroAssets.prefetch('telemetry').catch(() => {});
+          // On Projects the telemetry board is a later chapter. Do not let
+          // its CAD compete with the runway scene; ensureTelemetry starts it
+          // after constructing the trainer. Other stories keep prewarming.
+          if (!sonoran && sourceEligible()) window.V2HeroAssets.prefetch('telemetry').catch(() => {});
         })() : Promise.resolve(),
         (async () => { if (!window.V2HeroEnvironment) await script('/assets/v2-hero-environment.js?v=' + (background ? 'speed-20261029' : 'product-20261007')); if (sourceEligible()) window.V2HeroEnvironment.prefetch().catch(() => {}); })(),
         sonoran ? (async () => {
@@ -522,7 +527,11 @@
   async function initialize() {
     if (!allowed() || failed || !preparationEligible()) return;
     enable();
-    if (ready) { layout(); request(); ensureTelemetry(); return; }
+    if (ready) {
+      layout(); request();
+      if (!sonoran || root.dataset.aircraftFirstLiveMs || !visible) ensureTelemetry();
+      return;
+    }
     if (loading) return;
     loading = true; root.dataset.aircraftState = 'loading';
     try {
@@ -545,7 +554,7 @@
       key = window.V2ProductStudio.createLights(T, scene).key;
       key.userData.direction.set(-3, 8, 5).normalize();
       if (background && !await backgroundCPU('airframe-load')) return;
-      const [aircraft, environment] = await Promise.all([window.V3AircraftScene.load(T, { trainerLivery: collection }), window.V2HeroEnvironment.load(T).catch(background ? async error => {
+      const [aircraft, environment] = await Promise.all([window.V3AircraftScene.load(T, { trainerLivery: collection, fieldLivery: sonoran }), window.V2HeroEnvironment.load(T).catch(background ? async error => {
         if (!await backgroundCPU('environment-fallback')) throw error;
         return window.V2ProductStudio.createEnvironment(T, renderer).texture;
       } : () => window.V2ProductStudio.createEnvironment(T, renderer).texture)]);
@@ -556,7 +565,7 @@
         root.dataset.aircraftLandscapeTriangles = String(tucson.stats.triangles);
       }
       scene.environment = environment;
-      flight = window.V3AircraftScene.create(T, aircraft, null, { detailed }); scene.add(flight.group);
+      flight = window.V3AircraftScene.create(T, aircraft, null, { detailed, field: sonoran }); scene.add(flight.group);
       studioGround = new T.Color('#101210').convertSRGBToLinear();
       airfieldGround = new T.Color('#18232b').convertSRGBToLinear();
       studioFog = new T.Color('#101210'); airfieldFog = new T.Color('#25323e');
@@ -582,9 +591,10 @@
       ready = true; loading = false;
       if (!allowed()) { fallback(); return; }
       layout(); request();
-      // The large airframe finishes transport before the small avionics pack
-      // starts, leaving the first landing frame uncontested on a cold network.
-      ensureTelemetry();
+      // The runway frame has priority over the next chapter’s unpacking and
+      // reconstruction. Only its raw transfer can overlap the first render.
+      if (sonoran && visible) window.V2HeroAssets.prefetch('telemetry').catch(() => {});
+      else ensureTelemetry();
       if (background && !visible) prepareInBackground();
     } catch (error) { fail(error); }
   }

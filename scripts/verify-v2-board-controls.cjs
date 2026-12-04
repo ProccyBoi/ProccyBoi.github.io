@@ -30,6 +30,7 @@ const models=[
         const zoom=toolbar.getByRole('button',{name:'Zoom in',exact:true});
         const zoomSize=await zoom.boundingBox();
         assert.ok(zoomSize.width>=44 && zoomSize.height>=44,'44px camera touch target');
+        assert.ok(zoomSize.width<=64,'Camera zoom stays compact instead of inheriting the 136px legacy action width');
         await zoom.click();
         await toolbar.getByRole('button',{name:'Zoom out',exact:true}).click();
         await page.locator(primary).click();

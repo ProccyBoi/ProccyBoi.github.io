@@ -8,6 +8,7 @@
   const articles = [...root.querySelectorAll('[data-selected-chapter]')];
   const names = ['esp32', 'dual', 'pi', 'logic'];
   const ids = ['work-framework'];
+  const frameworkCards = [...root.querySelectorAll('[data-framework-collection] .v2-framework-card')];
   const images = [...root.querySelectorAll('img')];
   root.dataset.selectedReady = 'false';
   let imagesStarted = false;
@@ -60,6 +61,35 @@
   }
   let width=1,height=1,top=0,distance=1,progress=0,current=0,previousTime=0,currentChapter=-1,direct=false,capturePose,pinnedReading=false;
   const assemblies = {};
+  const lift = names.map(()=>0);
+  let pointedCard=-1, keyboardCard=-1, liftTime=0;
+  const selectedCard=()=>keyboardCard>=0?keyboardCard:pointedCard;
+  const liftPending=()=>lift.some((amount,index)=>Math.abs(amount-Number(index===selectedCard()))>.001);
+  function advanceLift(time) {
+    const dt=liftTime?Math.max(1,Math.min(90,time-liftTime)):16;
+    liftTime=time;
+    const blend=1-Math.exp(-dt/70), selected=selectedCard();
+    for(let i=0;i<lift.length;i++){
+      const to=Number(i===selected), next=lift[i]+(to-lift[i])*blend;
+      lift[i]=Math.abs(next-to)<.015?to:next;
+    }
+    if(!liftPending())liftTime=0;
+  }
+  frameworkCards.forEach((card,index)=>{
+    card.addEventListener('pointerenter',event=>{
+      if(event.pointerType==='touch')return;
+      pointedCard=index;request();
+    });
+    card.addEventListener('pointerleave',()=>{
+      if(pointedCard===index){pointedCard=-1;request();}
+    });
+    card.addEventListener('focus',()=>{
+      if(card.matches(':focus-visible')){keyboardCard=index;request();}
+    });
+    card.addEventListener('blur',()=>{
+      if(keyboardCard===index){keyboardCard=-1;request();}
+    });
+  });
   const request = () => { if (!frame && !liveBusy && !backgroundBusy && backgroundDone && ready && track && visible && activePage && !document.hidden && allowed()) frame=requestAnimationFrame(render); };
   const near = () => { const b=root.getBoundingClientRect(); return b.top<innerHeight+500 && b.bottom>-500; };
   function chapter(index) {
@@ -106,7 +136,7 @@
   function fallback(state='static') {
     invalidate();cancelAnimationFrame(frame);frame=0;previousTime=0;mask();
     const restore=track&&visible&&currentChapter>=0?currentChapter:-1;
-    pinnedReading=false;root.classList.remove('is-scene','is-live');
+    pinnedReading=false;pointedCard=keyboardCard=-1;lift.fill(0);liftTime=0;root.classList.remove('is-scene','is-live');
     articles.forEach((article,i)=>{article.id=ids[i];article.inert=false;article.removeAttribute('aria-hidden');article.classList.remove('is-current');root.append(article);});
     stage?.remove();track?.remove();track=null;publishPriority();
     root.dataset.selectedState=state;settleBackground({state,at:performance.now()});
@@ -138,6 +168,7 @@
     if(next!==progress)poseRevision++;
     progress=next;
     root.dataset.selectedProgress=progress.toFixed(6);root.dataset.selectedPoseRevision=String(poseRevision);
+    if(left){pointedCard=-1;lift.fill(0);liftTime=0;}
     if(entered||left||jumped){invalidate();mask();if(entered&&!backgroundDone)root.dataset.selectedBackgroundState='promoted';}
     if(!root.classList.contains('is-live')){chapter(0);bar.style.transform=`scaleX(${progress})`;}
     if(visible){prepareTransfers(true).catch(fail);initialize(true).catch(fail);prepareInBackground();request();}
@@ -189,13 +220,13 @@
     }
     shadow.mapSize.set(size,size);
   }
-  function draw(value,warm=false,longSide=640) {
+  function draw(value,warm=false,longSide=640,interaction) {
     const started=performance.now(),programsBefore=renderer.info.programs.length,ratio=pixelRatio(warm,longSide);
     // Isolated, masked model stages only need to exercise the exact shader
     // variants and uploads. Both complete composition stages and every live
     // frame retain the accepted full-resolution shadow map.
     prepareShadowSize(warm&&longSide===64?64:1536);
-    const pose=composition.frame(camera,value,width,height,undefined);fitLight(pose);
+    const pose=composition.frame(camera,value,width,height,interaction);fitLight(pose);
     // r128 resets its counters after the shadow pass by default. Explicitly
     // bracket the full draw so diagnostics include both shadow and main work.
     const autoReset=renderer.info.autoReset;renderer.info.autoReset=false;renderer.info.reset();
@@ -237,7 +268,8 @@
       const smoother=window.V2ScrollSmoothing;
       current=direct||!smoother||root.dataset.selectedWarmMask==='true'?progress:smoother.step(current,progress,previousTime?time-previousTime:16.67);previousTime=time;
       const value=capturePose??current,revision=poseRevision,rawAtSubmit=progress,submittedMs=performance.now();
-      const pose=draw(value);
+      if(capturePose===undefined)advanceLift(time);
+      const pose=draw(value,false,640,capturePose===undefined?lift:undefined);
       report={sequence:++submittedFrames,submittedMs,value,rawAtSubmit,direct,revision,masked:root.dataset.selectedWarmMask==='true',published:false,measurement:pose.measurement};
       root.dataset.selectedSubmittedFrames=String(submittedFrames);
       // There is at most one outstanding live Selected frame. While it is in
@@ -254,7 +286,7 @@
     }catch(error){fail(error);}
     finally{
       if(report)root.dataset.selectedLastFrame=JSON.stringify({...report,observedMs:performance.now(),completedMs:lastGPUResult?.state==='complete'?performance.now():null,rawAtComplete:progress,gpu:lastGPUResult});
-      liveBusy=false;if(!failed&&backgroundDone&&capturePose===undefined&&(needsDrain||presentedRevision!==poseRevision||current!==progress||root.dataset.selectedWarmMask==='true'))request();
+      liveBusy=false;if(!failed&&backgroundDone&&capturePose===undefined&&(needsDrain||presentedRevision!==poseRevision||current!==progress||liftPending()||root.dataset.selectedWarmMask==='true'))request();
     }
   }
   function prepareSources() {
@@ -264,7 +296,7 @@
       window.V2HeroAssets?Promise.resolve():script('/assets/v2-hero-assets.js?v=speed-20261029'),
       window.V2HeroEnvironment?Promise.resolve():script('/assets/v2-hero-environment.js?v=speed-20261029'),
       script('/assets/v2-selected-assets.js?v=load-20261012'),
-      script('/assets/v2-framework-scene.js?v=20261015'),
+      script('/assets/v2-framework-scene.js?v=editorial-lift-1'),
       script('/assets/v2-gpu-preparation.js?v=paced-20261011')
     ]).then(()=>{if(allowed()&&!failed&&preparationEligible()&&activePage&&!document.hidden)window.V2HeroEnvironment.prefetch().catch(()=>{});});
   }

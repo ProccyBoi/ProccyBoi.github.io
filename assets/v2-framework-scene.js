@@ -1,5 +1,5 @@
 /* Framework background: the original four CAD assemblies, seated by native
- * scroll. No project switcher, pointer capture or free-running animation. */
+ * scroll. Native card links also give the corresponding assembly a small lift. */
 (() => {
   'use strict';
   const names = ['esp32', 'dual', 'pi', 'logic'];
@@ -121,14 +121,18 @@
     });
     const target = new T.Vector3(), direction = new T.Vector3(), corner = new T.Vector3();
     let mobile = false, lastWidth = 0, lastHeight = 0, endpoints;
-    function place(progress, compact) {
+    function place(progress, compact, interaction) {
       const settle = range(progress, 0, .311);
       names.slice(0, 4).forEach((name, index) => {
         const entry=objects.get(name), {wrapper, lift}=entry;
         applyFramework(entry,progress);
         const x = compact ? (index % 2 ? .70 : -.70) : (index - 1.5) * 1.23;
         const z = compact ? (index < 2 ? -.83 : .85) : Math.abs(index - 1.5) * .11;
-        wrapper.position.set(x * (1.035-settle*.035), lift, z);
+        const selected=interaction?.[index] || 0;
+        // Move the whole real assembly, not its individual parts, so its exact
+        // exploded/assembled structure stays fixed at a given scroll position.
+        wrapper.position.set(x * (1.035-settle*.035), lift + selected*.19, z);
+        wrapper.scale.setScalar(1 + selected*.035);
         wrapper.rotation.set(0, compact ? (index % 2 ? -.09 : .09) * (1-settle*.35) : (index-1.5) * -.09 * (1-settle*.35), 0);
       });
       group.updateMatrixWorld(true);
@@ -162,7 +166,7 @@
       }
       return {target:aim, direction:ray, distance:distance*1.035, visualCentre:(mobile ? .535 : .555)+midY*.5/1.035};
     }
-    function frame(camera, progress, width, height) {
+    function frame(camera, progress, width, height, interaction) {
       const compact = width <= 760;
       if (!endpoints || compact!==mobile || width!==lastWidth || height!==lastHeight) {
         mobile=compact;lastWidth=width;lastHeight=height;
@@ -177,7 +181,7 @@
       }
       // Stretch the original assembly motion across the entire native journey.
       const assemblyProgress=clamp(progress/.78)*.311;
-      place(assemblyProgress, compact);
+      place(assemblyProgress, compact, interaction);
       // A fixed camera keeps the assembly motion quiet behind the copy.
       const journey = 0, zoom = 0, a=endpoints[0], b=endpoints[1];
       target.copy(a.target).lerp(b.target,journey);

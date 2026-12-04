@@ -1,0 +1,26 @@
+.v2-case .project-hero-media.runswift-photo {
+  background: #242420;
+}
+.v2-case .runswift-photo img {
+  display: block;
+  height: clamp(320px, 41vw, 540px);
+  max-height: none;
+  object-fit: contain;
+}
+.v2-case .runswift-photo figcaption {
+  padding: .85rem 1rem;
+  color: #e0ddd5;
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+.v2-case .runswift-photo figcaption a {
+  color: #f3f0e8;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+@media (max-width: 600px) {
+  .v2-case .runswift-photo img {
+    height: auto;
+    max-height: 67svh;
+  }
+}

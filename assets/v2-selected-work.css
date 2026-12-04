@@ -316,7 +316,6 @@
   .v2-home .v2-proof-art img{transition:scale .45s cubic-bezier(.2,.8,.2,1)}
   .v2-home .v2-proof-image:hover .v2-proof-art img{scale:1.035}
   .v2-home .v2-framework-art,.v2-home .v2-framework-copy{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .2s}
-  .v2-home .v2-selected-work:not(.is-scene) .v2-framework-card:is(:hover,:focus-visible) .v2-framework-art{transform:translateY(-5px)}
 }
 @media(min-width:701px){
   .v2-home .v2-proof-row:first-child .v2-proof-image{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,66px)}
@@ -336,4 +335,12 @@
 @media(prefers-reduced-motion:no-preference){
   .v2-home .v2-build-preview video{transition:opacity .25s}
   .v2-home .v2-build-reflow.is-previewing .v2-build-preview video{opacity:1}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .v2-home .v2-selected-work:not(.is-scene) .v2-framework-art{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+  .v2-home .v2-selected-work:not(.is-scene) .v2-framework-card:is(:focus-visible,:active) .v2-framework-art{transform:translateY(-8px)}
+  @media(hover:hover){
+    .v2-home .v2-selected-work:not(.is-scene) .v2-framework-card:hover .v2-framework-art{transform:translateY(-8px)}
+  }
 }

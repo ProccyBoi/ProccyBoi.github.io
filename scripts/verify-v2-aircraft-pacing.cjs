@@ -25,9 +25,9 @@ function productionFunction(name) {
   const value = source.match(new RegExp('^  (?:async )?function ' + name + '\\([\\s\\S]*?^  \\}', 'm'))?.[0];
   assert.ok(value, 'Production function is present: ' + name); return value;
 }
-function sourceHarness() {
+function sourceHarness(sonoran = false) {
   let now = 100, sequence = 0, hold = false, allowedThrough = 0;
-  const raf = new Map(), timers = new Map(), fences = [], draws = [], allocations = [], failures = [], listeners = new Map();
+  const raf = new Map(), timers = new Map(), fences = [], draws = [], allocations = [], failures = [], telemetryStarts = [], listeners = new Map();
   const events = { addEventListener(name, callback) { if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(callback); } };
   const classes = new Set();
   const root = { dataset: { aircraftWarmMask: 'true', aircraftFrames: '0', aircraftSubmittedFrames: '0', aircraftCompletedFrames: '0', aircraftPoseRevision: '0', aircraftLayoutRevision: '0' },
@@ -45,7 +45,7 @@ function sourceHarness() {
     setSize(width, height) { rendererWidth = width; rendererHeight = height; canvas.width = Math.floor(width * ratio); canvas.height = Math.floor(height * ratio); allocations.push({ at: now, width, height }); } };
   const document = { ...events, hidden: false, activeElement: null, documentElement: {} };
   const context = vm.createContext({ window: {}, document, renderer, root, stage, canvas, track, ...events,
-    fieldPicture:null,background:true,collection:false,preparationNear:true,preparationIntent:false,preparationEligible:()=>context.visible||context.preparationNear||context.preparationIntent,deferred:true,detailed:true,visible:true, activePage: true, failed: false, ready: true, backgroundBusy: false, backgroundDone: true,
+    fieldPicture:null,sonoran,background:true,collection:false,preparationNear:true,preparationIntent:false,preparationEligible:()=>context.visible||context.preparationNear||context.preparationIntent,deferred:true,detailed:true,visible:true, activePage: true, failed: false, ready: true, backgroundBusy: false, backgroundDone: true,
     frame: 0, frameCount: 0, liveBusy: false, liveAbort: undefined, liveGeneration: 0, gpuAbort: undefined, needsDrain: true,
     poseRevision: 0, presentedRevision: -1, layoutRevision: 0, submittedFrames: 0, completedFrames: 0,
     desiredRatio: 1, bufferWidth: 0, bufferHeight: 0, bufferRatio: 0,
@@ -57,7 +57,8 @@ function sourceHarness() {
     flight: { telemetryReady: true, setLanding(value) { return { landing: Math.max(0, Math.min(1, value)), progress: 0, phase: value >= 1 ? 'stopped' : 'approach', separated: false }; }, setProgress(value) { return { landing: 1, progress: value, phase: value === 0 ? 'stopped' : 'progress', separated: value > .62 }; }, assemblyError: () => 0 },
     chapter(index) { root.dataset.aircraftChapter = String(index); },
     drawPose(pose) { assert.equal(fences.filter(record => !record.deleted).length, 0, 'No render occurs while earlier aircraft GPU commands remain pending'); draws.push({ at: now, ...pose, width: canvas.width, height: canvas.height }); return 1 - pose.progress; },
-    publishAircraftPriority() {}, interruptBackground() {}, wakeBackground() {}, prepareInBackground() {}, initialize() {}, idleTurn: async () => {},
+    publishAircraftPriority() {}, interruptBackground() {}, wakeBackground() {}, prepareInBackground() {}, initialize() {},
+    ensureTelemetry() { telemetryStarts.push({ firstLive: root.dataset.aircraftFirstLiveMs, pending: fences.filter(record => !record.deleted).length }); }, idleTurn: async () => {},
     fail(error) { failures.push(error); context.failed = true; context.root.dataset.aircraftState = 'unavailable'; context.liveAbort?.abort(); },
     getComputedStyle: () => ({ top: `${context.pinnedTop || 0}px`, scrollPaddingTop: '0px', getPropertyValue: () => '34' }),
     performance: { now: () => now }, AbortController, console, Math,
@@ -88,7 +89,7 @@ function sourceHarness() {
   const emit = type => { for (const callback of listeners.get(type) || []) callback({ type }); };
   const snapshot = () => ({ ...root.dataset, submission: JSON.parse(root.dataset.aircraftLastSubmission || 'null'), lastFrame: JSON.parse(root.dataset.aircraftLastFrame || 'null') });
   const settle = async () => { for (let i = 0; i < 500 && (raf.size || timers.size); i++) await frame(); assert.equal(raf.size + timers.size, 0, 'The settled live controller stops scheduling work'); assert.deepEqual(failures, []); };
-  return { context, root, canvas, stage, fences, draws, allocations, failures, raf, timers, request, scroll, emit, snapshot, flush, advance, frame, settle,
+  return { context, root, canvas, stage, fences, draws, allocations, failures, telemetryStarts, raf, timers, request, scroll, emit, snapshot, flush, advance, frame, settle,
     hold(value = true) { hold = value; }, releaseExisting() { return allowedThrough = fences.length; }, now: () => now };
 }
 async function sourceTests() {
@@ -105,6 +106,19 @@ async function sourceTests() {
     assert.equal(next.submission.sequence, before.submission.sequence + 1); near(next.submission.landing, 1, 'Landing catches up using full wall time', 1e-12);
     h.hold(false); await h.advance(4); await h.settle(); assert.equal(h.snapshot().aircraftState, 'ready');
     reports.push({ name: 'one-pending-live-frame-and-full-visible-landing-clock', holdMs: 5600, queuedDraws: 0, nextLanding: next.submission.landing });
+  }
+  {
+    const h = sourceHarness(true);
+    h.context.needsDrain = false; h.hold(); h.request(); await h.frame();
+    assert.equal(h.telemetryStarts.length, 0, 'A submitted runway frame cannot start next-chapter reconstruction');
+    h.releaseExisting(); await h.advance(4);
+    assert.equal(h.telemetryStarts.length, 1, 'Only the first completed runway frame unlocks telemetry');
+    assert.equal(h.telemetryStarts[0].firstLive, h.snapshot().aircraftFirstLiveMs);
+    assert.equal(h.telemetryStarts[0].pending, 0);
+    h.hold(false); await h.frame();
+    assert.equal(h.telemetryStarts.length, 1, 'Continued landing frames do not retrigger the first-frame hook');
+    assert.deepEqual(h.failures, []);
+    reports.push({ name: 'projects-telemetry-reconstruction-after-runway-fence' });
   }
   {
     const h = sourceHarness(); h.context.needsDrain = false; h.hold(); h.request(); await h.frame();

@@ -1,0 +1,9 @@
+NAO V6 research photograph
+Source: Figure 2 of Improving Human–Robot Interaction by Enhancing NAO Robot Awareness of Human Facial Expression,
+by Chiara Filippini, David Perpetuini, Daniela Cardone and Arcangelo Merla. Sensors 21(19), 6438, 2021.
+https://doi.org/10.3390/s21196438
+https://www.mdpi.com/1424-8220/21/19/6438
+© 2021 by the authors. Licensee MDPI, Basel, Switzerland.
+Licensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+The border was cropped; the photo was resized and converted to WebP for web delivery.
+This is the robot photographed for the authors' research, not a photo of the rUNSWift team's robot.

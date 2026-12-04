@@ -55,6 +55,21 @@
       return { metadata, buffer: await download(metadata, metadata.asset.sha256), packed: false };
     });
   }
+  const liveryNames = ['left-inner', 'left-outer', 'right-inner', 'right-outer', 'side-negative', 'side-positive'];
+  let fieldLivery;
+  function prefetchFieldLivery() {
+    // These WebP siblings decode to exactly the same RGBA pixels as the PNG
+    // sources. Start independently from the much larger CAD transfer/parse.
+    return fieldLivery ||= Promise.all(liveryNames.map(name => new Promise(resolve => {
+      const image = new Image(); image.decoding = 'async';
+      image.onload = () => resolve(image);
+      image.onerror = () => {
+        if (image.src.includes('.webp?')) image.src = directory + 'livery/' + name + '.png?v=trainer-20261105b';
+        else resolve(null);
+      };
+      image.src = directory + 'livery/' + name + '.webp?v=trainer-20261105b';
+    })));
+  }
   async function load(T, options = {}) {
     const { metadata, buffer, packed } = await prefetch();
     const parse = (bytes, useDecoder) => new Promise((resolve, reject) => {
@@ -67,11 +82,15 @@
     if (metadata.units !== 'metres' || metadata.axes.nose !== '+X' || metadata.axes.up !== '+Y') throw new Error('Unexpected trainer coordinates');
     let trainerLivery = null;
     if (options.trainerLivery) {
-      const names = ['left-inner', 'left-outer', 'right-inner', 'right-outer', 'side-negative', 'side-positive'];
-      const maps = await Promise.all(names.map(name => new Promise(resolve =>
-        new T.TextureLoader().load(directory + 'livery/' + name + '.png?v=trainer-20261105b', resolve, undefined, () => resolve(null)))));
+      const maps = options.fieldLivery
+        ? (await prefetchFieldLivery()).map(image => {
+          if (!image) return null;
+          const texture = new T.Texture(image); texture.needsUpdate = true; return texture;
+        })
+        : await Promise.all(liveryNames.map(name => new Promise(resolve =>
+          new T.TextureLoader().load(directory + 'livery/' + name + '.png?v=trainer-20261105b', resolve, undefined, () => resolve(null)))));
       // An unavailable decal must not suppress the other markings or the model.
-      trainerLivery = Object.fromEntries(names.flatMap((name, index) => {
+      trainerLivery = Object.fromEntries(liveryNames.flatMap((name, index) => {
         const map = maps[index]; if (!map) return [];
         map.encoding = T.sRGBEncoding; map.anisotropy = 8; return [[name, map]];
       }));
@@ -396,7 +415,7 @@
     return patches;
   }
 
-  function create(T, aircraft, telemetry, { detailed = false } = {}) {
+  function create(T, aircraft, telemetry, { detailed = false, field = false } = {}) {
     const metadata = aircraft.metadata;
     const group = new T.Group(); group.name = 'Skylabs flight story';
     const carrier = new T.Group(); carrier.name = 'Aircraft pose'; group.add(carrier); carrier.add(aircraft.group);
@@ -503,7 +522,7 @@
     }));
     const contact = new T.Vector3(), target = new T.Vector3(), cameraPosition = new T.Vector3();
     const rotation = new T.Quaternion(), axisZ = new T.Vector3(0, 0, 1);
-    let progress = 0, landing = 1;
+    let progress = 0, landing = 1, previousWasLanding = false;
     const restore = () => {
       parts.forEach(part => { part.object.position.copy(part.base); part.object.quaternion.copy(part.quaternion); part.object.scale.copy(part.scale); });
       board.position.copy(mount); board.rotation.set(0, 0, 0); board.scale.setScalar(1);
@@ -540,8 +559,14 @@
       carrier.position.set(0, Math.abs(pitch - restPitch) < 1e-10 ? metadata.contacts.landingPose.translationY : -bottom, 0);
     }
     function setLanding(value) {
-      landing = clamp(value); progress = 0; restore(); fadeAirframe(0);
-      films.forEach(patch => patch.deform(0)); electronics?.setLanding();
+      landing = clamp(value); progress = 0;
+      // Only the carrier and prop move between runway frames. Restore the
+      // dismantled parts/films on entry or reversal, not on every frame.
+      if (!field || !previousWasLanding) {
+        restore(); fadeAirframe(0);
+        films.forEach(patch => patch.deform(0)); electronics?.setLanding();
+      }
+      previousWasLanding = true;
       const flare = ramp(landing, .37, .60), settle = ramp(landing, .65, .86);
       const pitch = .024 + .06 * flare + (restPitch - .084) * settle;
       grounded(pitch);
@@ -553,12 +578,14 @@
         const spin = new T.Quaternion().setFromAxisAngle(propAxis, Math.PI * 96 * (landing - .5 * landing * landing));
         prop.quaternion.copy(propBase).premultiply(spin);
         prop.position.copy(propPosition).sub(shaft).applyQuaternion(spin).add(shaft);
+      } else if (field && prop && propBase) {
+        prop.quaternion.copy(propBase); prop.position.copy(propPosition);
       }
       group.updateMatrixWorld(true);
       return { phase: landing < .43 ? 'approach' : landing < .64 ? 'flare' : landing < .86 ? 'main-contact' : landing < .92 ? 'nose-contact' : landing < 1 ? 'rollout' : 'stopped', landing, progress: 0, separated: 0 };
     }
     function setProgress(value) {
-      landing = 1; progress = clamp(value); restore(); grounded(restPitch);
+      previousWasLanding = false; landing = 1; progress = clamp(value); restore(); grounded(restPitch);
       carrier.position.y += .48 * ramp(progress, detailed ? .045 : .25, detailed ? .22 : .48);
       let separated = 0;
       for (const part of parts) {
@@ -610,6 +637,8 @@
       let distance = Math.exp(Math.log(wideDistance) * (1 - focus) + Math.log(closeDistance) * focus);
       const right = new T.Vector3(0, 1, 0).cross(direction).normalize(), up = direction.clone().cross(right).normalize();
       const tangent = Math.tan(16 * Math.PI / 180), sample = new T.Vector3();
+      const horizontalFit = tangent * aspect * .91, verticalFit = tangent * (mobile ? .70 : .72);
+      const filmScale = 1 - ramp(progress, .35, .51);
       let fitDistance = 0, filmDistance = 0;
       for (const mesh of meshes) {
         // Keep the departing skin's envelope through the smooth camera
@@ -621,8 +650,9 @@
           sample.set(index & 1 ? bounds.max.x : bounds.min.x, index & 2 ? bounds.max.y : bounds.min.y, index & 4 ? bounds.max.z : bounds.min.z).applyMatrix4(mesh.object.matrixWorld).sub(target);
           // Once unbonded, sheets leave the composition at full size. Do not
           // zoom out to chase them; keep the camera with the revealed airframe.
-          if (detailed && mesh.film) sample.multiplyScalar(1 - ramp(progress, .35, .51));
-          const needed = Math.max(sample.dot(direction) + Math.abs(sample.dot(right)) / (tangent * aspect * .91), sample.dot(direction) + Math.abs(sample.dot(up)) / (tangent * (mobile ? .70 : .72)));
+          if (detailed && mesh.film) sample.multiplyScalar(filmScale);
+          const forward = sample.dot(direction);
+          const needed = Math.max(forward + Math.abs(sample.dot(right)) / horizontalFit, forward + Math.abs(sample.dot(up)) / verticalFit);
           if (detailed && mesh.film) filmDistance = Math.max(filmDistance, needed); else fitDistance = Math.max(fitDistance, needed);
         }
       }
@@ -639,7 +669,7 @@
       camera.fov = 32; camera.aspect = aspect; camera.near = Math.max(.002, Math.min(.1, distance * .04)); camera.far = 80;
       camera.setViewOffset(width, height, (mobile ? 0 : -.10 * focus) * width, (-.08 * (mobile ? 1 : 1 - focus)) * height, width, height);
       camera.updateProjectionMatrix();
-      return { target: target.clone(), focus, distance };
+      return { target: target.clone(), focus, distance, ...(field ? { bounds: aircraftBounds } : {}) };
     }
     setProgress(0);
     let triangles = 0;
@@ -652,5 +682,5 @@
       assemblyError() { return parts.reduce((error, part) => Math.max(error, part.object.position.distanceTo(part.base), 1 - Math.abs(part.object.quaternion.dot(part.quaternion))), 0); }
     };
   }
-  window.V3AircraftScene = Object.freeze({ prefetch, load, create, applyTrainerLivery, whenTransferSettled });
+  window.V3AircraftScene = Object.freeze({ prefetch, load, create, applyTrainerLivery, whenTransferSettled, prefetchFieldLivery });
 })();
