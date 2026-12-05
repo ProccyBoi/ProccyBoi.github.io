@@ -13,12 +13,12 @@
     document.head.append(script);
   });
   let camera, renderer, scene, assembly, parts, backdrop, ro;
-  let angle = [-.12,-.20], size = 1, separated = false, loading = false, drag;
+  let angle = [-.09,-.24], size = 1, separated = false, loading = false, drag;
   let observer, near = false, autoAttempted = false;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const zoom = factor => {size = Math.min(2.05,Math.max(.75,size*factor)); draw();};
   const reset = () => {
-    angle = [-.12,-.20];size = 1;separated=false;
+    angle = [-.09,-.24];size = 1;separated=false;
     toggle.setAttribute('aria-pressed','false');toggle.textContent='Disassemble';
     status.textContent='Assembled view';draw();
   };
@@ -27,17 +27,18 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) renderer.setSize(w,h,false);
-    const width = w/h, halfY = (separated?Math.max(45,70/width):Math.max(33,45/width))/size;
-    const centreX = separated ? 7 : 6; // leave room for the external antenna
+    const width = w/h, halfY = (separated?Math.max(45,75/width):Math.max(33,45/width))/size;
+    const centreX = separated ? 10 : 7; // leave room for the external antenna
     camera.left = centreX-halfY*width;camera.right = centreX+halfY*width;
     camera.top = halfY;camera.bottom = -halfY;
     camera.updateProjectionMatrix();
-    assembly.rotation.set(angle[0]-(separated?.26:0),angle[1]+(separated?.94:0),.012);
+    assembly.rotation.set(angle[0]-(separated?.26:0),angle[1]+(separated?.69:0),.012);
     parts.front.position.set(0,0,separated?25:0);
     parts.rear.position.set(0,0,separated?-34:0);
     parts.buttons.position.set(separated?-23:0,0,separated?10:0);
     parts.board.position.set(0,0,separated?-7:0);
-    parts.antenna.position.set(separated?18:0,separated?3:0,separated?14:0);
+    // Keep the loose antenna clear of the shell in the exploded camera view.
+    parts.antenna.position.set(separated?26:0,separated?9:0,separated?22:0);
     renderer.render(scene,camera);
   };
   const toggleParts = () => {
@@ -60,7 +61,7 @@
     observer?.disconnect();
     loading = true;start.textContent = 'Loading 3D…';start.setAttribute('aria-disabled','true');status.textContent = 'Loading the assembly';
     try {
-      const modelRequest=fetch('/assets/models/lora-talkie/assembly.glb.gz?v=antenna-detail-1').then(async response=>{
+      const modelRequest=fetch('/assets/models/lora-talkie/assembly.glb.gz?v=antenna-mount-2').then(async response=>{
         if(!response.ok || !response.body || typeof DecompressionStream !== 'function') throw Error('Assembly data unavailable');
         return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
       });

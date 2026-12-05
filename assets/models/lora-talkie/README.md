@@ -9,7 +9,7 @@ The STEP board was tessellated, simplified and placed into the case; materials w
 This web preview is not manufacturing CAD.
 
 The updated visual fit model preserves the licensed original enclosure/board meshes.
-The short external antenna silhouette follows the owner's photograph. The off-white
+The side-mounted rubber stub, mounting collar and rounded tip follow the owner's photograph. The off-white
 board finish, plated header rings, USB-C face, visible underside packages and
 connectors are visual additions guided by [Heltec V3 photos and revision notes](https://docs.heltec.org/en/node/esp32/wifi_lora_32/hardware_update_log.html#v3)
 and the [manufacturer's drawing and dimensions](https://resource.heltec.cn/download/WiFi_LoRa_32_V3/HTIT-WB32LA_V3%28Rev1.1%29.pdf#page=14).

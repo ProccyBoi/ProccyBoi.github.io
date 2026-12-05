@@ -28,11 +28,16 @@ def material(name, rgb, metallic=0, rough=.5):
         "baseColorFactor": [*rgb, 1], "metallicFactor": metallic, "roughnessFactor": rough}})
     return i
 
+for case_part, colour in zip(doc["materials"][:3],
+                                 [[.018,.016,.017,1],[.011,.012,.013,1],[.029,.026,.028,1]]):
+    case_part["name"] = case_part["name"].split(" · ")[0] + " · black polymer"
+    case_part["pbrMetallicRoughness"]["baseColorFactor"] = colour
+
 board = doc["materials"][3]
 board["name"] = "Heltec reference PCB · off-white solder mask"
 board["pbrMetallicRoughness"]["baseColorFactor"] = [.69,.70,.67,1]
-rubber = material("Antenna · moulded black rubber", [.025,.025,.027], rough=.56)
-collar = material("Antenna · base ferrule", [.042,.038,.040], .35, .37)
+rubber = material("Antenna · moulded black rubber", [.017,.018,.020], rough=.7)
+collar = material("Antenna · base ferrule", [.12,.12,.13], .63, .41)
 pad = material("Plated header rings", [.56,.58,.58], .73, .38)
 hole = material("Inside header bores", [.035,.036,.033], 0, .75)
 chip = material("Semiconductor package", [.035,.039,.042], 0, .55)
@@ -60,20 +65,33 @@ class Shape:
         for face in [(A,B,C,E),(e,c,b,a),(a,b,B,A),(c,e,E,C),(a,A,E,e),(b,c,C,B)]:
             self.quad(m,*face)
 
-def lathe(s,m,cy,cz,profile,N=48):
-    # Rounded moulded profile and two shallow seam grooves. This is an
-    # exterior silhouette, not RF construction or an antenna specification.
-    for (x,r),(u,t) in zip(profile,profile[1:]):
-        for i in range(N):
-            a,b=i*math.tau/N,(i+1)*math.tau/N
-            def p(v,k,angle):return (v,cy+k*math.cos(angle),cz+k*math.sin(angle))
-            s.quad(m,p(x,r,a),p(x,r,b),p(u,t,b),p(u,t,a))
+def lathe(s, m, cy, cz, profile, n=40):
+    # Smooth normals on the moulded shell; the mounting shoulder is a
+    # separate piece so its edge still reads against the black housing.
+    def normal(k, angle):
+        x, r = profile[max(0, k-1)]
+        u, t = profile[min(len(profile)-1, k+1)]
+        length = math.hypot(t-r, u-x)
+        return ((r-t)/length, (u-x)*math.cos(angle)/length, (u-x)*math.sin(angle)/length)
 
+    def vertex(k, angle):
+        x, r = profile[k]
+        return ((x, cy+r*math.cos(angle), cz+r*math.sin(angle)), normal(k, angle))
+
+    for k in range(len(profile)-1):
+        for i in range(n):
+            a,b=i*math.tau/n,(i+1)*math.tau/n
+            p,q,r,t=vertex(k,a),vertex(k,b),vertex(k+1,b),vertex(k+1,a)
+            s.parts[m].extend((p,q,r,p,r,t))
+
+# The photo shows a side-mounted rubber stub, not a whip or an internal PCB antenna.
+# The exterior extends about a fifth of the enclosure length.
 antenna=Shape()
-lathe(antenna,collar,13.05,-3.6,[(31.25,.001),(31.25,3.55),(33.2,3.65),(33.45,3.75)])
-lathe(antenna,rubber,13.05,-3.6,[(33.25,3.75),(33.75,4.00),(35,4.12),(38.2,4.14),(38.45,4.14),
- (38.53,3.96),(38.71,3.96),(38.78,4.14),(40,4.13),(40.12,3.94),(40.30,3.94),(40.39,4.13),
- (42.05,4.10),(42.7,4.04),(43.38,3.87),(44.08,3.55),(44.74,3.09),(45.32,2.50),(45.76,1.8),(46.04,1.00),(46.13,.02)])
+lathe(antenna,collar,13.05,-3.6,[(31.25,.001),(31.25,3.14),(33.02,3.14),(33.14,3.48),(34.1,3.48),(34.25,3.73)])
+lathe(antenna,rubber,13.05,-3.6,[(33.72,3.53),(34.15,3.78),(34.45,3.97),(35.2,4.06),(39.3,4.07),
+ (39.45,4.07),(39.56,3.89),(39.8,3.89),(39.9,4.07),(41.06,4.07),(41.16,3.88),(41.38,3.88),
+ (41.48,4.07),(43.56,4.06),(44.1,4.0),(44.68,3.84),(45.23,3.58),(45.74,3.20),
+ (46.19,2.75),(46.57,2.23),(46.89,1.61),(47.09,.94),(47.17,.25),(47.18,0)])
 
 pcb=Shape()
 def ring(x,y,z,top):
