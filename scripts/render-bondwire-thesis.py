@@ -1,7 +1,8 @@
 """Render the qualitative winding from Thesis C Fig. 3.3 with Blender 4.x.
 
 Usage: blender -b -t 8 -P scripts/render-bondwire-thesis.py -- /tmp/bondwire.png
-Coordinates are illustrative; this is not source CAD or a package layout.
+Fig. 3.3 supplies the series-loop topology, not a turn count or pitch.
+Coordinates and density are illustrative, not source CAD or a package layout.
 """
 import math
 import sys
@@ -62,7 +63,7 @@ def wire(index, x):
     data=bpy.data.curves.new(f"Series loop {index}",'CURVE')
     data.dimensions='3D'
     data.bevel_resolution=5
-    data.bevel_depth=.035
+    data.bevel_depth=.029
     data.resolution_u=24
     s=data.splines.new('BEZIER')
     s.bezier_points.add(4)
@@ -78,8 +79,8 @@ def wire(index, x):
     obj=bpy.data.objects.new(f"Bondwire {index}",data)
     scene.collection.objects.link(obj)
     data.materials.append(gold)
-    bond(f"Ball bond {index}",x,.76,.531,(.067,.068,.033))
-    bond(f"Stitch {index}",x,-.76,.522,(.055,.093,.021))
+    bond(f"Ball bond {index}",x,.76,.531,(.057,.061,.033))
+    bond(f"Stitch {index}",x,-.76,.522,(.047,.087,.021))
 
 
 substrate=material("Cut silicon",(.32,.36,.38),.18,.44)
@@ -93,14 +94,16 @@ box("CMOS substrate",(6.15,3.46,.42),(0,0,.252),substrate,.030)
 box("Passivation face",(6.10,3.40,.045),(0,0,.467),surface,.017)
 box("Ground",(200,200,.02),(0,0,-.01),background,0)
 
-positions=[-1.72,0,1.72]
+turns=12
+pitch=.395
+positions=[pitch*(i-(turns-1)/2) for i in range(turns)]
 strip("Input feed",(-2.68,.76),(positions[0],.76))
-strip("Series link 1",(positions[0],-.76),(positions[1],.76))
-strip("Series link 2",(positions[1],-.76),(positions[2],.76))
-strip("Output feed",(positions[2],-.76),(2.68,-.76))
+for index,(x,nxt) in enumerate(zip(positions,positions[1:]),1):
+    strip(f"Series link {index}",(x,-.76),(nxt,.76))
+strip("Output feed",(positions[-1],-.76),(2.68,-.76))
 for index,x in enumerate(positions,1):
     for y in [.76,-.76]:
-        box(f"Pad {index} {y}",(.278,.28,.035),(x,y,.501),pad,.014)
+        box(f"Pad {index} {y}",(.205,.260,.035),(x,y,.501),pad,.014)
     wire(index,x)
 
 # Orthographic studio view: the three loops and their zig-zag return on the
@@ -127,7 +130,7 @@ scene.world=bpy.data.worlds.new("Studio ambient")
 scene.world.use_nodes=True
 scene.world.node_tree.nodes["Background"].inputs["Color"].default_value=(.25,.25,.25,1)
 scene.world.node_tree.nodes["Background"].inputs["Strength"].default_value=.2
-bpy.ops.object.camera_add(location=(4.5,-8.4,7.4))
+bpy.ops.object.camera_add(location=(2.8,-8.4,8.8))
 camera=bpy.context.object
 camera.data.type='ORTHO'
 camera.data.ortho_scale=8.15
