@@ -19,6 +19,7 @@
 /* Keep supporting material out of the opening composition, but available by keyboard. */
 .fleet-status{margin:.8rem 0 0!important;font-size:.85rem}
 .skylabs-fleet[data-fleet-state="ready"] .fleet-status,
+.skylabs-fleet[data-fleet-state="loading"] .fleet-status,
 .skylabs-fleet[data-fleet-state="static"] .fleet-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fleet-notes{margin-top:1rem}
 .fleet-notes summary{min-height:44px;width:fit-content;display:inline-flex;align-items:center;gap:.7rem;padding:.2rem 0;color:#deded7;cursor:pointer;font-size:.95rem}
