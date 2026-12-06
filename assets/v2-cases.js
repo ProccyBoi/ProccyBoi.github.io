@@ -42,7 +42,7 @@
     document.querySelector('[data-v2-search-wrap]').hidden = false;
     // A shared result should reopen at the catalogue, not at the aircraft intro.
     // Other versions also import this controller, but have a different collection.
-    const anchoredResults = location.pathname.startsWith('/v2/') && controls?.id === 'collection';
+    const anchoredResults = (location.pathname.startsWith('/v2/') || document.documentElement.dataset.portfolioEdition === 'current') && controls?.id === 'collection';
     const resultURL = (value, section) => {
       const url = new URL(location.href);
       value ? url.searchParams.set('q', value) : url.searchParams.delete('q');

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<!-- Generated from /v2/ by scripts/build-current-portfolio.py. -->
+<html lang="en" data-portfolio-edition="current">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Book a time | Andrew Chung</title>
   <meta name="description" content="Book a 15, 30, 45, or 60-minute online or in-person meeting with Andrew Chung.">
-  <meta name="theme-color" content="#111210">
+  <meta name="theme-color" content="#141412">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Book a time | Andrew Chung">
   <meta property="og:description" content="Choose an open time for an online or in-person meeting with Andrew.">
@@ -14,50 +15,61 @@
   <meta property="og:image" content="https://proccyboi.github.io/assets/images/og-retro-v2.png">
   <meta property="og:image:alt" content="Andrew Chung electrical engineering portfolio">
   <link rel="canonical" href="https://proccyboi.github.io/book/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/booking.css">
+  <link rel="stylesheet" href="assets/v2.css?v=projects-20261028">
+  <link rel="stylesheet" href="assets/v2-booking.css?v=rounded-2">
   <script src="assets/site.js" defer></script>
   <script src="assets/booking.js" defer></script>
-  <script type="module" src="assets/site-enhancements.js"></script>
+  <script src="assets/v2.js?v=physical-20261007" defer></script>
+  <script src="assets/v2-booking.js" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
 </head>
-<body>
-  <a class="skip-link" href="/book/#main">Skip to content</a>
+<body class="v2 v2-book">
+  <a class="v2-skip" href="/book/#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand brand-plain" href="./">Andrew Chung</a>
-      <nav class="site-nav" aria-label="Primary navigation" data-site-nav data-open="false">
-        <a href="projects/">Projects</a>
-        <a href="about/">About</a>
-        <a href="shared/">Files</a>
-        <a href="book/" aria-current="page">Book</a>
+  <header class="v2-header">
+    <div class="v2-nav-shell">
+      <a class="v2-brand" href="/">Andrew Chung</a>
+      <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation" data-v2-nav>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+        <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a><a class="v2-nav-contact" href="/about/#contact">Contact</a>
+        <a class="v2-nav-book" href="/book/" aria-current="page">Book time</a>
       </nav>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-nav-toggle><span aria-hidden="true"></span></button>
+      <button class="v2-menu" data-v2-menu type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation"><span></span><span></span></button>
     </div>
   </header>
 
-  <main id="main" class="booking-main">
+  <main id="main" class="booking-main" tabindex="-1">
     <section class="booking-hero">
       <div class="booking-hero-inner shell">
         <div class="booking-hero-copy">
-          <p class="eyebrow">Make time</p>
-          <h1>Book a conversation.</h1>
-          <p>Choose a meeting length and an open time. We can talk engineering, a role, a project, or anything else worth putting on the calendar.</p>
+          <h1>Book a time</h1>
+          <p>Pick a time for a video call or an in-person meeting.</p>
+          <aside class="booking-clock" aria-label="Andrew's time zone">
+            <span>Sydney</span>
+            <strong data-sydney-time>Loading&hellip;</strong>
+            <small data-visitor-time-zone>Times are shown in your local time</small>
+          </aside>
         </div>
-        <aside class="booking-clock" aria-label="Andrew's time zone">
-          <span>Sydney right now</span>
-          <strong data-sydney-time>Loading&hellip;</strong>
-          <small data-visitor-time-zone>Times are shown in your local time</small>
-        </aside>
+        <figure class="booking-hero-art">
+          <img src="/assets/images/v2/book/boards-640.webp" srcset="/assets/images/v2/book/boards-640.webp 640w, /assets/images/v2/book/boards-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 55vw" width="1280" height="960" fetchpriority="high" decoding="async" alt="A close-up of a batch of Andrew’s assembled circuit boards">
+        </figure>
       </div>
     </section>
 
+    <noscript>
+      <style>.v2-book .booking-desk, .v2-book .booking-clock { display: none !important; }</style>
+      <p class="booking-no-script shell">The live calendar needs JavaScript. Email me to arrange a time.</p>
+    </noscript>
+
     <section class="booking-desk shell" aria-labelledby="booking-title" data-booking-app data-booking-endpoint="https://script.google.com/macros/s/AKfycbwsYVMhOB31wRlBvFdfKPU_GgfZ-WeIWCOkztARSootZfRAOphx2mQR_ez9j6VO12rB/exec">
       <div class="booking-notes">
-        <p class="eyebrow">Meeting setup</p>
-        <h2 id="booking-title">What works for you?</h2>
-        <p>Start with the length and format. The available times will update to match.</p>
+        <h2 id="booking-title">Meeting preferences</h2>
 
         <fieldset class="booking-choice-group" data-duration-group>
           <legend>Meeting length</legend>
@@ -92,9 +104,9 @@
 
         <div class="booking-calendar" data-booking-calendar>
           <div class="booking-week-nav">
-            <button type="button" class="booking-week-button" data-week-previous aria-label="Show previous week">&larr;</button>
+            <button type="button" class="booking-week-button" data-week-previous aria-label="Show previous week"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4 6 8l4 4"/></svg></button>
             <p data-week-label>Loading availability&hellip;</p>
-            <button type="button" class="booking-week-button" data-week-next aria-label="Show next week">&rarr;</button>
+            <button type="button" class="booking-week-button" data-week-next aria-label="Show next week"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button>
           </div>
 
           <div class="booking-status" data-booking-status aria-live="polite">
@@ -102,7 +114,8 @@
             <p>Checking the calendar&hellip;</p>
           </div>
 
-          <div class="booking-days" data-booking-days hidden></div>
+          <p class="booking-scroll-hint" data-v2-booking-scroll-hint hidden>Swipe to see more days</p>
+          <div class="booking-days" data-booking-days tabindex="0" role="region" aria-label="Available appointment times, scroll to see more days" hidden></div>
 
           <section class="booking-details" data-booking-details hidden aria-labelledby="booking-details-title">
             <div class="booking-selection">
@@ -135,7 +148,7 @@
               <input type="hidden" name="time_zone" data-form-time-zone>
               <input type="hidden" name="token" data-form-token>
               <input type="hidden" name="return_origin" data-form-origin>
-              <p class="booking-form-error" data-booking-form-error hidden></p>
+              <p class="booking-form-error" data-booking-form-error role="alert" hidden></p>
               <button class="button button-primary booking-submit" type="submit" data-booking-submit>Confirm booking</button>
             </form>
           </section>
@@ -147,26 +160,31 @@
             <button class="button" type="button" data-book-another>Book another time</button>
           </section>
         </div>
-        <iframe class="booking-response-frame" name="booking-response" title="Booking response" data-booking-response></iframe>
+        <iframe class="booking-response-frame" name="booking-response" title="Booking response" tabindex="-1" aria-hidden="true" data-booking-response></iframe>
       </div>
     </section>
 
     <section class="booking-fallback shell" aria-labelledby="fallback-title">
-      <p class="eyebrow">Nothing suitable?</p>
       <div>
-        <h2 id="fallback-title">Send me a note.</h2>
+        <h2 id="fallback-title">Need another time?</h2>
         <p>If the calendar does not line up, email me and suggest a few options.</p>
         <a class="button button-primary" href="mailto:andrew.noah.chung@gmail.com?subject=Meeting%20with%20Andrew">Email Andrew</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; <span data-current-year>2026</span> Andrew Chung</p>
-      <a href="about/#contact">Contact</a>
-      <a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a>
+  <footer class="v2-footer">
+    <div class="v2-shell">
+      <a class="v2-footer-name" href="/">Andrew Chung</a>
+      <div class="v2-footer-links">
+        <a href="/projects/">Projects</a>
+        <a href="/book/" aria-current="page">Book</a>
+        <a href="/about/#contact">Contact</a>
+        <a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+      <p>Sydney, Australia</p>
+      <p>© <span data-current-year>2026</span> Andrew Chung</p>
     </div>
   </footer>
   <p class="live-region" aria-live="polite" aria-atomic="true" data-live-region></p>

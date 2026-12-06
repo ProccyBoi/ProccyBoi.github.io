@@ -2,14 +2,16 @@
 (() => {
   'use strict';
   const header = document.querySelector('.v2-header'), primary = header?.querySelector('.v2-nav');
-  if (!primary || !window.HTMLDialogElement?.prototype.showModal || !location.pathname.startsWith('/v2/')) return;
+  const homePath = document.documentElement.dataset.portfolioEdition === 'current' ? '/' : '/v2/';
+  const listing = homePath + 'projects/';
+  if (!primary || !window.HTMLDialogElement?.prototype.showModal || !location.pathname.startsWith(homePath)) return;
   const mobile = matchMedia('(max-width: 640px)');
   const root = document.documentElement;
   const sectionNav = document.querySelector('[data-v2-case-section-nav]');
   const originals = [...primary.querySelectorAll('a')];
-  const nativeProject = originals.find(a => new URL(a.href).pathname === '/v2/projects/');
+  const nativeProject = originals.find(a => new URL(a.href).pathname === listing);
   if (!nativeProject) return;
-  const current = location.pathname, listing = '/v2/projects/', marker = 'v2WayfinderOpen';
+  const current = location.pathname.replace(/index\.html$/, ''), marker = 'v2WayfinderOpen';
   const icons = {
     menu:'M3 9h18M8 15h13',
     close:'m6 6 12 12M18 6 6 18'
@@ -50,13 +52,13 @@
   const stripMarker = () => { if (hasMarker()) { const state = {...history.state}; delete state[marker]; history.replaceState(state,''); } };
   const makeRail = () => {
     rail = node('nav','v2-waybar'); rail.setAttribute('aria-label','Primary navigation');
-    home = link('AC','/v2/','v2-way-mark'); home.setAttribute('aria-label','Home');
+    home = link('AC',homePath,'v2-way-mark'); home.setAttribute('aria-label','Home');
     projects = link('Projects',collectionURL());
     for (const type of ['focus','pointerdown','click']) projects.addEventListener(type,() => projects.href = collectionURL());
     trigger = node('button','','Menu'); trigger.type='button'; trigger.dataset.wayMenu='';
     trigger.setAttribute('aria-haspopup','dialog'); trigger.setAttribute('aria-expanded','false');
     trigger.append(icon('menu')); trigger.addEventListener('click',open);
-    if (current === '/v2/') home.setAttribute('aria-current','page');
+    if (current === homePath) home.setAttribute('aria-current','page');
     else if (current.startsWith(listing)) projects.setAttribute('aria-current',current === listing ? 'page' : 'location');
     else if (originals.some(a => a !== nativeProject && new URL(a.href).pathname === current)) trigger.dataset.current='';
     rail.append(home,projects,trigger); header.before(rail);

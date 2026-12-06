@@ -7,7 +7,7 @@
   const nav = document.querySelector('[data-v2-nav]');
   if (nav) {
     const links = [...nav.querySelectorAll('a')];
-    const currentLink = links.find(link => ['http:', 'https:'].includes(link.protocol) && link.pathname !== '/v2/' && location.pathname.startsWith(link.pathname) && link.origin === location.origin);
+    const currentLink = links.find(link => ['http:', 'https:'].includes(link.protocol) && !['/', '/v2/'].includes(link.pathname) && location.pathname.startsWith(link.pathname) && link.origin === location.origin);
     if (currentLink) currentLink.setAttribute('aria-current', 'page');
     let hoverLink;
     const placeIndicator = link => {
@@ -32,7 +32,7 @@
   if (menu && nav) {
     // The disclosure must precede its links in the keyboard reading order.
     // Other portfolio versions import this controller with their own header.
-    if (location.pathname.startsWith('/v2/') && nav.parentElement === menu.parentElement) nav.before(menu);
+    if ((location.pathname.startsWith('/v2/') || document.documentElement.dataset.portfolioEdition === 'current') && nav.parentElement === menu.parentElement) nav.before(menu);
     const wide = matchMedia('(min-width:541px)');
     // Layout can hide a focused control before the media-query callback.
     // Keep actual ownership through that blur, clearing it on new input.

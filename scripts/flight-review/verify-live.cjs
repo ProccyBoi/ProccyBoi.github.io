@@ -15,7 +15,7 @@ const files = [
   'assets/flight-review-worker.js',
   'projects/skylabs/flight-review/index.html',
   'v2/projects/skylabs/flight-review/index.html',
-  'v3/projects/skylabs/flight-review/index.html'
+  'v0/projects/skylabs/flight-review/index.html'
 ];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 async function main() {

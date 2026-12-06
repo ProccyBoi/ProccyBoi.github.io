@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>Skylabs Ground Station | Andrew Chung</title>
+  <meta name="description" content="UNSW Skylabs ground-station PCB for the live LoRa telemetry system, developed by Andrew Chung.">
+  <meta name="theme-color" content="#111210">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Skylabs Ground Station | Andrew Chung">
+  <meta property="og:description" content="Ground-station PCB for the UNSW Skylabs live LoRa telemetry system.">
+  <meta property="og:url" content="https://proccyboi.github.io/v0/projects/skylabs/boards/ground-station/">
+  <meta property="og:image" content="https://proccyboi.github.io/assets/images/projects/skylabs-ground-hero-1920.jpg">
+  <link rel="canonical" href="https://proccyboi.github.io/v0/projects/skylabs/boards/ground-station/">
+  <link rel="preload" as="image" href="assets/images/projects/skylabs-ground-hero-960.webp" media="(max-width: 760px)" type="image/webp">
+  <link rel="preload" as="image" href="assets/images/projects/skylabs-ground-hero-1920.webp" media="(min-width: 761px)" type="image/webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project-flow.css?v=20260907">
+  <link rel="stylesheet" href="assets/skylabs-object.css?v=20260903b">
+  <link rel="stylesheet" href="assets/project-integrated.css?v=20260907">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/skylabs-object.js?v=20260903b" defer></script>
+</head>
+<body class="project-page">
+  <a class="skip-link" href="/v0/projects/skylabs/boards/ground-station/#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-plain" href="/v0/">Andrew Chung</a>
+      <nav class="site-nav" aria-label="Primary navigation" data-site-nav data-open="false">
+        <a href="/v0/projects/" aria-current="page">Projects</a>
+        <a href="/v0/about/">About</a>
+        <a href="shared/">Files</a>
+        <a href="/v0/book/">Book</a>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-nav-toggle><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <nav class="project-flow" aria-label="Skylabs ground station sections"><div class="project-flow-inner"><a class="project-flow-parent" href="/v0/projects/skylabs/boards/ground-station/#overview"><span>Skylabs</span><strong>Ground station</strong></a><div class="project-flow-tabs"><a href="/v0/projects/skylabs/boards/ground-station/#overview">Overview</a><a href="/v0/projects/skylabs/boards/ground-station/#explore">360&deg;</a><a href="/v0/projects/skylabs/boards/ground-station/#details">Firmware</a><a href="/v0/projects/skylabs/boards/ground-station/#build">Build</a></div></div></nav>
+
+  <main id="main" class="object-main" data-object-inspector data-view="rotate" data-board="ground" data-annotations="visible">
+    <section class="project-hero" id="overview" aria-labelledby="ground-station-title">
+      <div class="project-hero-grid">
+        <div class="project-hero-copy">
+          <div>
+            <ol class="crumbs" aria-label="Breadcrumb">
+              <li><a href="/v0/">Home</a></li>
+              <li><a href="/v0/projects/">Projects</a></li>
+              <li><a href="/v0/projects/skylabs/">Skylabs</a></li>
+              <li aria-current="page">Ground station</li>
+            </ol>
+            <p class="eyebrow">Skylabs</p>
+            <h1 id="ground-station-title">Ground station</h1>
+            <p>A receiver, field display and second flight recorder in one board.</p>
+          </div>
+          <dl class="project-meta">
+            <div><dt>Controller</dt><dd>ESP32-WROOM-32E</dd></div>
+            <div><dt>Radio</dt><dd>SX1262 / 915 MHz</dd></div>
+            <div><dt>Storage</dt><dd>microSD / CSV or binary</dd></div>
+            <div><dt>Display</dt><dd>128 × 64 OLED</dd></div>
+          </dl>
+        </div>
+        <div class="project-hero-media contain-media">
+          <picture>
+            <source type="image/webp" srcset="assets/images/projects/skylabs-ground-hero-960.webp 960w, assets/images/projects/skylabs-ground-hero-1920.webp 1920w" sizes="(max-width: 1100px) 100vw, 64vw">
+            <img src="assets/images/projects/skylabs-ground-hero-1920.jpg" srcset="assets/images/projects/skylabs-ground-hero-960.jpg 960w, assets/images/projects/skylabs-ground-hero-1920.jpg 1920w" sizes="(max-width: 1100px) 100vw, 64vw" width="1920" height="1280" alt="Blue UNSW Skylabs ground-station PCB on a dark surface">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-interactive" id="explore" aria-labelledby="ground-explore-title">
+      <div class="project-interactive-inner">
+        <header class="project-interactive-header"><div><p class="eyebrow" data-board-eyebrow>Ground station / Rev 1.0</p><h2 id="ground-explore-title" data-board-heading>The other end of the link.</h2></div><p data-board-copy>Drag left or right to rotate the board. Choose Parts to identify components, or Explode to separate the assembly. The arrow keys also rotate the view.</p></header>
+        <div class="object-toolbar" aria-label="Board view controls"><div class="object-view-list" aria-label="Board view"><button type="button" class="object-view" data-object-view="inspect" aria-pressed="false">Parts</button><button type="button" class="object-view is-active" data-object-view="rotate" aria-pressed="true">360&deg;</button></div><button type="button" class="object-tool object-explode" data-object-explode aria-pressed="false">Explode</button><button type="button" class="object-tool" data-annotation-toggle aria-pressed="true" hidden>Hide annotations</button></div>
+        <div class="object-rotation-bar" data-rotation-bar aria-label="Board angle controls"><div class="object-angle-presets" aria-label="Preset angles"><button type="button" data-angle-preset="0" aria-pressed="true">Front</button><button type="button" data-angle-preset="6" aria-pressed="false">Side</button><button type="button" data-angle-preset="12" aria-pressed="false">Back</button></div><div class="object-angle-steps"><button type="button" data-rotation-previous aria-label="Rotate 15 degrees left">&larr; 15&deg;</button><button type="button" data-rotation-reset>Reset</button><button type="button" data-rotation-next aria-label="Rotate 15 degrees right">15&deg; &rarr;</button></div></div>
+        <div class="object-stage" data-object-stage tabindex="0" aria-label="Skylabs ground-station board. Drag left or right to rotate."><img src="assets/images/interactive/skylabs/skylabs-ground-turn-00.webp" width="1400" height="1000" alt="Rotatable KiCad rendering of the assembled blue Skylabs ground-station PCB" data-object-image draggable="false"><div class="object-explode-layer" data-object-explode-layer hidden aria-hidden="true"></div><div class="object-hotspots" data-object-hotspots aria-label="Selectable board components"></div><p class="object-drag-hint" data-drag-hint><span aria-hidden="true">&larr;</span> Drag to rotate <span aria-hidden="true">&rarr;</span></p><p class="object-angle" data-object-angle>000&deg;</p></div>
+        <div class="object-readout is-empty" data-object-readout aria-live="polite" aria-atomic="true"><p data-object-ref>BOARD</p><h3 data-object-name>Ground-station receiver</h3><p data-object-copy>Select a marker to see how radio, compute, storage and USB fit onto the ground board. Select it again to clear the view.</p></div><details class="component-directory" data-object-directory-wrap><summary>Component index <span data-object-directory-count>8 selectable parts</span></summary><div class="component-directory-list" data-object-directory></div></details>
+        <dl class="project-interactive-facts"><div><dt>Controller</dt><dd>ESP32-WROOM-32E</dd></div><div><dt>Storage</dt><dd>microSD backup</dd></div><div><dt>Field link</dt><dd>USB + Wi-Fi</dd></div></dl>
+      </div>
+    </section>
+
+    <div class="project-body shell" id="details">
+      <section class="project-summary" aria-labelledby="ground-station-purpose">
+        <h2 id="ground-station-purpose">The other end of the link</h2>
+        <div class="project-prose">
+          <p>I developed the ground station around an ESP32-WROOM-32E, SX1262 radio, microSD socket and a Qwiic connector for the OLED. Two buttons and two activity LEDs keep the common field actions available even when nobody has a laptop open.</p>
+          <p>Every valid aircraft packet can be stored locally, so the team gets an independent copy of the live data even if the aircraft is damaged or its card is hard to reach. The board can write readable CSV or an indexed, CRC-protected binary format that can recover past a damaged record.</p>
+        </div>
+      </section>
+
+      <section class="project-summary" aria-labelledby="ground-station-field">
+        <h2 id="ground-station-field">Field workflow</h2>
+        <div class="project-prose">
+          <p>The OLED cycles between an artificial horizon, link figures and sensor status. It shows RSSI, GPS and SD state, heading, satellite count and IMU accuracy instead of reducing the whole system to a single “connected” light.</p>
+          <p>The ESP32 also creates a Wi-Fi access point with a captive dashboard and pre-flight checklist. From a phone, the crew can inspect fresh telemetry, name a flight, choose the log format, add a marker or change the radio profile. Start and stop commands are repeated over LoRa so the aircraft and ground logs begin together.</p>
+        </div>
+      </section>
+
+      <section class="project-summary" aria-labelledby="ground-station-backup">
+        <h2 id="ground-station-backup">Aircraft, receiver and laptop logs</h2>
+        <div class="project-prose">
+          <p>The receiver streams a rate-limited 230400-baud feed over USB without slowing the SD logger. A PC dashboard can record that stream as another CSV backup, while the onboard dashboard remains available when the laptop is not.</p>
+          <p>Giving the aircraft, receiver and laptop separate records costs some storage, but it has made flight-day problems much less mysterious.</p>
+          <div class="hero-actions"><a class="button button-primary" href="/v0/projects/skylabs/boards/ground-station/#explore">Inspect the board</a></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ground-station-gallery">
+          <div class="section-heading" data-reveal><div><h2 id="ground-station-gallery"><span id="build">Build</span></h2></div></div>
+        <div class="project-gallery">
+          <figure data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/skylabs-ground-alt-960.webp 960w, assets/images/projects/skylabs-ground-alt-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw">
+              <img src="assets/images/projects/skylabs-ground-alt-1920.jpg" srcset="assets/images/projects/skylabs-ground-alt-960.jpg 960w, assets/images/projects/skylabs-ground-alt-1920.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="1920" height="1280" alt="Assembled blue Skylabs ground-station PCB, component side" data-zoomable data-caption="Assembled ground-station PCB / component side" loading="lazy">
+            </picture>
+            <figcaption><span>Component side</span><span>01 / 04</span></figcaption>
+          </figure>
+          <figure data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/skylabs-ground-detail-960.webp 960w, assets/images/projects/skylabs-ground-detail-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw">
+              <img src="assets/images/projects/skylabs-ground-detail-1920.jpg" srcset="assets/images/projects/skylabs-ground-detail-960.jpg 960w, assets/images/projects/skylabs-ground-detail-1920.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="1920" height="1280" alt="Close view of components and UNSW silkscreen on the ground-station PCB" data-zoomable data-caption="Ground-station PCB components and UNSW silkscreen / detail" loading="lazy">
+            </picture>
+            <figcaption><span>Component detail</span><span>02 / 04</span></figcaption>
+          </figure>
+          <figure data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/skylabs-ground-interface-960.webp 960w, assets/images/projects/skylabs-ground-interface-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw">
+              <img src="assets/images/projects/skylabs-ground-interface-1920.jpg" srcset="assets/images/projects/skylabs-ground-interface-960.jpg 960w, assets/images/projects/skylabs-ground-interface-1920.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="1920" height="1280" alt="Close view of the antenna connector and microSD socket on the Skylabs ground-station PCB" data-zoomable data-caption="Antenna connector and microSD socket / detail" loading="lazy">
+            </picture>
+            <figcaption><span>Interface detail</span><span>03 / 04</span></figcaption>
+          </figure>
+          <figure data-reveal>
+            <picture>
+              <source type="image/webp" srcset="assets/images/projects/skylabs-ground-reverse-960.webp 960w, assets/images/projects/skylabs-ground-reverse-1920.webp 1920w" sizes="(max-width: 760px) 100vw, 50vw">
+              <img src="assets/images/projects/skylabs-ground-reverse-1920.jpg" srcset="assets/images/projects/skylabs-ground-reverse-960.jpg 960w, assets/images/projects/skylabs-ground-reverse-1920.jpg 1920w" sizes="(max-width: 760px) 100vw, 50vw" width="1920" height="1280" alt="Reverse side of the blue Skylabs ground-station PCB showing routing and design credit" data-zoomable data-caption="Ground-station PCB routing and design credit / reverse side" loading="lazy">
+            </picture>
+            <figcaption><span>Reverse side</span><span>04 / 04</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <a class="next-project" href="/v0/projects/skylabs/boards/telemetry/">
+      <span>Other Skylabs board</span>
+      <strong>Telemetry / avionics</strong>
+      <b aria-hidden="true">↗</b>
+    </a>
+  </main>
+
+  <dialog class="lightbox" data-lightbox aria-label="Image viewer">
+    <div class="lightbox-frame">
+      <div class="lightbox-image-wrap">
+        <img alt="" data-lightbox-image>
+      </div>
+      <div class="lightbox-controls">
+        <button class="icon-button" type="button" aria-label="Close image viewer" data-lightbox-close>×</button>
+        <p data-lightbox-caption></p>
+        <button class="icon-button" type="button" aria-label="Previous image" data-lightbox-prev>←</button>
+        <button class="icon-button" type="button" aria-label="Next image" data-lightbox-next>→</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© <span data-current-year>2026</span> Andrew Chung</p>
+      <a href="/v0/about/#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <p class="live-region" aria-live="polite" data-live-region data-object-live></p>
+</body>
+</html>

@@ -17,10 +17,11 @@
   const selectors = [...root.querySelectorAll('[data-assembly-select]')];
   const progressBar = root.querySelector('[data-assembly-progress]');
   const posters = [...root.querySelectorAll('[data-assembly-posters] img')];
+  const projectRoot = document.documentElement.dataset.portfolioEdition === 'current' ? '/projects/' : '/v2/projects/';
   const projects = [
-    {name:'tramtrace', title:'TramTrace', kind:'Live light-rail display', description:'116 pixels following Sydney’s light-rail network.', href:'/v2/projects/tramtrace/'},
-    {name:'dash', title:'Dash', kind:'Focus companion', description:'A small companion, from its circuit board to the complete device.', href:'/v2/projects/dash/#explore'},
-    {name:'pi', title:'Raspberry Pi', kind:'Framework expansion card', description:'An RP2354B microcontroller in the same compact format.', href:'/v2/projects/framework-raspberry-pi/'}
+    {name:'tramtrace', title:'TramTrace', kind:'Live light-rail display', description:'116 pixels following Sydney’s light-rail network.', href:projectRoot+'tramtrace/'},
+    {name:'dash', title:'Dash', kind:'Focus companion', description:'A small companion, from its circuit board to the complete device.', href:projectRoot+'dash/#explore'},
+    {name:'pi', title:'Raspberry Pi', kind:'Framework expansion card', description:'An RP2354B microcontroller in the same compact format.', href:projectRoot+'framework-raspberry-pi/'}
   ];
   const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
   const smooth = value => { const p = clamp(value); return p*p*(3-2*p); };
