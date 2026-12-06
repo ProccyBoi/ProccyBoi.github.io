@@ -6,11 +6,11 @@
   <meta name="description" content="Interactive visual simulator for the Skylabs Sensor Test PCB.">
   <title>Sensor Test PCB · Skylabs</title>
   <link rel="canonical" href="https://proccyboi.github.io/v2/projects/skylabs/sensor-test-simulator/">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="v2-theme.css">
+  <link rel="stylesheet" href="styles.css?v=editorial-1">
+  <link rel="stylesheet" href="v2-theme.css?v=editorial-1">
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
 </head>
-<body>
+<body class="v2 sensor-simulator">
   <a class="v2-skip" href="#main">Skip to content</a>
   <div class="app">
     <header class="v2-header"><div class="v2-nav-shell">
@@ -19,36 +19,39 @@
       <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation"><a href="https://proccyboi.github.io/v2/projects/" aria-current="page">Projects</a><a href="https://proccyboi.github.io/v2/about/">About</a><a href="https://proccyboi.github.io/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a><a href="https://proccyboi.github.io/v2/about/#contact">Contact</a><a href="https://proccyboi.github.io/v2/book/">Book time</a></nav>
     </div></header>
     <main class="layout" id="main">
+      <header class="workspace-header">
+        <a class="back-link" href="https://proccyboi.github.io/v2/projects/skylabs/#boards">Skylabs / Boards</a>
+        <h1>Sensor Test PCB</h1>
+        <p>Try three LED banks on an interactive model of the Skylabs test board.</p>
+      </header>
       <section class="workspace" aria-label="Interactive 3D board viewer">
-        <div class="workspace-header"><div><a class="back-link" href="https://proccyboi.github.io/v2/projects/skylabs/">← <span>Back to Skylabs</span></a><div class="eyebrow">SKYLABS / INTERACTIVE SIMULATOR</div><h1>Sensor Test PCB</h1><p>Explore the populated board and try different LED colours, brightness levels and patterns.</p></div></div>
         <div class="viewer-wrap">
-          <div class="viewer-top"><div><span class="tiny-square"></span> POPULATED ASSEMBLY <span class="viewer-sep">/</span> TOP SIDE</div><div class="viewer-dim">124.80 × 38.37 mm</div></div>
           <div id="viewer" aria-label="3D model of the Sensor Test PCB. Drag to rotate and scroll to zoom."></div>
           <div id="viewer-error" hidden>3D rendering is unavailable in this browser. Try a browser with WebGL enabled.</div>
-          <div class="viewer-bottom"><div class="viewer-hint"><span class="mouse-icon"></span> DRAG TO ROTATE <span>·</span> SCROLL TO ZOOM</div><button id="reset-view" class="reset-view" type="button" title="Reset the 3D view">↻ <span>RESET VIEW</span></button></div>
         </div>
-        <div class="board-meta"><div><span class="meta-label">ASSEMBLY</span><strong>Sensor Test PCB</strong></div><div><span class="meta-label">LIGHT SOURCES</span><strong>54 LEDs <span class="meta-faint">/ 3 banks</span></strong></div><div><span class="meta-label">BOARD SIZE</span><strong>124.80 <span class="meta-faint">×</span> 38.37 <span class="meta-faint">mm</span></strong></div><div><span class="meta-label">VIEW</span><strong>Fully populated</strong></div></div>
-        <div class="note"><span class="note-icon">i</span><p><strong>Visual simulation.</strong> Brightness and colour are illustrative; they do not predict measured light output or electrical behaviour.</p></div>
+        <div class="viewer-caption">
+          <span>54 LEDs · 124.80 × 38.37 mm</span>
+          <button id="reset-view" class="reset-view" type="button">Reset view</button>
+        </div>
+        <p class="note">Drag to rotate. Pinch or scroll to zoom. Light output is illustrative, not a measurement or electrical simulation.</p>
       </section>
       <aside class="controls" aria-label="LED controls">
-        <div class="panel-header"><div><div class="eyebrow">SIMULATOR</div><h2>LED controls</h2><p>Choose a bank, then adjust its output.</p></div></div>
-        <div class="bank-list" role="tablist" aria-label="LED bank">
-          <button class="bank active" role="tab" aria-selected="true" data-bank="small"><span class="bank-symbol grid-icon">▦</span><span class="bank-text"><strong>RGB array</strong><small>40 × WS2812C-2020</small></span><span class="bank-indicator" data-indicator="small"></span><span class="chevron">›</span></button>
-          <button class="bank" role="tab" aria-selected="false" data-bank="large"><span class="bank-symbol">◈</span><span class="bank-text"><strong>RGB cluster</strong><small>10 × WS2812B</small></span><span class="bank-indicator" data-indicator="large"></span><span class="chevron">›</span></button>
-          <button class="bank" role="tab" aria-selected="false" data-bank="red"><span class="bank-symbol">✳</span><span class="bank-text"><strong>Red emitters</strong><small>4 × OSRAM · shared drive</small></span><span class="bank-indicator" data-indicator="red"></span><span class="chevron">›</span></button>
+        <div class="panel-header"><h2>LED controls</h2><p>Select a bank to adjust its output.</p></div>
+        <div class="bank-list" role="group" aria-label="LED bank">
+          <button class="bank active" type="button" aria-pressed="true" data-bank="small"><span class="bank-text"><strong>RGB array</strong><small>40 × WS2812C-2020</small></span><span class="bank-indicator" data-indicator="small"></span></button>
+          <button class="bank" type="button" aria-pressed="false" data-bank="large"><span class="bank-text"><strong>RGB cluster</strong><small>10 × WS2812B</small></span><span class="bank-indicator" data-indicator="large"></span></button>
+          <button class="bank" type="button" aria-pressed="false" data-bank="red"><span class="bank-text"><strong>Red emitters</strong><small>4 × OSRAM · shared drive</small></span><span class="bank-indicator" data-indicator="red"></span></button>
         </div>
-        <div class="section-rule"></div>
-        <div class="control-heading"><div><span class="field-label">SELECTED BANK</span><h3 id="selected-name">RGB array</h3></div><button id="power" class="power on" type="button" aria-pressed="true"><span></span> ON</button></div>
+        <div class="control-heading"><div><h3 id="selected-name">RGB array</h3></div><button id="power" class="power on" type="button" aria-pressed="true"><span></span> ON</button></div>
         <div class="brightness-block"><div class="row-label"><label for="brightness">Brightness</label><output id="brightness-value" for="brightness">70%</output></div><input id="brightness" type="range" min="0" max="100" step="1" value="70"><div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div><div class="quick-values"><button data-brightness="10">10%</button><button data-brightness="25">25%</button><button data-brightness="50">50%</button><button data-brightness="100">100%</button></div></div>
-        <div id="color-controls"><div class="row-label color-heading"><span>Colour</span><span class="field-label">PRESETS</span></div><div class="swatches"><button class="swatch selected" data-color="#6bd8ff" style="--swatch:#6bd8ff" aria-label="Ice blue" title="Ice blue"></button><button class="swatch" data-color="#ff4b58" style="--swatch:#ff4b58" aria-label="Red" title="Red"></button><button class="swatch" data-color="#ffae45" style="--swatch:#ffae45" aria-label="Amber" title="Amber"></button><button class="swatch" data-color="#82ec87" style="--swatch:#82ec87" aria-label="Green" title="Green"></button><button class="swatch" data-color="#8a94ff" style="--swatch:#8a94ff" aria-label="Violet" title="Violet"></button><button class="swatch" data-color="#fff2d6" style="--swatch:#fff2d6" aria-label="Warm white" title="Warm white"></button><label class="custom-color" title="Choose custom colour"><span>+</span><input id="custom-color" type="color" value="#6bd8ff" aria-label="Choose custom colour"></label></div><div class="color-detail"><span id="color-name">ICE BLUE</span><span id="color-hex">#6BD8FF</span></div><div class="row-label pattern-heading"><span>Pattern</span><span class="field-label">SPATIAL</span></div><div class="pattern-buttons"><button class="active" data-pattern="solid" aria-pressed="true">Solid</button><button data-pattern="alternate" aria-pressed="false">Alternate</button><button data-pattern="sweep" aria-pressed="false">Sweep</button></div></div>
+        <div id="color-controls"><div class="row-label color-heading"><span>Colour</span></div><div class="swatches"><button class="swatch selected" data-color="#6bd8ff" style="--swatch:#6bd8ff" aria-label="Ice blue" title="Ice blue"></button><button class="swatch" data-color="#ff4b58" style="--swatch:#ff4b58" aria-label="Red" title="Red"></button><button class="swatch" data-color="#ffae45" style="--swatch:#ffae45" aria-label="Amber" title="Amber"></button><button class="swatch" data-color="#82ec87" style="--swatch:#82ec87" aria-label="Green" title="Green"></button><button class="swatch" data-color="#8a94ff" style="--swatch:#8a94ff" aria-label="Violet" title="Violet"></button><button class="swatch" data-color="#fff2d6" style="--swatch:#fff2d6" aria-label="Warm white" title="Warm white"></button><label class="custom-color" title="Choose custom colour"><span>+</span><input id="custom-color" type="color" value="#6bd8ff" aria-label="Choose custom colour"></label></div><div class="color-detail"><span id="color-name">ICE BLUE</span><span id="color-hex">#6BD8FF</span></div><div class="row-label pattern-heading"><span>Pattern</span></div><div class="pattern-buttons"><button class="active" data-pattern="solid" aria-pressed="true">Solid</button><button data-pattern="alternate" aria-pressed="false">Alternate</button><button data-pattern="sweep" aria-pressed="false">Sweep</button></div></div>
         <div id="red-note" class="red-note" hidden><span class="red-chip"></span><div><strong>Fixed red output</strong><p>These four emitters share one drive. Their colour is fixed; adjust their brightness above.</p></div></div>
         <div class="all-actions"><button id="all-on" type="button">Turn all on</button><button id="all-off" type="button">Turn all off</button></div>
-        <div class="panel-footer"><span class="status-dot"></span> VIRTUAL CONTROLS <span>NO HARDWARE CONNECTED</span></div>
       </aside>
     </main>
-    <footer class="v2-footer"><div class="v2-footer-shell"><a class="v2-footer-name" href="https://proccyboi.github.io/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="https://proccyboi.github.io/v2/projects/">Projects</a><a href="https://proccyboi.github.io/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p><p>© 2026 Andrew Chung</p></div></footer>
+    <footer class="v2-footer"><div class="v2-footer-shell v2-shell"><a class="v2-footer-name" href="https://proccyboi.github.io/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="https://proccyboi.github.io/v2/projects/">Projects</a><a href="https://proccyboi.github.io/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p><p>© 2026 Andrew Chung</p></div></footer>
   </div>
-  <script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="board-data.js"></script><script src="app.js"></script>
+  <script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="board-data.js"></script><script src="app.js?v=footprints-1"></script>
   <script>
     // The downloadable simulator stays completely offline. Only the hosted
     // portfolio route adopts the same phone navigation as its parent pages.
