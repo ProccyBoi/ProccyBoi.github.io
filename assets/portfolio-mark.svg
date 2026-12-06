@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <title>Andrew Chung portfolio — integrated circuit</title>
+  <title>AC — Andrew Chung</title>
   <rect width="32" height="32" rx="7" fill="#1b1b18"/>
-  <path d="M12 4v5m8-5v5m-8 14v5m8-5v5M4 12h5m-5 8h5m14-8h5m-5 8h5" fill="none" stroke="#d1ad79" stroke-width="2.5" stroke-linecap="round"/>
-  <rect x="8" y="8" width="16" height="16" rx="3" fill="#e4ceaa"/>
-  <rect x="11" y="11" width="10" height="10" rx="1.5" fill="#252520"/>
-  <path d="M16 13v6m-3-3h6" stroke="#e4ceaa" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="none" stroke="#ece4d7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.7 22.3 10.1 9.7h.4l5.4 12.6M7 17.7h6.6"/>
+    <path d="M27.4 11.6a5.9 5.9 0 0 0-4.3-1.9c-3.2 0-5.4 2.6-5.4 6.3s2.2 6.3 5.4 6.3c1.7 0 3.1-.7 4.3-1.9"/>
+  </g>
 </svg>
