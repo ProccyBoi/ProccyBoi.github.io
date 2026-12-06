@@ -1,0 +1,43 @@
+/* Layout and copy framing only; the CAD stage uses the shared viewer unchanged. */
+.v2-pi-page .project-hero-grid {
+  padding-bottom: clamp(1rem, 2.5vw, 2rem);
+}
+.v2-pi-page .project-hero-actions {
+  align-items: flex-start;
+}
+.v2-pi-page .project-hero-actions a + a {
+  background: none;
+  color: var(--muted);
+}
+.v2-pi-page .project-hero-actions a + a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.v2-pi-page .project-interactive {
+  border: 0;
+  padding-block-start: clamp(1.6rem, 4vw, 3.8rem);
+}
+.v2-pi-page .project-interactive-header {
+  align-items: baseline;
+  gap: .55rem 2rem;
+}
+.v2-pi-page .project-interactive-header > p {
+  justify-self: start;
+}
+.v2-pi-page .pi-design-notes .pi-cad-note {
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+/* Keep the controls visually separate from the rendered scene without a panel. */
+.v2-pi-page .project-interactive .pi-controls {
+  border: 0;
+  background: transparent;
+}
+.v2-pi-page .project-interactive .pi-status {
+  color: var(--muted);
+  font: 400 .78rem/1.5 var(--v2-font);
+  padding-inline: .5rem;
+  text-align: center;
+}

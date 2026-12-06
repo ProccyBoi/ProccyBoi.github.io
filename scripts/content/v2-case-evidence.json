@@ -285,7 +285,7 @@
       "Record received packets to the ground station's own microSD card. Offer readable CSV or indexed, CRC-protected binary records alongside a rate-limited USB stream.",
       "Put link and sensor status on the OLED, with a local Wi-Fi dashboard for pre-flight checks, log controls and event markers."
     ],
-    "validation": "The build photographs show the assembled receiver, radio, microSD interface and reverse routing. The workflow below describes the logging and field interface; the linked aircraft diagnostic reports onboard logging results separately.",
+    "validation": "The build photographs show the assembled receiver, radio, microSD interface and reverse routing. The workflow below describes the logging and field interface.",
     "links": [
       {
         "label": "Inspect the assembled receiver",
@@ -296,8 +296,8 @@
         "href": "/v2/projects/skylabs/"
       },
       {
-        "label": "Read the aircraft log diagnostic",
-        "href": "/shared/projects/skylabs/f110211/diagnostic.html"
+        "label": "Flight Review",
+        "href": "/shared/flight-review/"
       }
     ],
     "sources": [
@@ -311,25 +311,17 @@
     "title": "Separate the logging target from the flight result",
     "maturity": "Flight-tested hardware · post-flight revisions",
     "role": "STM32 aircraft PCB, sensor acquisition, binary logging and the aircraft side of the SX1262 telemetry link.",
-    "media_label": "Assembled hardware photography · recorded flight evidence",
+    "media_label": "Assembled hardware photography · interactive CAD assembly",
     "problem": "Keep a useful onboard record while sensors update at different rates and the radio carries only a smaller live subset.",
     "decisions": [
       "Store sensor presence and validity beside the readings, with missing measurements represented as NaN.",
-      "After the reference flight, buffer eight records per SD write and run sensor capture and logging before radio service. The logging target remains 40 Hz.",
-      "Gate EKF outputs using uncertainty and plausibility checks. The replay uses valid GNSS horizontal position and barometric height for the reference flight."
+      "After flight testing, I changed the logger to buffer eight records per SD write and to run sensor capture and logging before radio service. The logging target remains 40 Hz.",
+      "Gate EKF outputs using uncertainty and plausibility checks. The replay uses valid GNSS horizontal position and barometric height for that recording."
     ],
-    "challenges": "The F110211 flight averaged 20.27 Hz against the 40 Hz target and recorded 13,402 logging overruns. Its navigation EKF diverged, so the EKF path is excluded from the flight analysis.",
-    "validation": "The published diagnostic covers 679.331 seconds and 13,772 usable aircraft records, with a 50 ms median log interval and zero SD write errors. These storage and timing results are reported separately.",
+    "challenges": "One test flight averaged 20.27 Hz against the 40 Hz target and recorded 13,402 logging overruns. Its navigation EKF diverged, so the EKF path is excluded from the flight analysis.",
+    "validation": "The test log covers 679.331 seconds and 13,772 usable aircraft records, with a 50 ms median log interval and zero SD write errors. These storage and timing results are reported separately.",
     "outcome": "A later 150-second bench hold produced 146/146 fresh samples with continuous BNO and BME validity. The revised SD rate and EKF recovery still require confirmation in a fresh aircraft binary log.",
     "links": [
-      {
-        "label": "Read the flight diagnostic",
-        "href": "/shared/projects/skylabs/f110211/diagnostic.html"
-      },
-      {
-        "label": "Replay the reference flight",
-        "href": "/shared/projects/skylabs/f110211/"
-      },
       {
         "label": "Open Flight Review",
         "href": "/shared/flight-review/"

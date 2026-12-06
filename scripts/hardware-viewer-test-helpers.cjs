@@ -16,7 +16,7 @@ async function settled(root){
  assert.equal(await root.getAttribute('data-hardware-frames'),before,'Idle renderer must stop');
 }
 async function simpleUI(root){
- assert.equal(await root.locator('button:visible').count(),1,'One visible assembly action');
+ assert.equal(await root.locator('button:visible:not([data-board-command])').count(),1,'One visible assembly action distinct from camera controls');
  assert.equal(await root.locator('select,input').count(),0,'No search, slider or option fields');
  assert.equal(await root.locator('[data-hardware-view],[data-hardware-reset],[data-hardware-scroll]').count(),0,'No preset or playback toolbar');
  assert.equal(await root.locator('[data-hardware-explode]').textContent(),'Disassemble');

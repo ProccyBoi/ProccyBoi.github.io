@@ -634,7 +634,7 @@ def make_index():
         ('/v2/projects/kiku/#simulator', 'Kiku firmware simulator', 'Turn the dial, change the look and try the player interface.', 'Real C screen renderer · simulated hardware'),
         ('/v2/projects/isolated-glitch-tester/#demo', 'Isolated Glitch Tester board demo', 'Plug in virtual leads, operate the board and see its fault LEDs light up.', 'Interactive 3D board'),
         ('/v2/projects/dash/#explore', 'Dash device assembly', 'Inspect the complete enclosure, circuit board, display and power system.', 'Full-device CAD · component inspection'),
-        ('/shared/projects/skylabs/f110211/', 'Replay a Skylabs flight', 'Scrub the recorded route, attitude and sensor timeline. A reference flight is already loaded.', 'Recorded flight · F110211'),
+        ('/shared/flight-review/', 'Skylabs Flight Review', 'Open a flight log and inspect its telemetry.', 'Flight logging and replay'),
         ('/v2/projects/skylabs/sensor-test-simulator/', 'Sensor test PCB simulator', 'Try colours, brightness and patterns on a populated 3D LED test board.', 'Skylabs · visual simulation'),
         ('/v2/projects/scopelab/#details', 'ScopeLab teaching bench', 'Explore micro:bit waveform labs and starter code. Hardware exercises need a board and test equipment.', 'Teaching tool · GPIO, UART, I2C and SPI'),
         ('/v2/projects/mosfet-operating-regions/', 'MOSFET Region Explorer', 'Change the bias and see the channel, operating region and characteristic curves respond.', 'Illustrative long-channel model'),

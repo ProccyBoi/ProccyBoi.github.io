@@ -1,0 +1,91 @@
+/* Skylabs shares the case-study surface; CAD and poster both have transparent backgrounds. */
+.v2-case .skylabs-workbench {
+  border: 0;
+}
+.v2-case .skylabs-workbench .project-interactive-header {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  margin-bottom: clamp(1.15rem, 2.4vw, 2rem);
+}
+.v2-case .skylabs-workbench .project-interactive-header > p {
+  justify-self: start;
+  font-size: .97rem;
+}
+.v2-case .skylabs-workbench [data-skylabs-inspector] {
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.v2-case .skylabs-workbench .hardware-boards {
+  display: flex;
+  justify-content: center;
+  gap: .38rem;
+  padding: 0;
+  background: none;
+}
+.v2-case .skylabs-workbench .hardware-boards a {
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 .92rem/1.25 var(--v2-font);
+  padding: .55rem clamp(.68rem, 2.6vw, 1.1rem);
+}
+.v2-case .skylabs-workbench .hardware-boards a:hover {
+  background: #272822;
+  color: var(--text);
+}
+.v2-case .skylabs-workbench .hardware-boards a[aria-current] {
+  background: var(--v2-accent);
+  color: var(--v2-on-accent);
+}
+.v2-case .skylabs-workbench .hardware-stage {
+  width: min(100%, 1000px);
+  height: clamp(340px, 48vw, 540px);
+  margin-inline: auto;
+  border-radius: 0;
+  background: radial-gradient(ellipse at center, #302f27 0, transparent 69%);
+}
+.v2-case .skylabs-workbench .hardware-stage canvas {
+  background: transparent;
+}
+.v2-case .skylabs-workbench .hardware-controls {
+  border: 0;
+  background: none;
+  padding: .45rem 0 0;
+}
+.v2-case .skylabs-workbench :is(.hardware-start, [data-hardware-status]) {
+  padding-bottom: .4rem;
+}
+.v2-case .skylabs-workbench :is(.hardware-start,.hardware-controls) button {
+  min-width: 44px;
+  border: 0;
+  border-radius: 99px;
+  padding: .56rem .89rem;
+}
+.v2-case .skylabs-workbench .v2-part-readout[data-hardware-part] {
+  border: 0;
+  border-radius: .7rem;
+  background: #292920f2;
+  font-family: var(--v2-font);
+  font-size: .8rem;
+}
+.v2-case a.skylabs-review-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 99px;
+  padding: .5rem 1rem;
+  background: #252621;
+  color: var(--text);
+  text-decoration: none;
+}
+.v2-case a.skylabs-review-link:hover {
+  background: #34342e;
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .v2-case .skylabs-workbench .hardware-boards {justify-content: start}
+  .v2-case .skylabs-workbench .hardware-boards a {font-size: .8rem}
+  .v2-case .skylabs-workbench .hardware-stage {height: clamp(245px, 86vw, 415px)}
+}
