@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 scripts/build-v2-home-styles.py --check
           python3 scripts/audit-v2.py
+          python3 scripts/build-current-portfolio.py --check
           node scripts/verify-root-promotion.cjs
 
       - name: Verify v2 loading gates and hero handoffs
@@ -48,28 +49,20 @@ jobs:
       - name: Verify Kiku firmware renderer and simulated controls
         run: node scripts/kiku-simulator/verify.cjs
 
-      - name: Verify isolated v3 copy and preserved interactive content
-        run: |
-          python3 scripts/build-v3-pages.py --check
-          python3 scripts/audit-v3.py --structure-only
-          node scripts/verify-v3-aircraft-transport.cjs
-
       - name: Verify v4 project pages and navigation
         run: |
           python3 v4/tests/static.py
           node --check v4/assets/site.js
 
-      - name: Verify v5 research portfolio and navigation
+      - name: Stage public site only
         run: |
-          python3 v5/tests/static.py
-          node --check v5/assembly.js
-          node --check v5/solder-process.js
-          node --check v5/interiors.js
+          mkdir /tmp/portfolio-public
+          cp -a .nojekyll 404.html index.html robots.txt sitemap.xml about assets book docs lab output projects reports shared v0 v1 v2 v4 /tmp/portfolio-public/
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: /tmp/portfolio-public
           include-hidden-files: true
 
   deploy:

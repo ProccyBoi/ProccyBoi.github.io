@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>Isolated Glitch Tester v04 | Andrew Chung</title>
+  <meta name="description" content="Explore the Isolated Glitch Tester v04 in 3D, connect virtual leads to the board and watch its fault LEDs light up.">
+  <meta name="theme-color" content="#f2f1eb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Isolated Glitch Tester v04 | Andrew Chung">
+  <meta property="og:description" content="An isolated voltage-fault tester with a 3D component inspector and a hands-on virtual bench.">
+  <meta property="og:url" content="https://proccyboi.github.io/v0/projects/isolated-glitch-tester/">
+  <meta property="og:image" content="https://proccyboi.github.io/assets/isolated-glitch-tester/assembly.webp?v=20261120-studio">
+  <meta property="og:image:alt" content="CAD rendering of the Isolated Glitch Tester v04 PCB">
+  <link rel="canonical" href="https://proccyboi.github.io/v0/projects/isolated-glitch-tester/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project-flow.css?v=20260907">
+  <link rel="stylesheet" href="assets/project-integrated.css">
+  <link rel="stylesheet" href="assets/isolated-glitch-tester/project.css?v=20261120-studio">
+  <link rel="stylesheet" href="assets/isolated-glitch-tester/viewer.css?v=20261120-bench-plus">
+  <link rel="stylesheet" href="assets/isolated-glitch-tester/demo.css?v=20261120-bench-plus">
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/isolated-glitch-tester/project.js?v=20261120-bench-plus"></script>
+</head>
+<body class="project-page glitch-tester-page">
+  <a class="skip-link" href="/v0/projects/isolated-glitch-tester/#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand brand-plain" href="/v0/">Andrew Chung</a>
+      <nav class="site-nav" aria-label="Primary navigation" data-site-nav data-open="false">
+        <a href="/v0/projects/" aria-current="page">Projects</a><a href="/v0/about/">About</a><a href="shared/">Files</a><a href="/v0/book/">Book</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open navigation" data-nav-toggle><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <nav class="project-flow" aria-label="Isolated Glitch Tester sections">
+    <div class="project-flow-inner">
+      <a class="project-flow-parent" href="/v0/projects/isolated-glitch-tester/#overview"><strong>Isolated Glitch Tester v04</strong></a>
+      <div class="project-flow-tabs">
+        <a href="/v0/projects/isolated-glitch-tester/#overview">Overview</a>
+        <a href="/v0/projects/isolated-glitch-tester/#explore">3D board</a>
+        <a href="/v0/projects/isolated-glitch-tester/#demo">Board demo</a>
+        <a href="/v0/projects/isolated-glitch-tester/#details">Design</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="project-hero" id="overview" aria-labelledby="project-title">
+      <div class="project-hero-grid">
+        <div class="project-hero-copy">
+          <div>
+            <p class="eyebrow">Bench test hardware</p>
+            <h1 id="project-title">Isolated Glitch Tester v04</h1>
+            <p>A bench PCB for catching slow drift and short voltage spikes during power-supply testing.</p>
+          </div>
+          <dl class="project-meta">
+            <div><dt>Board</dt><dd>57 × 121.1 × 1.6 mm</dd></div>
+            <div><dt>Stack-up</dt><dd>2-layer PCB</dd></div>
+            <div><dt>Fault outputs</dt><dd>4 latched indicators</dd></div>
+            <div><dt>Spike thresholds</dt><dd>±75 mV and ±150 mV</dd></div>
+          </dl>
+          <nav class="project-hero-actions" aria-label="Explore the tester">
+            <a href="/v0/projects/isolated-glitch-tester/#demo">Try the virtual bench</a>
+            <a href="/v0/projects/isolated-glitch-tester/#explore">Explore the 3D board</a>
+          </nav>
+        </div>
+        <figure class="project-hero-media contain-media glitch-tester-poster">
+          <div class="glitch-tester-poster-art"><img src="assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="CAD assembly of the Isolated Glitch Tester v04 with rotary selector, toggle switches, trim controls and fault LEDs" fetchpriority="high" decoding="async"></div>
+          <figcaption>CAD assembly</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-interactive v2-hardware-section" id="explore" aria-labelledby="glitch-viewer-heading">
+      <div class="project-interactive-inner">
+        <header class="project-interactive-header">
+          <div><h2 id="glitch-viewer-heading">Board assembly</h2></div>
+          <p>Flip the board to find the comparator and latch circuits. Select a part or search all 129 footprints for a closer look.</p>
+        </header>
+        <div data-glitch-viewer>
+          <div class="glitch-tester-placeholder">
+            <img src="assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="Isolated Glitch Tester v04 assembly render" loading="lazy" decoding="async">
+            <p data-glitch-viewer-status role="status" hidden></p>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to rotate the board and inspect individual footprints.</p></noscript>
+      </div>
+    </section>
+
+    <section class="project-interactive glitch-tester-demo-section" id="demo" aria-labelledby="glitch-demo-heading">
+      <div class="project-interactive-inner">
+        <header class="project-interactive-header">
+          <div><h2 id="glitch-demo-heading">Interactive board demo</h2></div>
+          <p>Drag a lead onto its connector or tap to plug it in. Try the switches and watch the fault LEDs.</p>
+        </header>
+        <div data-glitch-demo>
+          <div class="glitch-tester-placeholder">
+            <img src="assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="Isolated Glitch Tester v04 board with its terminals, switches and LEDs" loading="lazy" decoding="async">
+            <p data-glitch-demo-status role="status" hidden></p>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to connect leads and operate the board on the virtual bench.</p></noscript>
+      </div>
+    </section>
+
+    <div class="project-body shell" id="details">
+      <section class="project-summary" aria-labelledby="glitch-details-heading">
+        <h2 id="glitch-details-heading">Two ways to detect a fault</h2>
+        <div class="project-prose">
+          <p>The isolated input feeds two detection paths. A low-pass filter tracks drift, while the spike path catches short excursions. An LM339 compares both paths against high and low limits.</p>
+          <p>The four comparator outputs feed a CD4043 latch, so a momentary fault stays visible until reset. The board also breaks out signals to an oscilloscope and provides separate reference adjustments and a buzzer mute.</p>
+        </div>
+      </section>
+      <section class="project-summary" aria-labelledby="glitch-model-heading">
+        <h2 id="glitch-model-heading">Model sources</h2>
+        <div class="project-prose">
+          <p>The assembly follows the v04 KiCad layout. The inspector lists each model’s source and identifies the footprints marked do-not-populate. <a href="assets/isolated-glitch-tester/models/MODEL-CREDITS.txt">KiCad model credits</a> and <a href="assets/isolated-glitch-tester/models/RECONSTRUCTION-CREDITS.txt">reconstruction sources</a>.</p>
+          <p><a href="/v0/projects/switch-mode-power-supplies/">Earlier tester hardware at Switchmode Power Supplies</a></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><p>&copy; <span data-current-year>2026</span> Andrew Chung</p><a href="/v0/about/#contact">Contact</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a></div>
+  </footer>
+</body>
+</html>

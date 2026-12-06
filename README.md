@@ -1,17 +1,16 @@
 # Andrew Chung — electrical engineering portfolio
 
-## V5 — Workbench
-
-The independent `/v5/` portfolio opens on an interactive workbench index. It brings together 17 searchable projects, two Skylabs board records, a native Glitch Tester bench, a scrubber for the recorded F110211 flight and the source-CAD Skylabs assembly story. The reference notebook includes Japanese maker trails and credited interaction references. [Reference notebook](https://proccyboi.github.io/v5/references/) · [Source and verification notes](v5/README.md)
-
 Personal portfolio and public project archive published at:
 
 - https://proccyboi.github.io/
 
 ## Main routes
 
-- `/` — opens the current portfolio at `/v2/`
-- `/v1/` — the original homepage, with existing unversioned project, about, booking and shared-file links preserved
+- `/` — current portfolio, served directly at the root
+- `/v0/` — the original portfolio, including its project, about and booking pages
+- `/v1/` — compatibility copy of the original homepage
+- `/v2/` — compatibility URLs for the current portfolio
+- `/v4/` — the independent cinematic portfolio; v3 and v5 are retired
 - `/about/` — profile, experience, education, tools and public CV
 - `/book/` — live free/busy booking page for 15–60 minute online or in-person meetings
 - `/projects/` — complete project index, including browser-based engineering tools
@@ -73,9 +72,9 @@ Each new item should be linked from its parent folder page and from `sitemap.xml
 
 The site is plain HTML, CSS and JavaScript. Pushes to `main` publish automatically through GitHub Pages.
 
-## Active portfolio at `/v2/`
+## Active portfolio
 
-The independently styled version lives at `/v2/`, with its project collection at `/v2/projects/` and profile at `/v2/about/`. It contains 17 projects, including Kiku, the expanded electronics collection and Coaster. A separate **Demos & tools** shelf and filter expose Kiku's firmware renderer, the complete Dash device assembly, a preloaded Skylabs reference-flight replay, the glitch tester’s interactive 3D bench, ScopeLab, the MOSFET explorer and the lithography teaching model. These demos are searchable alongside the project collection without inflating its 17-project count or changing case-study navigation. The collection's category links and destinations remain usable without JavaScript; interactive content requires its supported browser capabilities.
+The independently styled version lives at `/v2/`, with its project collection at `/v2/projects/` and profile at `/v2/about/`. It contains 16 projects, including Kiku, the expanded electronics collection and Coaster. A separate **Demos & tools** shelf and filter expose Kiku's firmware renderer, the complete Dash device assembly, a preloaded Skylabs reference-flight replay, the glitch tester’s interactive 3D bench, ScopeLab, the MOSFET explorer and the lithography teaching model. These demos are searchable alongside the project collection without inflating its 16-project count or changing case-study navigation. The collection's category links and destinations remain usable without JavaScript; interactive content requires its supported browser capabilities.
 
 The fullscreen opening presents TramTrace, the complete Dash device and Raspberry Pi card, with their physical components assembling and separating as the reader scrolls. Dash includes its enclosure, PCB, display, battery, speaker and wiring. Its idle OLED occasionally blinks through the small shared `assets/dash-idle-blink.js` helper, without a character controller or extra controls. Prepared hero assets move the CAD parsing and merging into a repeatable build step while retaining the exact triangle attributes, materials and original SVG silkscreens. `assets/v2-hero-assets.js` loads them; `assets/v2-assembly-models.js` remains the source factory and recovery path. `assets/v2-assembly.js` provides the scene and fitted soft component shadows, with staged, curved component motion in `assets/v2-hero-motion.js`. The surrounding charcoal gallery uses `assets/v2.css` and `assets/v2.js`; case-study styles/controllers are `assets/v2-case.css` and `assets/v2-cases.js`. Full-device provenance and build details are in [docs/v2-dash-hero.md](docs/v2-dash-hero.md).
 
@@ -83,7 +82,7 @@ The homepage no longer loads the optional particle, magnifier or ripple effects 
 
 Assembly viewers load near the viewport and use one Disassemble/Assemble action, with varied component paths and a compact hover/tap identification readout. Rendering pauses offscreen and between changes; Dash's occasional blink uses the owning scene's normal draw scheduling. Reduced motion uses instant assembly poses and a still OLED; unavailable WebGL and JavaScript-disabled browsing retain still images and project navigation. Reading sections and project images are static; the legacy `v2-motion` assets are no longer loaded. The home offers a quick three-project overview, compact **Inside the builds** links and the four-card Framework composition. The later full-size Kiku feature is removed; `#work-kiku` remains on its overview row. The aircraft story now introduces `/v2/projects/`, with direct **Browse projects** links to `#collection`. The home retains the Skylabs overview and links to that story. Framework and aircraft source loading, reconstruction and GPU preparation still follow proximity or explicit navigation on their respective pages. Dash's case study contains one complete-device assembly and concise context, without the old prototype studio or character/timer/gesture controls.
 
-Primary navigation is **Projects, About, CV, Contact, Book time**, with booking at `/v2/book/`. The shared generator, authored home and booking page, and Kiku template keep this order consistent. The top-level site remains at its existing route; this release updates `/v2/`. The [28 October loading comparison](docs/v2-dash-loading-results.md) predates the aircraft relocation and idle blink and remains a record of that earlier revision.
+Primary navigation is **Projects, About, CV, Contact, Book time**, with booking at `/v2/book/`. The shared generator, authored home and booking page, and Kiku template keep this order consistent. Edit the authored pages under `v2/`, then run `python3 scripts/build-current-portfolio.py` to refresh the matching root routes. The [28 October loading comparison](docs/v2-dash-loading-results.md) predates the aircraft relocation and idle blink and remains a record of that earlier revision.
 
 - Run `python scripts/build-v2-cases.py` to regenerate the case-study, collection and about pages from the original factual material.
 - Run `python scripts/audit-v2.py` to check every v2 page, project inventory, linked assets, metadata and fragments, including untracked files.
@@ -93,18 +92,3 @@ Primary navigation is **Projects, About, CV, Contact, Book time**, with booking 
 - Run `node scripts/verify-hardware-catalog.cjs` for the shared electronics viewers, exact reassembly, selection, keyboard, mobile layout and failure recovery. Export and source notes are in [docs/hardware-catalog.md](docs/hardware-catalog.md).
 - Serve the repository root (for example `python -m http.server 8080`) and open `http://localhost:8080/v2/`.
 - Design direction, image provenance and references are in [docs/v2-design.md](docs/v2-design.md).
-
-## Engineering portfolio at `/v3/`
-
-The v3 portfolio presents the accepted Skylabs aircraft-to-telemetry sequence within an engineering field notebook. It leads with Andrew's role, follows the data from the aircraft logger through the ground station and flight-review tools, then presents assembled TramTrace and Framework hardware with concise engineering evidence. Teaching tools, shared files, booking and the public CV remain directly discoverable.
-
-`v3/index.html` is authored separately. `scripts/build-v3-pages.py` preserves the accepted interiors and their working controllers using `scripts/content/v3-interiors/` snapshots plus the separately authored Kiku template. Later v2 navigation and collection changes therefore do not alter v3. The collection contains 16 projects; teaching tools remain separate. Existing root and v2 routes are unchanged.
-
-The aircraft controller and source geometry retain the approved two-destination transition: Aircraft and Telemetry. Skin clearance completes before the rigid explosion. Reduced motion, Save Data, short viewports and graphics failure retain static content and project links. The paper theme and self-hosted IBM Plex Sans / JetBrains Mono fonts live in `assets/v3.css`; dark CAD contexts retain their original colours and geometry.
-
-- Run `python scripts/build-v3-pages.py` after editing maintained source content or the v3 evidence ledger.
-- Run `python scripts/build-v3-pages.py --check` and `python scripts/audit-v3.py` before publishing. Both run in the Pages workflow.
-- Run `node scripts/verify-v3-story-controller.cjs`, `node scripts/verify-v3-direct-transition.cjs`, `node scripts/verify-v3-film-peel.cjs` and `node scripts/verify-v3-aircraft-transport.cjs` for the approved animation contract.
-- With a running repository preview, `node scripts/verify-v3-portfolio.cjs` covers responsive navigation, search, galleries, fallback preferences and real WebGL readiness. `--static-only` does not claim browser validation.
-- The separate browser workflow runs on the `v3-field-notebook` review branch and uploads screenshots and a JSON report. Main publishes only after review.
-- See [the design contract](docs/v3-field-notebook.md) and [validation coverage](docs/v3-portfolio-validation.md).

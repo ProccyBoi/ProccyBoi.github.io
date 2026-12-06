@@ -451,7 +451,7 @@ def simplify_dash_case(source):
 
 
 def make_case(path, slug=None, source=None):
-    slug = slug or path.parent.relative_to(ROOT / 'projects').as_posix()
+    slug = slug or path.parent.relative_to(ROOT / 'v0/projects').as_posix()
     source = source if source is not None else path.read_text(encoding='utf-8')
     if slug == 'kiku':
         # A maintained v2 product story. Root and v3 keep their frozen sources.
@@ -624,7 +624,7 @@ def projects_aircraft_header():
 
 
 def make_index():
-    source = (ROOT / 'projects/index.html').read_text(encoding='utf-8')
+    source = (ROOT / 'v0/projects/index.html').read_text(encoding='utf-8')
     tree = Tree(source)
     tools = next(node for node in tree.nodes if node.tag == 'section' and node.attrs.get('id') == 'interactive')
     demos = [
@@ -724,7 +724,7 @@ def make_index():
 
 
 def make_about():
-    source = (ROOT / 'about/index.html').read_text(encoding='utf-8')
+    source = (ROOT / 'v0/about/index.html').read_text(encoding='utf-8')
     # Lead with the most relevant engineering experience while retaining the
     # original role descriptions and dates in the shared factual source.
     timeline = Tree(source).find('div', 'timeline')
@@ -834,12 +834,12 @@ def update_sitemap(generated):
 
 def main():
     generated = []
-    for path in sorted((ROOT / 'projects').rglob('index.html')):
-        if path.parent == ROOT / 'projects':
+    for path in sorted((ROOT / 'v0/projects').rglob('index.html')):
+        if path.parent == ROOT / 'v0/projects':
             continue
         output = ROOT / 'v2' / path.relative_to(ROOT)
         output.parent.mkdir(parents=True, exist_ok=True)
-        slug = path.parent.relative_to(ROOT / 'projects').as_posix()
+        slug = path.parent.relative_to(ROOT / 'v0/projects').as_posix()
         output.write_text(normalized(enrich_case(make_case(path), slug)), encoding='utf-8')
         generated.append(output.relative_to(ROOT))
     new_pages = [(f'projects/{record["slug"]}/index.html', make_hardware_case(record)) for record in HARDWARE_PROJECTS]

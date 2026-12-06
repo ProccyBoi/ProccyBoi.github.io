@@ -206,7 +206,7 @@ def main() -> int:
         if target is None:
             return
         path, fragment, url_path = target
-        archive_link = owner == ROOT / "v2/index.html" and url_path == "/v1/"
+        archive_link = owner == ROOT / "v2/index.html" and url_path == "/v0/"
         if navigation and not (archive_link or url_path.startswith("/v2/") or url_path == "/v2" or url_path.startswith(SHARED_PREFIXES)):
             # Standalone file downloads are resources; HTML routes belong in v2.
             if path.suffix.lower() in {".html", ".htm", ""}:
@@ -260,7 +260,7 @@ def main() -> int:
 
     try:
         catalog = json.loads(HARDWARE_CATALOG.read_text(encoding="utf-8"))
-        requested_projects = {"framework-raspberry-pi", "bondwire-buck-converter"} | {record["slug"] for record in catalog["projects"]}
+        requested_projects = {"framework-raspberry-pi"} | {record["slug"] for record in catalog["projects"]}
         if len({record["slug"] for record in catalog["projects"]}) != len(catalog["projects"]):
             error(HARDWARE_CATALOG, "duplicate project slug in maintained catalog")
         public_models = {model['slug'] for record in catalog['projects'] for model in record.get('models', [{'slug': record['model']}])}
@@ -275,7 +275,7 @@ def main() -> int:
                 error(model_catalog_path, f"exported model is not in the public project catalog: {record['slug']}")
     except (OSError, ValueError, KeyError) as exc:
         error(HARDWARE_CATALOG, f"cannot read project inventory: {exc}")
-        requested_projects = {"framework-raspberry-pi", "bondwire-buck-converter"}
+        requested_projects = {"framework-raspberry-pi"}
 
     # Hero packs are fetched dynamically, so they are not visible to the HTML
     # reference scan. Reject missing/stale builds before publishing the site.
@@ -334,14 +334,14 @@ def main() -> int:
     except (OSError, ValueError, KeyError, TypeError) as exc:
         error(environment_manifest, f"cannot verify prepared hero lighting: {exc}")
 
-    original = document(ROOT / "projects/index.html")
+    original = document(ROOT / "v0/projects/index.html")
     if original is None:
         print("\n".join(errors))
         return 1
     original_projects = set()
     for link in original.tags("a"):
         target = local_target(link.attrs.get("href", ""), original.base)
-        match = re.fullmatch(r"/projects/([^/]+)/?", target[2]) if target else None
+        match = re.fullmatch(r"/v0/projects/([^/]+)/?", target[2]) if target else None
         if match:
             original_projects.add(match.group(1))
 
@@ -399,10 +399,10 @@ def main() -> int:
         sitemap_urls = {node.text for node in ET.parse(ROOT / "sitemap.xml").iter() if node.tag.rsplit("}", 1)[-1] == "loc"}
         # Standalone teaching tools remain available by direct URL but are not public catalogue entries.
         for slug in v2_projects - STANDALONE_TOOLS:
-            if f"{ORIGIN}/v2/projects/{slug}/" not in sitemap_urls:
+            if f"{ORIGIN}/projects/{slug}/" not in sitemap_urls:
                 error(ROOT / "sitemap.xml", f"missing project route: {slug}")
         for url in sitemap_urls:
-            if url and url.startswith(f'{ORIGIN}/v2/projects/'):
+            if url and url.startswith(f'{ORIGIN}/projects/'):
                 relative = url.removeprefix(ORIGIN).strip('/')
                 if not (ROOT / relative / 'index.html').is_file():
                     error(ROOT / 'sitemap.xml', f'sitemap points to an unpublished route: {relative}')
@@ -453,14 +453,15 @@ def main() -> int:
                 error(page, "missing document title")
             if not any(item.attrs.get("name", "").lower() == "description" and item.attrs.get("content", "").strip() for item in doc.tags("meta")):
                 error(page, "missing meta description")
+            canonical_url = doc.url.replace(ORIGIN + "/v2/", ORIGIN + "/", 1)
             canonicals = [item for item in doc.tags("link") if "canonical" in item.attrs.get("rel", "").split()]
             if len(canonicals) != 1:
                 error(page, f"expected exactly one canonical, found {len(canonicals)}")
-            elif canonicals[0].attrs.get("href", "").rstrip("/") != doc.url.rstrip("/"):
-                error(page, f"canonical must identify this v2 route: {doc.url}", canonicals[0].line)
+            elif canonicals[0].attrs.get("href", "").rstrip("/") != canonical_url.rstrip("/"):
+                error(page, f"canonical must identify the current route: {canonical_url}", canonicals[0].line)
             for meta in doc.tags("meta"):
-                if meta.attrs.get("property") == "og:url" and meta.attrs.get("content", "").rstrip("/") != doc.url.rstrip("/"):
-                    error(page, f"og:url must identify this v2 route: {doc.url}", meta.line)
+                if meta.attrs.get("property") == "og:url" and meta.attrs.get("content", "").rstrip("/") != canonical_url.rstrip("/"):
+                    error(page, f"og:url must identify the current route: {canonical_url}", meta.line)
             skips = [item for item in doc.tags("a") if "v2-skip" in item.attrs.get("class", "").split() or "".join(item.text).strip().lower().startswith("skip to")]
             if not skips:
                 error(page, "missing skip-to-content link")

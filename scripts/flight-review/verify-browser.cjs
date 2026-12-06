@@ -68,7 +68,7 @@ async function responsive(browser,base) {
 }
 async function regression(browser,base) {
   await scenario(browser,base,'legacy-flight-review-route-preservation',async run=>{
-    for(const route of ['/projects/skylabs/flight-review/','/v2/projects/skylabs/flight-review/','/v3/projects/skylabs/flight-review/']){
+    for(const route of ['/projects/skylabs/flight-review/','/v2/projects/skylabs/flight-review/','/v0/projects/skylabs/flight-review/']){
       await run.page.goto(run.base+route+'?source=legacy-review&sample=42#telemetry',{waitUntil:'load'});
       await run.page.waitForURL(run.base+'/shared/flight-review/?source=legacy-review&sample=42#telemetry');
       await run.page.locator('[data-choose-file]').first().waitFor();

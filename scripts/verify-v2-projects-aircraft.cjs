@@ -22,7 +22,7 @@ assert.match(projects, /id="collection" tabindex="-1"/);
 assert.match(projects, /class="v3-story-skip" href="\/v2\/projects\/#collection"/);
 assert.match(projects, /class="v3-link v2-collection-jump"[^>]*>Browse projects<\/a>/);
 assert.match(projects, /data-v2-search/);
-assert.equal((projects.match(/data-v2-project href=/g) || []).length, 22, 'Seventeen primary entries plus five demo destinations');
+assert.equal((projects.match(/data-v2-project href=/g) || []).length, 21, 'Sixteen primary entries plus five demo destinations');
 assert.match(projects, /data-v2-project-subentry href="\/v2\/projects\/isolated-glitch-tester\/"/);
 assert.deepEqual([...projects.matchAll(/<article id="([^"]+)" data-aircraft-chapter="(\d+)"/g)].map(match => [match[1], match[2]]), [['skylabs-aircraft', '0'], ['skylabs-telemetry', '1']]);
 const source = read('assets/v3-aircraft-hero.js');
@@ -73,7 +73,7 @@ for (const name of ['stopped','approach','stopped-mobile','approach-mobile']) {
   assert.ok(projects.includes('/'+asset));
   assert.ok(fs.statSync(path.join(root,asset)).size < (name.endsWith('mobile') ? 58000 : 100000));
 }
-assert.doesNotMatch(home + read('v2/projects/skylabs/index.html') + read('v3/index.html'),/data-aircraft-sonoran|tucson-trainer-|v2-tucson-relief/);
+assert.doesNotMatch(home + read('v2/projects/skylabs/index.html') + read('v4/index.html'),/data-aircraft-sonoran|tucson-trainer-|v2-tucson-relief/);
 const geometryJS=read('assets/v2-tucson-relief.js');
 assert.doesNotMatch(geometryJS,/requestAnimationFrame|ImageLoader|TextureLoader|trainer-sonoran-field/);
 const heights=fs.readFileSync(path.join(root,'assets/models/tucson-mountains/relief.bin'));

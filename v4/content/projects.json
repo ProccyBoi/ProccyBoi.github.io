@@ -65,7 +65,7 @@
         },
         {
           "label": "Aircraft logging design",
-          "href": "/v3/projects/skylabs/boards/telemetry/#telemetry-firmware"
+          "href": "/projects/skylabs/boards/telemetry/#telemetry-firmware"
         },
         {
           "label": "Open Flight Review",
@@ -127,7 +127,7 @@
         "label": "Project source"
       },
       {
-        "href": "/v3/projects/kiku/#explore",
+        "href": "/projects/kiku/#explore",
         "label": "Inspect the assembly"
       }
     ],
@@ -146,7 +146,7 @@
       "limit": "These checks establish the tested firmware image and behaviour, not extended listening reliability or physical fit. Longer Bluetooth playback, SD insertion, output switching, power measurements and a P2 assembly test remain on the bench. The browser does not receive FM or pair over Bluetooth, and its demo music is separate from the STM32 audio pipeline.",
       "challenges": "The display sits in a removable cradle behind a 1 mm clear lens. Its flex follows a U-fold studied at roughly 4.3 mm bend radius. Supplier contact dimensions and connector insertion geometry still need a real mating check."
     },
-    "lab": "/v3/projects/kiku/#simulator",
+    "lab": "/projects/kiku/#simulator",
     "hero": {
       "src": "/assets/images/kiku/v2-product-assembly.png",
       "alt": "Kiku P2 source-CAD player, with cream shell, green dial and firmware display",
@@ -156,11 +156,11 @@
     "intro": "A pocket audio player for SD music, FM radio and Bluetooth receiving, built around a custom STM32 board and a tactile interface.",
     "actions": [
       {
-        "href": "/v3/projects/kiku/#simulator",
+        "href": "/projects/kiku/#simulator",
         "label": "Try the player"
       },
       {
-        "href": "/v3/projects/kiku/#explore",
+        "href": "/projects/kiku/#explore",
         "label": "Inspect the assembly"
       },
       {
@@ -1024,11 +1024,11 @@
       "links": [
         {
           "label": "Read the RF test-board follow-up",
-          "href": "/v3/projects/rf-test-board/"
+          "href": "/projects/rf-test-board/"
         },
         {
           "label": "See the Rev A build",
-          "href": "/v3/projects/lora-receiver/#build"
+          "href": "/projects/lora-receiver/#build"
         }
       ]
     },
@@ -1761,11 +1761,11 @@
       "links": [
         {
           "label": "Read the field workflow",
-          "href": "/v3/projects/skylabs/boards/ground-station/#ground-station-field"
+          "href": "/projects/skylabs/boards/ground-station/#ground-station-field"
         },
         {
           "label": "Inspect the assembled receiver",
-          "href": "/v3/projects/skylabs/boards/ground-station/#build"
+          "href": "/projects/skylabs/boards/ground-station/#build"
         }
       ]
     },

@@ -10,23 +10,23 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Andrew Chung">
   <meta property="og:description" content="Hardware, embedded systems and robotics projects by Andrew Chung.">
-  <meta property="og:url" content="https://proccyboi.github.io/v2/projects/">
+  <meta property="og:url" content="https://proccyboi.github.io/projects/">
   <meta property="og:image" content="https://proccyboi.github.io/assets/images/projects/tramtrace-hero-1920.jpg">
   <meta property="og:image:alt" content="TramTrace light-rail display PCB illuminated against a dark background">
-  <link rel="canonical" href="https://proccyboi.github.io/v2/projects/">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
+  <link rel="canonical" href="https://proccyboi.github.io/projects/">
+  <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 
 <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
   <link rel="stylesheet" href="/assets/v2-case.css?v=collection-20261023b">
-  <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=project-index-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/aircraft-story.css?v=relief-20261120a">
   <script src="/assets/v2-scroll-smoothing.js?v=20261011" defer></script>
   <script src="/assets/v3-aircraft-hero.js?v=sonoran-pacing-2" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-scene-prep.js?v=home-loader-1" defer></script>
-<script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
+<script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <script src="/assets/v2-home-entry.js?v=review-1" defer onerror="document.documentElement.classList.remove('v2-home-quiet')"></script>
   <script>document.documentElement.classList.add("v2-home-quiet"); if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
@@ -69,8 +69,8 @@
     <div class="v2-collection-controls" id="collection" tabindex="-1">
       <div class="shell">
         <nav class="v2-collection-categories" aria-label="Project categories">
-          <a href="/v2/projects/#hardware" data-v2-category="all" aria-current="true">All work <span>17</span></a>
-          <a href="/v2/projects/#hardware" data-v2-category="hardware">Hardware <span>16</span></a>
+          <a href="/v2/projects/#hardware" data-v2-category="all" aria-current="true">All work <span>16</span></a>
+          <a href="/v2/projects/#hardware" data-v2-category="hardware">Hardware <span>15</span></a>
           <a href="/v2/projects/#robotics" data-v2-category="robotics">Robotics <span>1</span></a>
           <a href="/v2/projects/#demos" data-v2-category="demos">Demos <span>5</span></a>
         </nav>
@@ -137,10 +137,6 @@
         </a>
           <a class="v2-project-subentry" data-v2-project-subentry href="/v2/projects/isolated-glitch-tester/">Isolated Glitch Tester</a>
         </article>
-        <a class="catalog-card" data-v2-project href="/v2/projects/bondwire-buck-converter/" data-v2-keywords="UNSW electrical engineering thesis CMOS FreePDK45 buck converter bondwire power electronics efficiency">
-          <div class="catalog-card-media v2-studio-preview"><img src="/assets/images/v2/thesis/bondwire-winding-dense-720.webp" width="720" height="500" alt="Bondwire inductor concept rendered above a silicon die" loading="lazy" decoding="async" fetchpriority="low"></div>
-          <div class="catalog-card-copy"><h3>Bondwire Buck Converter</h3><p>My UNSW thesis on a chip-scale power converter.</p></div>
-        </a>
         <a class="catalog-card" data-v2-project href="/v2/projects/metroboard/" data-v2-keywords="291 LEDs ESP32 embedded transport">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/metroboard.webp" width="1600" height="1200" alt="Metroboard circuit board assembly" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="catalog-card-copy"><h3>Metroboard</h3><p>A live map of Sydney trains.</p></div>
@@ -165,7 +161,7 @@
       </div>
     </section>
     <section class="project-index-section project-index-subsection shell" id="demos" data-v2-project-group="demos" aria-labelledby="demos-title">
-      <div class="index-section-heading"><h2 id="demos-title">Interactive demos</h2></div>
+      <div class="index-section-heading"><h2 id="demos-title"><span id="interactive"></span>Interactive demos</h2></div>
       <div class="project-list v2-related-tool">
         <a class="project-list-row" data-v2-project href="/v2/projects/kiku/#simulator"><div><h3>Kiku firmware simulator</h3><p>Try the player interface.</p></div></a>
         <a class="project-list-row" data-v2-project href="/v2/projects/isolated-glitch-tester/#demo"><div><h3>Glitch Tester bench demo</h3><p>See how the tester flags a fault.</p></div></a>
