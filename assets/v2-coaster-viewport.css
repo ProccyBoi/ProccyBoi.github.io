@@ -1,0 +1,68 @@
+/* Keep the active model and both control groups in a laptop-height viewport.
+   Use viewport height instead of inheriting a large width-based aspect ratio. */
+.v2-case [data-coaster-inspector] {
+  padding-block-start: clamp(1rem, 2.4svh, 1.8rem);
+}
+.v2-case [data-coaster-inspector] .project-interactive-inner {
+  --coaster-stage-height: clamp(230px, calc(100svh - 385px), 505px);
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  min-width: 0;
+}
+.v2-case [data-coaster-inspector] :is(.project-interactive-header,.coaster-3d-stage,.coaster-sim,.project-interactive-facts) {
+  grid-column: 1 / -1;
+}
+.v2-case [data-coaster-inspector] .project-interactive-header {
+  align-items: baseline;
+  gap: .5rem 2rem;
+  margin-bottom: .85rem;
+}
+.v2-case [data-coaster-inspector] .project-interactive-header > p {
+  justify-self: start;
+}
+.v2-case [data-coaster-inspector] .coaster-3d-stage {
+  height: var(--coaster-stage-height);
+  min-height: 0;
+  aspect-ratio: auto;
+}
+.v2-case [data-coaster-inspector] .coaster-demo {
+  display: contents;
+}
+.v2-case [data-coaster-inspector] :is(.coaster-3d-toolbar,.coaster-vessel-list) {
+  width: auto;
+  align-self: center;
+  border: 0;
+  background: transparent;
+  padding: .6rem 0;
+}
+.v2-case [data-coaster-inspector] .coaster-3d-toolbar {justify-content: start}
+.v2-case [data-coaster-inspector] .coaster-vessel-list {justify-content: end}
+.v2-case [data-coaster-inspector] .coaster-vessel-list .object-tool {flex: 0 0 auto}
+.v2-case [data-coaster-inspector] .coaster-sim {
+  margin-top: .15rem;
+  padding: .6rem .85rem;
+  background: #20211d;
+  border-radius: .85rem;
+}
+.v2-case [data-coaster-inspector] .coaster-sim strong::after {content: none}
+.v2-case [data-coaster-inspector] .coaster-sim dl {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .3rem 1.25rem;
+}
+.v2-case [data-coaster-inspector] .coaster-sim dl div {
+  display: flex;
+  align-items: baseline;
+  gap: .3rem .6rem;
+  flex-wrap: wrap;
+}
+.v2-case [data-coaster-inspector] .coaster-sim dd {text-align: start}
+@media (max-width: 640px) {
+  .v2-case [data-coaster-inspector] .project-interactive-inner {
+    --coaster-stage-height: clamp(225px, calc(100svh - 475px), 340px);
+    grid-template-columns: minmax(0,1fr);
+  }
+  .v2-case [data-coaster-inspector] :is(.coaster-3d-toolbar,.coaster-vessel-list) {justify-content: center}
+  .v2-case [data-coaster-inspector] .coaster-vessel-list {padding-top: 0}
+  .v2-case [data-coaster-inspector] .coaster-3d-toolbar [data-coaster-explode] {min-width: 0; padding-inline: .65rem}
+  .v2-case [data-coaster-inspector] .coaster-sim dl {grid-template-columns: repeat(2,minmax(0,1fr))}
+}

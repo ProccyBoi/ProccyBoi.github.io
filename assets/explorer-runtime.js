@@ -21,7 +21,7 @@ window.PortfolioExplorer = {
     return distance;
   },
 
-  start(render, element, { demand = false } = {}) {
+  start(render, element, { demand = false, latestIntersection = false } = {}) {
     let frame = 0;
     let visible = false;
     let lost = false;
@@ -52,7 +52,9 @@ window.PortfolioExplorer = {
         frame = requestAnimationFrame(tick);
       }
     };
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      // Deep links can queue both offscreen and onscreen observations in one batch.
+      const entry = latestIntersection ? entries[entries.length - 1] : entries[0];
       visible = entry.isIntersecting;
       if (visible) resume();
       else { stop(); if (demand) root.dataset.explorerMotion = 'paused'; }

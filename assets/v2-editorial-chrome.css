@@ -45,3 +45,55 @@ html[data-v2-way]:has(>body.v2:not(.v3)){--way-blue:#d7d0bf}
 .v2-case .v2-continue>div{border:0;gap:clamp(1rem,3vw,2.5rem)}
 .v2-case .v2-continue>div a,.v2-case .v2-continue>div a+a{border:0;border-radius:var(--v2-editorial-radius);background:#20211e;padding:clamp(1rem,3vw,2.4rem)}
 .v2-case .v2-continue>div a:hover{background:#2b2b27}
+
+/* Let spacing carry the case-study hierarchy. Keep specs, evidence and the
+   exact CAD stages, but drop the original ruled strips and toolbar slabs. */
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) :is(.project-meta,.engineering-brief > div,.v2-engineering-evidence,.v2-evidence-links,.section-heading,.gallery-title,.project-interactive,.project-interactive-facts > div) {
+  border: 0;
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .project-meta {
+  gap: clamp(.75rem, 2.5vw, 2.25rem);
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .project-meta > div:nth-child(n) {
+  padding: .35rem 0 .65rem;
+  border: 0;
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .project-meta dd {
+  margin-top: .25rem;
+  font: 400 .96rem/1.45 var(--v2-font);
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .engineering-brief {
+  gap: clamp(.9rem, 3vw, 2.75rem);
+  padding-block: clamp(1.8rem, 4.3vw, 3.5rem);
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .engineering-brief > div + div::before {
+  content: none;
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .v2-evidence-links {
+  margin-top: .95rem;
+  padding-top: 0;
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) :is(.section-heading,.gallery-title) {
+  padding-top: 0;
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .project-interactive :is(.v2-assembly-controls,.hardware-controls,.object-toolbar,.pcb-object-toolbar,.hardware-boards,.coaster-vessel-list,.tramtrace-3d-explorer,.tramtrace-3d-source) {
+  border: 0;
+  background: transparent;
+}
+.v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .project-interactive :is(.v2-board-toolbar,.hardware-boards,.hardware-start,.coaster-vessel-list) :is(button,a) {
+  border-radius: 99px;
+}
+.v2.v2-lab:where(:not(.v3,.v4,.v5)) :is(.app,.wrap) :is(.panel,.plot,.readout) {
+  border-color: transparent;
+  border-radius: var(--v2-editorial-radius);
+}
+@media (max-width: 800px) {
+  .v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .engineering-brief > div:nth-child(n) {
+    display: block;
+    padding: 0;
+    max-width: 62ch;
+  }
+  .v2.v2-case:where(:not(.v3,.v4,.v5,.kiku-page,.v2-pi-page):not(:has(.skylabs-workbench))) .engineering-brief dt {
+    margin-bottom: .3rem;
+  }
+}

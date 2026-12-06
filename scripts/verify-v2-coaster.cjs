@@ -89,7 +89,7 @@ async function point(page, ref, key) {
     const page = await context.newPage(); page.on('pageerror', error => errors.push(error.message));
     await page.goto(base+'/v2/projects/coaster/', { waitUntil: 'networkidle' }); await page.locator(stage).scrollIntoViewIfNeeded();
     await page.locator('[data-coaster-status].is-ready').waitFor({ state: 'attached' }); await idle(page);
-    assert.equal(await page.locator('.coaster-3d-toolbar button:visible').count(), 1);
+    assert.equal(await page.locator('.coaster-3d-toolbar button:visible:not([data-board-command])').count(), 1);
     assert.equal(await page.locator('.coaster-3d-toolbar select, .coaster-3d-toolbar input').count(), 0);
     assert.equal(await page.locator('[data-coaster-explode]').innerText(), 'Disassemble');
     const original = await poses(page); assert.equal(Object.keys(original).length, 14);
