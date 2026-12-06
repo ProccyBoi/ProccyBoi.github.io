@@ -113,3 +113,12 @@ body.v2.v2-collection-editorial:not(.v3-product){
   .v2-collection-editorial #hardware .v2-featured-card:not([hidden]){grid-template-columns:minmax(0,2fr) minmax(0,.64fr);margin-block-end:clamp(.5rem,2.2vw,2rem)}
 }
 .v2-collection-editorial .catalog-card-copy>.v2-preview-credit{display:block;margin-top:.8rem;font-size:.76rem;color:var(--collection-dim)}
+
+/* Like the landing page, open on the work. Keep Browse projects, the skip
+   link and loading feedback available; reveal the rest on scroll or Tab. */
+.v2-home-quiet .v2-collection-editorial > :is(.v2-header,.v2-waybar),
+.v2-home-quiet .v2-collection-editorial .v2-projects-aircraft :is(.v3-aircraft-foot,.v3-aircraft-progress,.v3-aircraft-skip,[data-aircraft-chapter="1"]) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

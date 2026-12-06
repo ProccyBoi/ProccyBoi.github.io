@@ -260,7 +260,7 @@ def main() -> int:
 
     try:
         catalog = json.loads(HARDWARE_CATALOG.read_text(encoding="utf-8"))
-        requested_projects = {"framework-raspberry-pi"} | {record["slug"] for record in catalog["projects"]}
+        requested_projects = {"framework-raspberry-pi", "bondwire-buck-converter"} | {record["slug"] for record in catalog["projects"]}
         if len({record["slug"] for record in catalog["projects"]}) != len(catalog["projects"]):
             error(HARDWARE_CATALOG, "duplicate project slug in maintained catalog")
         public_models = {model['slug'] for record in catalog['projects'] for model in record.get('models', [{'slug': record['model']}])}
@@ -275,7 +275,7 @@ def main() -> int:
                 error(model_catalog_path, f"exported model is not in the public project catalog: {record['slug']}")
     except (OSError, ValueError, KeyError) as exc:
         error(HARDWARE_CATALOG, f"cannot read project inventory: {exc}")
-        requested_projects = {"framework-raspberry-pi"}
+        requested_projects = {"framework-raspberry-pi", "bondwire-buck-converter"}
 
     # Hero packs are fetched dynamically, so they are not visible to the HTML
     # reference scan. Reject missing/stale builds before publishing the site.

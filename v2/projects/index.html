@@ -27,11 +27,12 @@
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-scene-prep.js?v=home-loader-1" defer></script>
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
-  <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
+  <script src="/assets/v2-home-entry.js?v=review-1" defer onerror="document.documentElement.classList.remove('v2-home-quiet')"></script>
+  <script>document.documentElement.classList.add("v2-home-quiet"); if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
   <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=editorial-copy-1" media="(max-width: 640px)">
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
-  <link rel="stylesheet" href="/assets/v2-projects-editorial.css?v=studio-1">
+  <link rel="stylesheet" href="/assets/v2-projects-editorial.css?v=quiet-opening-1">
 </head>
 <body class="v2 v2-collection v2-collection-editorial">
   <a class="skip-link" href="/v2/projects/#collection">Skip to content</a>
@@ -68,8 +69,8 @@
     <div class="v2-collection-controls" id="collection" tabindex="-1">
       <div class="shell">
         <nav class="v2-collection-categories" aria-label="Project categories">
-          <a href="/v2/projects/#hardware" data-v2-category="all" aria-current="true">All work <span>16</span></a>
-          <a href="/v2/projects/#hardware" data-v2-category="hardware">Hardware <span>15</span></a>
+          <a href="/v2/projects/#hardware" data-v2-category="all" aria-current="true">All work <span>17</span></a>
+          <a href="/v2/projects/#hardware" data-v2-category="hardware">Hardware <span>16</span></a>
           <a href="/v2/projects/#robotics" data-v2-category="robotics">Robotics <span>1</span></a>
           <a href="/v2/projects/#demos" data-v2-category="demos">Demos <span>5</span></a>
         </nav>
@@ -136,6 +137,10 @@
         </a>
           <a class="v2-project-subentry" data-v2-project-subentry href="/v2/projects/isolated-glitch-tester/">Isolated Glitch Tester</a>
         </article>
+        <a class="catalog-card" data-v2-project href="/v2/projects/bondwire-buck-converter/" data-v2-keywords="UNSW electrical engineering thesis CMOS FreePDK45 buck converter bondwire power electronics efficiency">
+          <div class="catalog-card-media v2-studio-preview"><img src="/assets/images/v2/thesis/bondwire-buck-concept.svg" width="720" height="500" alt="Concept drawing of a bondwire inductor inside a chip package" loading="lazy" decoding="async" fetchpriority="low"></div>
+          <div class="catalog-card-copy"><h3>Bondwire Buck Converter</h3><p>My UNSW thesis on a chip-scale power converter.</p></div>
+        </a>
         <a class="catalog-card" data-v2-project href="/v2/projects/metroboard/" data-v2-keywords="291 LEDs ESP32 embedded transport">
           <div class="catalog-card-media v2-catalog-cad"><img src="/assets/images/v2/hardware/metroboard.webp" width="1600" height="1200" alt="Metroboard circuit board assembly" loading="lazy" decoding="async" fetchpriority="low"></div>
           <div class="catalog-card-copy"><h3>Metroboard</h3><p>A live map of Sydney trains.</p></div>

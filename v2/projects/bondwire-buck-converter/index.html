@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/">
+  <title>Bondwire Buck Converter | Andrew Chung</title>
+  <meta name="description" content="My UNSW thesis: a switch-mode converter that uses a package bondwire as the inductor, evaluated in FreePDK45 simulation.">
+  <meta name="theme-color" content="#141412">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bondwire Buck Converter | Andrew Chung">
+  <meta property="og:description" content="A compact step-down converter using a package bondwire, with interactive simulation results.">
+  <meta property="og:url" content="https://proccyboi.github.io/v2/projects/bondwire-buck-converter/">
+  <link rel="canonical" href="https://proccyboi.github.io/v2/projects/bondwire-buck-converter/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+  <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
+  <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-bondwire-thesis.css?v=1">
+  <script src="/assets/site.js" defer></script>
+  <script src="/assets/v2.js?v=physical-20261007" defer></script>
+  <script src="/assets/v2-cases.js?v=review-20261028" defer></script>
+  <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
+  <script src="/assets/v2-bondwire-thesis.js?v=1" defer></script>
+</head>
+<body class="v2 v2-case project-page v2-thesis-page">
+  <a class="skip-link" href="/v2/projects/bondwire-buck-converter/#main">Skip to content</a>
+  <header class="v2-header"><div class="v2-nav-shell">
+    <a class="v2-brand" href="/v2/">Andrew Chung</a>
+    <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation" data-v2-nav>
+      <a href="/v2/projects/" aria-current="page">Projects</a><a href="/v2/about/">About</a>
+      <a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a><a class="v2-nav-contact" href="/v2/about/#contact">Contact</a>
+      <a class="v2-nav-book" href="/v2/book/">Book time</a>
+    </nav>
+    <button class="v2-menu" data-v2-menu type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation"><span></span><span></span></button>
+  </div></header>
+  <nav class="v2-case-nav" aria-label="Case study sections" data-v2-case-section-nav>
+    <div class="shell"><a class="v2-case-back" href="/v2/projects/#collection">All work</a><span class="v2-case-nav-title">Bondwire Buck Converter</span>
+      <div class="v2-case-nav-links">
+        <a href="/v2/projects/bondwire-buck-converter/#overview" data-v2-section>Overview</a>
+        <a href="/v2/projects/bondwire-buck-converter/#results" data-v2-section>Results</a>
+        <a href="/v2/projects/bondwire-buck-converter/#design" data-v2-section>Design</a>
+      </div>
+    </div><span class="v2-reading-progress" data-v2-progress aria-hidden="true"></span>
+  </nav>
+  <main id="main">
+    <section class="project-hero" id="overview" aria-labelledby="project-title">
+      <div class="project-hero-grid">
+        <div class="project-hero-copy">
+          <div>
+            <h1 id="project-title">Bondwire Buck Converter</h1>
+            <p>Could a wire already inside a chip package replace the inductor on a circuit board? For my UNSW thesis, I designed and simulated a step-down converter to find out.</p>
+          </div>
+          <div class="project-hero-actions"><a href="/v2/projects/bondwire-buck-converter/#results">Explore the simulation results</a></div>
+        </div>
+        <figure class="project-hero-media thesis-hero-art">
+          <img src="/assets/images/v2/thesis/bondwire-buck-concept.svg" width="720" height="500" alt="Concept drawing of a chip package with a bondwire loop used as the buck converter inductor" fetchpriority="high" decoding="async">
+          <figcaption>Package concept, not a fabricated device</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-body shell thesis-section" id="results" aria-labelledby="results-title">
+      <header class="thesis-intro"><h2 id="results-title">Three inputs, one 0.9 V output</h2><p>The 3.3 V design gave the best efficiency of the three variants I simulated.</p></header>
+      <div class="thesis-results-grid" data-thesis-results>
+        <div>
+          <fieldset class="thesis-choices" hidden data-thesis-choices>
+            <legend>Choose a simulated input voltage</legend>
+            <div class="thesis-option-row">
+              <label><input type="radio" name="thesis-input" value="1v2"><span>1.2 V</span></label>
+              <label><input type="radio" name="thesis-input" value="3v3" checked><span>3.3 V</span></label>
+              <label><input type="radio" name="thesis-input" value="5v0"><span>5 V</span></label>
+            </div>
+          </fieldset>
+          <div class="thesis-results" data-thesis-readout>
+            <article data-thesis-variant="1v2">
+              <h3>1.2 V input</h3><p class="thesis-number">68.56<span>%</span></p>
+              <p>Selected simulated efficiency at 70 MHz. This variant steps down from a lower input voltage to the same 0.9 V output.</p>
+            </article>
+            <article data-thesis-variant="3v3">
+              <h3>3.3 V input</h3><p class="thesis-number">71.09<span>%</span></p>
+              <p>Peak simulated efficiency at 70 MHz. The selected dead time was 400 ps for this variant.</p>
+            </article>
+            <article data-thesis-variant="5v0">
+              <h3>5 V input</h3><p class="thesis-number">54.28<span>%</span></p>
+              <p>Selected simulated efficiency at 90 MHz. Conduction loss in the stacked power stage helped explain the lower result.</p>
+            </article>
+          </div>
+          <p class="thesis-note">FreePDK45 simulation, not a hardware measurement. These efficiencies exclude power consumed by the behavioural Verilog-A controller.</p>
+        </div>
+        <figure class="thesis-plot">
+          <img src="/assets/images/v2/thesis/simulated-efficiency.svg" width="720" height="500" alt="Simulated efficiency comparison: 68.56 percent for 1.2 volts, 71.09 percent for 3.3 volts, and 54.28 percent for 5 volts" loading="lazy" decoding="async">
+          <figcaption>Thesis C, Table 5.1 and conclusion</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-body shell thesis-section" id="design" aria-labelledby="design-title">
+      <header class="thesis-intro"><h2 id="design-title">The trade-offs</h2><p>A smaller inductor saves space, but switching frequency and resistance take a larger share of the design budget.</p></header>
+      <div class="thesis-explanation">
+        <article><h3>Match transistor size to the load</h3><p>I split the power stage into four banks. At light load, enabling fewer transistors reduces the amount of gate capacitance the drivers charge each cycle. More transistor area helps at higher current by lowering conduction resistance.</p></article>
+        <article><h3>Pick a switching frequency</h3><p>On the 3.3 V variant, lowering the frequency from 130 MHz to 70 MHz improved efficiency in the sweep, but raised peak inductor current from 633.3 mA to 744.6 mA in the separate 1.8 Ω comparison.</p></article>
+      </div>
+      <div class="thesis-loss-panel" data-thesis-loss>
+        <div><h3>See how resistive loss grows</h3><p>At 500 mA, the assumed 0.5 Ω bondwire resistance and 0.1 Ω sense resistor account for 150 mW of DC resistive loss. This estimate uses I²R. It excludes current ripple and switching losses, so it isn’t an efficiency prediction.</p></div>
+        <div class="thesis-loss-controls" data-thesis-loss-controls hidden>
+          <label for="thesis-current">Load current <output for="thesis-current" data-thesis-current>500 mA</output></label>
+          <input id="thesis-current" type="range" min="0" max="500" step="10" value="500" aria-describedby="thesis-loss-limit">
+          <dl class="thesis-loss-values">
+            <div><dt>Bondwire</dt><dd data-thesis-wire>125 mW</dd></div>
+            <div><dt>Sense resistor</dt><dd data-thesis-sense>25 mW</dd></div>
+            <div><dt>Combined</dt><dd><output for="thesis-current" data-thesis-total>150 mW</output></dd></div>
+          </dl>
+          <p id="thesis-loss-limit" class="thesis-note">Calculated DC loss, not a simulation sweep.</p>
+        </div>
+      </div>
+      <div class="thesis-close"><h3>What still needs testing</h3><p>The bondwire was modelled as 20 nH with a nominal 20 nF output capacitor in the converter. The next step is to model package parasitics in more detail, then lay out, fabricate and measure the design.</p><p class="thesis-note">Source: my UNSW Thesis C, §§3.6 and 4.2, Table 5.1, and Chapters 5–6.</p></div>
+    </section>
+    <nav class="v2-continue shell" aria-label="More project stories"><p class="eyebrow">Related work</p><div>
+      <a href="/v2/projects/switch-mode-power-supplies/"><strong>Switchmode Power Supplies</strong></a>
+      <a href="/v2/projects/#hardware"><strong>All hardware projects</strong></a>
+    </div></nav>
+  </main>
+  <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/v2/">Andrew Chung</a><div class="v2-footer-links"><a href="/v2/projects/">Projects</a><a href="/v2/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p></div></footer>
+</body>
+</html>
