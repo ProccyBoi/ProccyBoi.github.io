@@ -414,6 +414,10 @@ def main() -> int:
         if doc is None:
             continue
         relative = page.relative_to(ROOT).as_posix()
+        if relative.startswith("v2/projects/"):
+            for item in doc.elements:
+                if "engineering-brief" in item.attrs.get("class", "").split():
+                    error(page, "retired three-column engineering brief", item.line)
         utility = relative in UTILITY_EXEMPTIONS
         refreshes = [item for item in doc.tags("meta") if item.attrs.get("http-equiv", "").lower() == "refresh"]
         redirect = relative in REDIRECT_EXEMPTIONS and bool(refreshes)

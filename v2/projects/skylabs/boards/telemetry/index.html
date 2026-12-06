@@ -28,7 +28,7 @@
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
   <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=review-20261028" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-hardware.js?v=board-view-1" defer></script>
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="/assets/v2-skylabs-workbench.css?v=1">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+
 </head>
 <body class="v2 v2-case project-page">
   <a class="skip-link" href="/v2/projects/skylabs/boards/telemetry/#main">Skip to content</a>
@@ -66,7 +67,6 @@
             <div><dt>Aircraft log</dt><dd>40 Hz target · binary log</dd></div>
             <div><dt>Live link</dt><dd>Up to 10 Hz</dd></div>
           </dl></div></section>
-<dl data-v2-only data-v2-added-block class="engineering-brief shell" aria-label="Engineering brief"><div><dt>My contribution</dt><dd>STM32 aircraft PCB, sensor acquisition, binary logging and the aircraft side of the SX1262 telemetry link.</dd></div><div><dt>Project stage</dt><dd>Flight-tested hardware · post-flight revisions</dd></div><div><dt>Presentation</dt><dd>Assembled hardware photography · recorded flight evidence</dd></div></dl>
 <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Keep a useful onboard record while sensors update at different rates and the radio carries only a smaller live subset.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>Store sensor presence and validity beside the readings, with missing measurements represented as NaN.</p><p>After flight testing, I changed the logger to buffer eight records per SD write and to run sensor capture and logging before radio service. The logging target remains 40 Hz.</p><p>Gate EKF outputs using uncertainty and plausibility checks. The replay uses valid GNSS horizontal position and barometric height for that recording.</p></div><div class="v2-evidence-note"><h3>Challenges and troubleshooting</h3><p>One test flight averaged 20.27 Hz against the 40 Hz target and recorded 13,402 logging overruns. Its navigation EKF diverged, so the EKF path is excluded from the flight analysis.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>The test log covers 679.331 seconds and 13,772 usable aircraft records, with a 50 ms median log interval and zero SD write errors. These storage and timing results are reported separately.</p></div><div class="v2-evidence-note"><h3>Outcome</h3><p>A later 150-second bench hold produced 146/146 fresh samples with continuous BNO and BME validity. The revised SD rate and EKF recovery still require confirmation in a fresh aircraft binary log.</p></div></div></section>
 
     <section class="project-interactive v2-hardware-section skylabs-workbench" id="explore" aria-labelledby="skylabs-assembly-title"><span id="assembly" class="v2-anchor-alias" aria-hidden="true"></span><div class="project-interactive-inner">

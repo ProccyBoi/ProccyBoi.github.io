@@ -59,14 +59,20 @@ async function idle(page, config) {
       await page.goto(base + config.route);
       await page.locator('#qa-focus').focus();
       await page.waitForTimeout(180);
-      assert.equal(geometry.length, 0, config.name + ': distant viewers defer geometry');
-      assert.equal(await state(page, config, 'state'), 'poster');
+      if(config.name==='cad'){
+        assert.equal(geometry.length, 0, 'Historical standalone CAD keeps proximity loading');
+        assert.equal(await state(page, config, 'state'), 'poster');
+      }else{
+        await ready(page,config);
+        assert.ok(geometry.length>0,config.name+': geometry is buffered without scrolling');
+        assert.equal(await page.evaluate(()=>scrollY),0);
+      }
       assert.equal(await page.locator(`[data-${config.name}-start]`).isVisible(), false);
       await enter(page, config);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'qa-focus', 'Automatic loading must not move focus');
       assert.ok(geometry.length > 0, 'Entering the viewport automatically requests geometry');
       assert.equal(await page.locator(`[data-${config.name}-poster]`).isVisible(), false);
-      if (config.name === 'hardware') assert.equal(await page.locator('[data-hardware-scroll]').getAttribute('aria-pressed'), 'false');
+
       await idle(page, config);
       const before = await state(page, config, 'frames');
       await page.waitForTimeout(250);
@@ -82,7 +88,13 @@ async function idle(page, config) {
       await page.close();
 
       const reduced = await createPage(browser, config, {reduced:true});
-      await reduced.page.goto(base + config.route); await enter(reduced.page, config);
+      await reduced.page.goto(base + config.route);
+      if(config.name!=='cad'){
+        await reduced.page.waitForTimeout(180);
+        assert.equal(reduced.geometry.length,0,'Save Data keeps the poster until explicit opt-in');
+        await reduced.page.locator(`[data-${config.name}-start]`).click();
+      }
+      await enter(reduced.page, config);
       await reduced.page.locator(config.action).click(); await idle(reduced.page, config);
       if (config.name !== 'cad') await reduced.page.waitForFunction(({root,name}) => Number(document.querySelector(root).dataset[name+'Progress']) === 1, config);
       if (config.name === 'hardware') assert.equal(await state(reduced.page, config, 'progress'), '1.0000');
@@ -110,7 +122,7 @@ async function idle(page, config) {
       await fallback.page.goto(base + config.route); await ready(fallback.page, config);
       assert.ok(fallback.geometry.length > 0, 'Browsers without IntersectionObserver still load');
       assert.deepEqual(fallback.errors, []); await fallback.page.close();
-      console.log(`PASS ${config.name}: near-viewport autoload, no focus change, idle/offscreen pause, reduced motion/save-data, fallback, retry`);
+      console.log(`PASS ${config.name}: case autoload / standalone proximity, no focus change, idle/offscreen pause, reduced motion/save-data, fallback, retry`);
     }
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

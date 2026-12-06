@@ -88,17 +88,29 @@
   let renderer, scene, camera, controls, invalidateView=()=>{};
   function setup3D(){
     const view=$('viewer');
-    try { renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); } catch(e){$('viewer-error').hidden=false;$('reset-view').hidden=true;return;}
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;view.appendChild(renderer.domElement);
-    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,1,.1,1000);camera.up.set(0,0,1);camera.position.set(0,-70,155);
-    controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.minDistance=65;controls.maxDistance=360;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,0,0);controls.update();renderer.domElement.style.touchAction='pan-y';renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label','Sensor test PCB. Use arrow keys to rotate, plus and minus to zoom, or Home to reset.');
-    // Low ambient light keeps the board readable while making emitted light stand out.
-    scene.add(new THREE.HemisphereLight(0xe9f2ed,0x1a231d,.48));
-    const key=new THREE.DirectionalLight(0xfff7e8,.64);key.position.set(-35,-45,95);scene.add(key);
-    const fill=new THREE.DirectionalLight(0xc5def2,.25);fill.position.set(40,32,55);scene.add(fill);
-    const board=new THREE.Mesh(new THREE.BoxGeometry(W,H,1.6),new THREE.MeshStandardMaterial({color:0x183b2d,roughness:.75}));scene.add(board);
-    const top=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:drawBoardTexture(),roughness:.72,metalness:.05}));top.position.z=.81;scene.add(top);
-    const mat=(color,roughness=.55,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+    try { renderer=new THREE.WebGLRenderer({antialias:true,alpha:true}); } catch(e){$('viewer-error').hidden=false;return;}
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;view.appendChild(renderer.domElement);
+    scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-80,80,48,-48,.1,1000);camera.up.set(0,0,1);camera.position.set(29,-70,155);
+    controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.minZoom=.65;controls.maxZoom=2.7;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,0,0);controls.update();renderer.domElement.style.touchAction='pan-y';renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('role','img');renderer.domElement.setAttribute('aria-label','Sensor test PCB. Use arrow keys to rotate, plus and minus to zoom, or Home to reset.');
+    // Match the neutral CAD studio without retinting the simulator's LED output.
+    scene.add(new THREE.HemisphereLight(0xffffff,0xbdbdb5,.49));
+    for(const [colour,power,pos] of [[0xfff9ef,.93,[-35,-45,95]],[0xe4ebea,.42,[42,25,55]],[0xfff5e9,.35,[-48,24,28]]]){
+      const light=new THREE.DirectionalLight(colour,power);light.position.set(...pos);scene.add(light);
+    }
+    const studio=new THREE.Scene();studio.background=new THREE.Color(0x222220);
+    for(const [colour,gain,pos,size] of [[0xfff7e8,2.9,[-5,-6,7],[7,9]],[0xe4ebea,1.35,[6,3,5],[4,8]]]){
+      const material=new THREE.MeshBasicMaterial({color:colour,side:THREE.DoubleSide});
+      material.color.multiplyScalar(gain);
+      const panel=new THREE.Mesh(new THREE.PlaneGeometry(...size),material);
+      panel.position.set(...pos);panel.lookAt(0,0,0);studio.add(panel);
+    }
+    const pmrem=new THREE.PMREMGenerator(renderer);
+    scene.environment=pmrem.fromScene(studio,.06).texture;
+    pmrem.dispose();
+    for(const panel of studio.children){panel.geometry.dispose();panel.material.dispose();}
+    const board=new THREE.Mesh(new THREE.BoxGeometry(W,H,1.6),new THREE.MeshStandardMaterial({color:0x183b2d,roughness:.75,envMapIntensity:.18}));scene.add(board);
+    const top=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:drawBoardTexture(),roughness:.72,metalness:.05,envMapIntensity:.24}));top.position.z=.81;scene.add(top);
+    const mat=(color,roughness=.55,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,envMapIntensity:metalness>.3?.52:.16});
     const ceramic=mat(0xd8d5c7,.8), dark=mat(0x202420,.8), beige=mat(0xc1b39b,.7), metal=mat(0xb7c3bd,.28,.7), chip=mat(0x252927,.7), gold=mat(0xc4aa67,.38,.5), black=mat(0x111715,.8);
     function radialTexture(stops){const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');const grad=ctx.createRadialGradient(64,64,0,64,64,64);for(const [p,a] of stops)grad.addColorStop(p,'rgba(255,255,255,'+a+')');ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(canvas)}
     const glowMap=radialTexture([[0,1],[.08,.82],[.22,.43],[.5,.13],[1,0]]);
@@ -121,14 +133,14 @@
       }
       const ringR=small?.70:red?1.15:1.82, lensR=small?.55:red?1.02:1.5, z=thickness+.07;
       cylinder(g,ringR,.10,small?gold:mat(0xb5ad9b,.62),z);
-      const lensMat=new THREE.MeshBasicMaterial({color:0xb5b7a9});
+      const lensMat=new THREE.MeshBasicMaterial({color:0xb5b7a9,toneMapped:false});
       const lens=red?new THREE.Mesh(new THREE.SphereGeometry(lensR,20,8,0,2*Math.PI,0,Math.PI/2),lensMat):cylinder(g,lensR,.12,lensMat,z+.09);
       if(red){lens.rotation.x=Math.PI/2;lens.scale.y=.38;lens.position.z=z+.06;g.add(lens);}
       // Separate diffused plane illuminates the solder mask; a billboard makes the
       // emitter bloom without a post-processing dependency or 54 real lights.
-      const spill=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:spillMap,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+      const spill=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:spillMap,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false}));
       spill.position.z=.025;const spillSize=small?5.5:red?8:12;spill.scale.set(spillSize,spillSize,1);g.add(spill);
-      const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowMap,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
+      const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowMap,color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false}));
       sprite.position.z=z+.25;const haloSize=small?6:red?9:12; sprite.scale.set(haloSize,haloSize,1);g.add(sprite);
       banks[bank].meshes.push({lens,sprite,spill,x:c.at[0],y:c.at[1]});
     }
@@ -219,9 +231,28 @@
     }
     for(const bank of Object.values(banks)) bank.meshes.sort((a,b)=>a.x-b.x||a.y-b.y);
     const shadow=new THREE.Mesh(new THREE.PlaneGeometry(W*1.43,H*1.85),new THREE.MeshBasicMaterial({map:spillMap,color:0x050705,transparent:true,opacity:.52,depthWrite:false}));shadow.position.set(1,-2,-1.4);scene.add(shadow);
-    function defaultView(){const scale=Math.max(1,1.5/camera.aspect);camera.position.set(0,-70*scale,155*scale);controls.target.set(0,0,0);controls.update()}
-    function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
-    window.addEventListener('resize',()=>{resize();invalidateView();});resize();defaultView();
+    function setZoom(zoom){
+      camera.zoom=clamp(zoom,controls.minZoom,controls.maxZoom);
+      camera.updateProjectionMatrix();
+      invalidateView();
+    }
+    function defaultView(){
+      camera.position.set(29,-70,155);
+      controls.target.set(0,0,0);controls.update();setZoom(1);
+    }
+    function resize(){
+      const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;
+      const aspect=w/h, halfHeight=Math.max(45,(W*.59)/aspect);
+      camera.left=-halfHeight*aspect;camera.right=-camera.left;
+      camera.top=halfHeight;camera.bottom=-halfHeight;
+      camera.updateProjectionMatrix();renderer.setSize(w,h,false);invalidateView();
+    }
+    if('ResizeObserver' in window)new ResizeObserver(resize).observe(view);
+    else window.addEventListener('resize',resize);
+    resize();defaultView();
+    $('viewer-tools').hidden=false;
+    $('zoom-out').addEventListener('click',()=>setZoom(camera.zoom/1.13));
+    $('zoom-in').addEventListener('click',()=>setZoom(camera.zoom*1.13));
     $('reset-view').addEventListener('click',defaultView);
     renderer.domElement.addEventListener('keydown',event=>{
       const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home'];
@@ -234,7 +265,7 @@
         const side=new THREE.Vector3().crossVectors(camera.up,offset).normalize();
         const next=offset.clone().applyAxisAngle(side,event.key==='ArrowUp'?-angle:angle);
         if(next.z>12)offset.copy(next);
-      }else offset.setLength(clamp(offset.length()*(event.key==='-'?1.13:.885),controls.minDistance,controls.maxDistance));
+      }else {setZoom(camera.zoom*(event.key==='-'?1/1.13:1.13));return;}
       camera.position.copy(controls.target).add(offset);controls.update();
     });
     let frame=0, visible=true;
@@ -243,8 +274,8 @@
       frame=requestAnimationFrame(()=>{frame=0;controls.update();renderer.render(scene,camera);});
     };
     controls.addEventListener('change',invalidateView);
-    if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting;
+    if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].isIntersecting;
       if(visible)invalidateView();
     }).observe(view);
     document.addEventListener('visibilitychange',invalidateView);

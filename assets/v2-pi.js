@@ -401,7 +401,9 @@
       } catch (error) { if (token === generation) { console.warn('Pi card viewer unavailable', error); unavailable(); } }
     };
     start.addEventListener('click', initialize);
-    if ('IntersectionObserver' in window) {
+    const auto=window.V2CaseCad, autoOptions={respectMotion:false};
+    if(auto){if(!auto.allowed(autoOptions))showRetry(true);auto.schedule(()=>{if(root.dataset.piState==='poster')initialize();},autoOptions);}
+    else if ('IntersectionObserver' in window) {
       const preload = new IntersectionObserver(([entry]) => {
         if (entry.isIntersecting) { preload.disconnect(); initialize(); }
       }, { rootMargin: '400px 0px' });

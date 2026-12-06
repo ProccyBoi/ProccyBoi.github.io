@@ -17,20 +17,22 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
-<link rel="preload" as="image" href="/assets/images/v2/hardware/lora-receiver.webp" type="image/webp">
+<link rel="preload" as="image" href="/assets/images/v2/hardware/lora-receiver.webp?v=black-mask-1" type="image/webp">
 <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
   <script src="/assets/v2.js?v=physical-20261007" defer></script><script src="/assets/v2-cases.js?v=review-20261028" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-hardware.js?v=board-view-1" defer></script>
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=editorial-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+
+  <link rel="stylesheet" href="/assets/v2-skylabs-workbench.css?v=receiver-1">
 </head>
 <body class="v2 v2-case">
   <a class="skip-link" href="/v2/projects/lora-receiver/#main">Skip to content</a>
@@ -52,7 +54,7 @@
 
             <h1 id="project-title">LoRa Receiver + GNSS</h1>
             <p>A receiver PCB using an ESP32-WROOM-32E, u-blox NEO-M9N and LoRa module.</p>
-          </div><div class="project-hero-actions"><a href="/v2/projects/lora-receiver/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/lora-receiver/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/lora-receiver.webp" width="1600" height="1200" alt="LoRa Receiver + GNSS circuit board assembly" fetchpriority="high"></figure></div>
+          </div><div class="project-hero-actions"><a href="/v2/projects/lora-receiver/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/lora-receiver/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/lora-receiver.webp?v=black-mask-1" width="1600" height="1200" alt="LoRa Receiver + GNSS circuit board assembly" fetchpriority="high"></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Band</dt><dd>915 MHz</dd></div>
             <div><dt>Revision</dt><dd>A</dd></div>
@@ -61,12 +63,11 @@
             <div><dt>Radio</dt><dd>LoRa module</dd></div>
             <div><dt>Designer</dt><dd>Andrew Chung</dd></div>
           </dl></div></section>
-<dl class="engineering-brief shell" aria-label="Engineering brief"><div><dt>The system</dt><dd>An ESP32 receiver combining 915 MHz LoRa with u-blox GNSS.</dd></div><div><dt>The constraint</dt><dd>Radio and navigation on one PCB, with a feedline worth measuring.</dd></div><div><dt>What I learned</dt><dd>At least 1 km in testing; VNA measurements informed the RF Test Board.</dd></div></dl>
 
-    <section class="project-interactive v2-hardware-section" id="explore" aria-labelledby="explore-title"><div class="project-interactive-inner">
+    <section class="project-interactive v2-hardware-section receiver-workbench" id="explore" aria-labelledby="explore-title"><div class="project-interactive-inner">
       <header class="project-interactive-header"><div><h2 id="explore-title">LoRa receiver assembly</h2></div></header>
       <figure data-hardware="/assets/models/hardware/lora-receiver/assembly.json" data-hardware-title="LoRa receiver assembly">
-      <div class="hardware-stage" data-hardware-stage><img data-hardware-poster src="/assets/images/v2/hardware/lora-receiver.webp" width="1600" height="1200" alt="LoRa receiver assembly" loading="lazy"><canvas data-hardware-canvas hidden></canvas><output class="v2-part-readout" data-hardware-part hidden aria-live="polite"></output></div>
+      <div class="hardware-stage" data-hardware-stage><img data-hardware-poster src="/assets/images/v2/hardware/lora-receiver.webp?v=black-mask-1" width="1600" height="1200" alt="LoRa receiver assembly" loading="lazy"><canvas data-hardware-canvas hidden></canvas><output class="v2-part-readout" data-hardware-part hidden aria-live="polite"></output></div>
       <div class="hardware-start"><button type="button" data-hardware-start>Explore in 3D ↗</button></div>
       <div class="hardware-controls"><button type="button" data-hardware-explode aria-pressed="false">Disassemble</button></div>
       <p data-hardware-status role="status" aria-live="polite"></p>

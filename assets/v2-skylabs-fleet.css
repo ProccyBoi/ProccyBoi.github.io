@@ -14,8 +14,8 @@
 .fleet-caption{position:absolute;left:clamp(1.2rem,3.5vw,3rem);bottom:1.5rem;right:1.2rem;pointer-events:none;font-size:.88rem;color:#d4d5cf;line-height:1.45;max-width:38rem}
 .fleet-caption strong{display:block;color:#f4f2eb;font-size:clamp(1.05rem,1.7vw,1.45rem);line-height:1.18;letter-spacing:-.025em;margin-bottom:.32rem}
 .fleet-progress{position:absolute;bottom:0;height:2px;background:#d8d9d1;width:100%;transform:scaleX(0);transform-origin:left}
-.skylabs-fleet[data-fleet-state=ready] .fleet-track{height:334svh}
-.skylabs-fleet[data-fleet-state=ready] .fleet-stage{position:sticky;top:110px;height:calc(100svh - 130px);max-height:800px}
+.skylabs-fleet[data-fleet-state=ready][data-fleet-entered=true] .fleet-track{height:334svh}
+.skylabs-fleet[data-fleet-state=ready][data-fleet-entered=true] .fleet-stage{position:sticky;top:110px;height:calc(100svh - 130px);max-height:800px}
 /* Keep supporting material out of the opening composition, but available by keyboard. */
 .fleet-status{margin:.8rem 0 0!important;font-size:.85rem}
 .skylabs-fleet[data-fleet-state="ready"] .fleet-status,
@@ -30,8 +30,8 @@
 .fleet-notes-content{margin:.15rem 0 0 1.4rem}
 .fleet-reference-links{display:flex;flex-wrap:wrap;gap:0 1.2rem;list-style:none;margin:.6rem 0 0;padding:0;font-size:.88rem}
 .fleet-reference-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
-@media(max-width:680px){.fleet-stage{height:460px}.skylabs-fleet[data-fleet-state=ready] .fleet-stage{top:100px;min-height:320px}.fleet-caption{font-size:.86rem;bottom:1.2rem}.fleet-caption strong{font-size:1.05rem}}
-@media(prefers-reduced-motion:reduce){.skylabs-fleet[data-fleet-state=ready] .fleet-track{height:auto}.skylabs-fleet[data-fleet-state=ready] .fleet-stage{position:relative;top:0}.fleet-stage canvas{transition:none}}
+@media(max-width:680px){.fleet-stage{height:460px}.skylabs-fleet[data-fleet-state=ready][data-fleet-entered=true] .fleet-stage{top:100px;min-height:320px}.fleet-caption{font-size:.86rem;bottom:1.2rem}.fleet-caption strong{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){.skylabs-fleet[data-fleet-state=ready][data-fleet-entered=true] .fleet-track{height:auto}.skylabs-fleet[data-fleet-state=ready][data-fleet-entered=true] .fleet-stage{position:relative;top:0}.fleet-stage canvas{transition:none}}
 @media(prefers-reduced-motion:reduce){.skylabs-fleet .fleet-stage canvas{display:none}.skylabs-fleet .fleet-poster{visibility:visible!important}}
 
 .fleet-caption{z-index:1;text-shadow:0 1px 5px #090a09}

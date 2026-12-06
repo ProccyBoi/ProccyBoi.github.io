@@ -4,8 +4,12 @@
   const scripts=new Map();
   const script=url=>{
     if(!scripts.has(url))scripts.set(url,new Promise((resolve,reject)=>{
-      const node=document.createElement('script');node.src=url;node.onload=resolve;
-      node.onerror=()=>{scripts.delete(url);node.remove();reject(new Error('Library unavailable'));};document.head.append(node);
+      const path=new URL(url,location.href).pathname;
+      const existing=window.V2CaseCad&&[...document.scripts].find(node=>node.src&&new URL(node.src).pathname===path);
+      const node=existing||document.createElement('script');
+      node.addEventListener('load',resolve,{once:true});
+      node.addEventListener('error',()=>{scripts.delete(url);node.remove();reject(new Error('Library unavailable'));},{once:true});
+      if(!existing){node.src=url;document.head.append(node);}
     }));return scripts.get(url);
   };
   const clamp=(value,min=0,max=1)=>Math.max(min,Math.min(max,value));
@@ -15,6 +19,7 @@
     const start=root.querySelector('[data-hardware-start]'),status=root.querySelector('[data-hardware-status]');
     const explode=root.querySelector('[data-hardware-explode]'),boardLinks=[...root.querySelectorAll('[data-hardware-board]')];
     const reduced=matchMedia('(prefers-reduced-motion: reduce)'),capture=root.hasAttribute('data-hardware-capture');
+    const auto=window.V2CaseCad, sharedBoards=Boolean(auto&&boardLinks.length>1), boards=new Map(), bufferedBoards=new Set(), autoOptions={respectMotion:false};
     const labels=JSON.parse(root.querySelector('[data-hardware-labels]')?.textContent||'{}');
     let renderer,scene,camera,model,environment,raycaster,pointer,frame=0,frames=0,ready=false,loading=false,visible=true,generation=0;
     let initialRotation;
@@ -79,13 +84,29 @@
     };
     const layout=()=>{if(!renderer||!ready)return;renderer.setSize(stage.clientWidth,stage.clientHeight,false);frameCamera();request();};
     const releaseGroup=group=>group?.traverse(object=>{object.geometry?.dispose();const materials=Array.isArray(object.material)?object.material:[object.material];materials.forEach(material=>{material?.map?.dispose();material?.dispose();});});
+    const loadBoard=url=>{
+      if(!sharedBoards)return window.V2HardwareModels.load(url);
+      if(!boards.has(url)){
+        const task=window.V2HardwareModels.load(url).then(item=>{
+          if(boards.get(url)===task){bufferedBoards.add(url);root.dataset.hardwareBoardsBuffered=String(bufferedBoards.size);}
+          return item;
+        }).catch(error=>{if(boards.get(url)===task)boards.delete(url);throw error;});
+        boards.set(url,task);
+      }
+      return boards.get(url);
+    };
+    const warmBoards=()=>{
+      if(!sharedBoards||!renderer||!auto.allowed(autoOptions)||document.hidden)return;
+      const alternatives=boardLinks.map(link=>link.dataset.hardwareModel).filter(url=>url!==root.dataset.hardware);
+      for(const url of alternatives)loadBoard(url).catch(()=>{}); // A failed warm-up must not degrade the current board.
+    };
     const releaseModel=()=>{
       dashDevice?.dispose();dashDevice=null;
       dashBlink?.dispose();dashBlink=null;
       generation++;ready=false;loading=false;cancelAnimationFrame(frame);frame=0;
-      if(model){scene.remove(model.group);releaseGroup(model.group);model=null;}pickables=[];partByMesh.clear();keyboardParts=[];hoverPick=null;clearPart();
+      if(model){scene.remove(model.group);if(!sharedBoards)releaseGroup(model.group);model=null;}pickables=[];partByMesh.clear();keyboardParts=[];hoverPick=null;clearPart();
     };
-    const dispose=()=>{releaseModel();releaseGroup(scene);environment?.dispose();renderer?.dispose();scene=null;renderer=null;environment=null;};
+    const dispose=()=>{releaseModel();for(const task of boards.values())task.then(item=>releaseGroup(item.group),()=>{});boards.clear();bufferedBoards.clear();delete root.dataset.hardwareBoardsBuffered;releaseGroup(scene);environment?.dispose();renderer?.dispose();scene=null;renderer=null;environment=null;};
     const unavailable=()=>{
       dispose();root.dataset.hardwareState='unavailable';canvas.hidden=true;poster.hidden=false;
       start.disabled=false;start.textContent='Retry 3D';showRetry(true);showStatus('The 3D view could not load. The board preview and project details remain available.');
@@ -101,7 +122,13 @@
           ({renderer,scene,camera,environment}=window.V2CadStudio.create(T,{canvas,capture}));
           raycaster=new T.Raycaster();pointer=new T.Vector2();
         }
-        const loaded=await window.V2HardwareModels.load(root.dataset.hardware);if(token!==generation){releaseGroup(loaded.group);return;}
+        const requested=loadBoard(root.dataset.hardware);if(sharedBoards)auto.idle(warmBoards);
+        const loaded=await requested;if(token!==generation){if(!sharedBoards)releaseGroup(loaded.group);return;}
+        // Keep the black receiver finish separate from the source GLB and other boards.
+        if(loaded.metadata?.slug==='lora-receiver')loaded.group.traverse(object=>{
+          for(const material of [].concat(object.material||[]))
+            if(material.name===loaded.metadata.materials?.mask)material.color.setHex(0x121416).convertSRGBToLinear();
+        });
         model=loaded;initialRotation=model.defaultRotation||window.V2CadStudio.boardRotation;rotation={...initialRotation};window.V2CadGeometry.prepareMotion(model.parts);scene.add(model.group);renderer.shadowMap.enabled=model.parts.length<80;renderer.shadowMap.type=T.PCFSoftShadowMap;
         partByMesh=new Map();model.parts.forEach(part=>part.object.traverse(object=>{if(object.isMesh)partByMesh.set(object,part);}));
         keyboardParts=model.parts.flatMap(part=>part.object.userData.componentCenters||[{ref:part.ref,value:part.value}]);
@@ -133,7 +160,7 @@
       const load=ready||loading;if(load)releaseModel();current=0;target=0;drag=null;zoom=1;rotation={...window.V2CadStudio?.boardRotation};keyboardIndex=-1;setPhase(0);lastTime=0;
       root.dataset.hardware=link.dataset.hardwareModel;root.dataset.hardwareTitle=link.dataset.hardwareTitle;root.dataset.hardwareBoardKey=link.dataset.hardwareBoard;root.dataset.hardwareState='poster';
       canvas.hidden=true;start.disabled=false;showRetry(false);poster.src=link.dataset.hardwarePosterSrc;poster.alt=link.dataset.hardwareTitle;poster.hidden=false;showStatus('');
-      boardLinks.forEach(item=>item===link?item.setAttribute('aria-current','true'):item.removeAttribute('aria-current'));if(load)initialize();
+      boardLinks.forEach(item=>item===link?item.setAttribute('aria-current','true'):item.removeAttribute('aria-current'));if(load)initialize();else if(auto&&!auto.allowed(autoOptions))showRetry(true);
     };
     boardLinks.forEach(link=>listen(link,'click',event=>{
       if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||root.dataset.hardwareState==='unavailable')return;
@@ -161,10 +188,11 @@
     listen(canvas,'webglcontextlost',event=>{event.preventDefault();unavailable();});
     if('IntersectionObserver' in window){
       const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){lastTime=0;request();}else{dashBlink?.setActive(false);cancelAnimationFrame(frame);frame=0;hoverPick=null;clearPart();root.dataset.hardwareMotion='paused';}});observer.observe(stage);
-      const preload=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){preload.disconnect();initialize();}},{rootMargin:'400px 0px'});preload.observe(stage);
-    }else initialize();
+      if(!auto){const preload=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){preload.disconnect();initialize();}},{rootMargin:'400px 0px'});preload.observe(stage);}
+    }else if(!auto)initialize();
+    if(auto){if(!auto.allowed(autoOptions))showRetry(true);auto.schedule(()=>{if(root.dataset.hardwareState==='poster')initialize();},autoOptions);}
     new ResizeObserver(layout).observe(stage);
-    listen(document,'visibilitychange',()=>{dashDevice?.setActive(!document.hidden);if(document.hidden){dashBlink?.setActive(false);cancelAnimationFrame(frame);frame=0;hoverPick=null;clearPart();}else{lastTime=0;request();}});
+    listen(document,'visibilitychange',()=>{dashDevice?.setActive(!document.hidden);if(document.hidden){dashBlink?.setActive(false);cancelAnimationFrame(frame);frame=0;hoverPick=null;clearPart();}else{lastTime=0;request();if(sharedBoards&&ready)auto.idle(warmBoards);}});
     listen(reduced,'change',request);listen(navigator.connection,'change',request);
     listen(window,'pagehide',()=>{activePage=false;dashDevice?.setActive(false);dashBlink?.setActive(false);cancelAnimationFrame(frame);frame=0;hoverPick=null;clearPart();});
     listen(window,'pageshow',()=>{activePage=true;dashDevice?.setActive(!document.hidden);lastTime=0;request();});if(capture)initialize();

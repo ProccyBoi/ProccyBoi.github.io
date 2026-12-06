@@ -14,7 +14,9 @@
  // The user's first look back at the drawing surface restores normal prefetch.
  const entryHash=location.hash, entryTarget=document.getElementById(entryHash.slice(1));
  let positioning=Boolean(entryTarget&&!root.contains(entryTarget)&&(root.compareDocumentPosition(entryTarget)&Node.DOCUMENT_POSITION_FOLLOWING));
- let requireStage=positioning;
+ const auto=window.V2CaseCad;
+ let autostartArmed=false;
+ let requireStage=positioning&&!auto;
  const mayStart=()=>{
   if(positioning)return false;
   if(requireStage){
@@ -188,7 +190,7 @@
  }
  function tick(){frame=0;if(!ready||!active||document.hidden||!allowed())return;const r=track.getBoundingClientRect(),inset=parseFloat(getComputedStyle(stage).top)||0;draw(clamp((inset-r.top)/Math.max(1,track.offsetHeight-stage.offsetHeight)));}
  function queue(){if(!frame&&ready&&active&&allowed()&&!document.hidden)frame=requestAnimationFrame(tick);}
- async function start(){if(loading||ready||failed||!allowed()||!mayStart())return;loading=true;root.dataset.fleetState='loading';root.dataset.fleetLoadPhase='connect';
+ async function start(){if(document.hidden||loading||ready||failed||!allowed()||!mayStart())return;loading=true;root.dataset.fleetState='loading';root.dataset.fleetLoadPhase='connect';
   try{
    if(!window.DecompressionStream)throw Error('Static view');
    await script('/assets/vendor/three.min.js',()=>!!window.THREE);
@@ -276,8 +278,9 @@
    if(allowed()){root.dataset.fleetState='ready';status.textContent='Scroll to follow the sensor from deployment to recovery.';queue();}else{root.dataset.fleetState='static';}
   }catch(error){failed=true;loading=false;ready=false;renderer?.dispose();root.dataset.fleetState='failed';staticCaption();status.textContent='The 3D view is unavailable. The CAD preview and assembly notes remain below.';}
  }
- const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){start();queue();}else{cancelAnimationFrame(frame);frame=0;}},{rootMargin:'400px 0px'});observer.observe(track);
- function wake(){if(active){start();queue();}}
+ const observer=new IntersectionObserver(entries=>{active=entries.at(-1).isIntersecting;if(active){root.dataset.fleetEntered='true';start();queue();}else{cancelAnimationFrame(frame);frame=0;}},{rootMargin:'400px 0px'});observer.observe(track);
+ function wake(){if(autostartArmed||active)start();if(active)queue();}
+ if(auto)auto.schedule(()=>{autostartArmed=true;wake();});
  if(positioning){
   const land=()=>{
    if(location.hash===entryHash)entryTarget.scrollIntoView({behavior:'instant',block:'start'});
@@ -285,8 +288,8 @@
   };
   if(document.readyState==='complete')requestAnimationFrame(land);else addEventListener('load',land,{once:true});
  }
- addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{preference();queue();},{passive:true});document.addEventListener('visibilitychange',queue);
- function preference(){if(!allowed()){cancelAnimationFrame(frame);frame=0;root.dataset.fleetState='static';staticCaption();status.textContent='Static CAD preview.';}else if(ready){root.dataset.fleetState='ready';queue();}else if(active)start();}
+ addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{preference();queue();},{passive:true});document.addEventListener('visibilitychange',wake);
+ function preference(){if(!allowed()){cancelAnimationFrame(frame);frame=0;root.dataset.fleetState='static';staticCaption();status.textContent='Static CAD preview.';}else if(ready){root.dataset.fleetState='ready';queue();}else if(autostartArmed||active)start();}
  reduced.addEventListener('change',preference);navigator.connection?.addEventListener?.('change',preference);
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();failed=true;ready=false;cancelAnimationFrame(frame);root.dataset.fleetState=allowed()?'failed':'static';staticCaption();status.textContent=allowed()?'3D rendering paused. The CAD preview remains available.':'Static CAD preview.';});
  addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;});

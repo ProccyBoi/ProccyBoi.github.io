@@ -107,7 +107,9 @@
     } catch (_) { fail(); }
   }
   start.addEventListener('click', () => open3D(true));
-  const maybeOpen = () => { if (near) open3D(); };
+  const auto=window.V2CaseCad;
+  if(auto)auto.schedule(open3D);
+  const maybeOpen = () => { if (near&&!auto) open3D(); };
   if (window.IntersectionObserver && typeof DecompressionStream === 'function') {
     observer = new IntersectionObserver(entries => {
       near = entries.some(entry => entry.isIntersecting);
