@@ -14,6 +14,8 @@
   const partDetail = root.querySelector('[data-dual-usb-part-detail]');
   const liveRegion = document.querySelector('[data-dual-usb-live]');
   const simplified = document.body.classList.contains('v2');
+  // The v2 case opts in explicitly. Legacy, v3 and homepage CAD capture retain their own presentation.
+  const editorialStudio = root.hasAttribute('data-dual-usb-editorial-studio');
   let requestRender = () => {};
   let fitRequested = simplified;
   const requestFit = () => { fitRequested = simplified; requestRender(); };
@@ -21,22 +23,73 @@
 
   const renderer = window.PortfolioExplorer.createRenderer(THREE, { canvas, antialias: true, alpha: true });
   if (!renderer) return;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, editorialStudio ? 2 : 3));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.98;
+  renderer.toneMappingExposure = editorialStudio ? 1 : 0.98;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 2.0, 300);
   const target = new THREE.Vector3(0, 3.25, -15);
 
-  // Neutral studio lighting: keep enough hemisphere fill to preserve the
-  // underside appearance, while avoiding the previous blue/white wash on the
-  // exposed soldermask and component tops.
-  scene.add(new THREE.HemisphereLight(0xdfe6e2, 0x171914, 1.22));
-  const key = new THREE.DirectionalLight(0xfffdf8, 1.38); key.position.set(-24, 40, 30); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xd7e4ee, 0.42); fill.position.set(30, 16, -36); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffe1c4, 0.30); rim.position.set(-30, 6, -20); scene.add(rim);
+  const addDirectional = (color, intensity, x, y, z) => {
+    const light = new THREE.DirectionalLight(color, intensity);
+    light.position.set(x, y, z);
+    scene.add(light);
+    return light;
+  };
+  if (editorialStudio) {
+    // Same softbox colours and light balance as the Raspberry Pi case.
+    scene.add(new THREE.HemisphereLight(0xe8f0e8, 0x22251d, 0.7));
+    const key = addDirectional(0xfff3db, 1.65, -45, 80, 50);
+    addDirectional(0xc2d5ed, 0.75, 50, 35, -45);
+    addDirectional(0xd8e7c0, 0.45, -30, 10, -45);
+    key.target.position.set(0, 3.25, -15);
+    scene.add(key.target);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    Object.assign(key.shadow.camera, { left: -35, right: 35, top: 35, bottom: -35, near: 1, far: 170 });
+    key.shadow.bias = -0.0007;
+    key.shadow.normalBias = 0.07;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+
+    const softboxes = new THREE.Scene();
+    softboxes.background = new THREE.Color(0x333a36);
+    [
+      [-7, 5, 0, Math.PI / 2, 0xdbe8f6, 2.8],
+      [5, 7, -3, -Math.PI / 2, 0xffebcc, 1.8]
+    ].forEach(([x, y, z, turn, color, gain]) => {
+      const card = new THREE.Mesh(new THREE.PlaneGeometry(7, 13), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+      card.material.color.multiplyScalar(gain);
+      card.position.set(x, y, z);
+      card.rotation.y = turn;
+      softboxes.add(card);
+    });
+    const generator = new THREE.PMREMGenerator(renderer);
+    try {
+      const lighting = generator.fromScene(softboxes, 0.04);
+      scene.environment = lighting.texture;
+      addEventListener('pagehide', (event) => { if (!event.persisted) lighting.dispose(); });
+    } catch (error) {
+      // Direct lighting still provides a usable CAD render on restricted WebGL drivers.
+      console.warn('Dual USB-C reflection map unavailable', error);
+    } finally {
+      softboxes.traverse((object) => { object.geometry?.dispose(); object.material?.dispose(); });
+      generator.dispose();
+    }
+  } else {
+    // Neutral studio lighting: keep enough hemisphere fill to preserve the
+    // underside appearance, while avoiding the previous blue/white wash on the
+    // exposed soldermask and component tops.
+    scene.add(new THREE.HemisphereLight(0xdfe6e2, 0x171914, 1.22));
+    const key = new THREE.DirectionalLight(0xfffdf8, 1.38); key.position.set(-24, 40, 30); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xd7e4ee, 0.42); fill.position.set(30, 16, -36); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffe1c4, 0.30); rim.position.set(-30, 6, -20); scene.add(rim);
+
+  }
 
   const assembly = new THREE.Group();
   scene.add(assembly);
@@ -82,6 +135,40 @@
     diode: new THREE.MeshStandardMaterial({ color: 0x0c0e0f, roughness: 0.62, metalness: 0.05 }),
     diodeBand: new THREE.MeshBasicMaterial({ color: 0xf3f0df }),
     white: new THREE.MeshBasicMaterial({ color: 0xf0eee7 })
+  };
+
+  const studioColour = (material, hex, roughness, metalness, envMapIntensity) => {
+    material.color.setHex(hex).convertSRGBToLinear();
+    Object.assign(material, { roughness, metalness, envMapIntensity });
+    return material;
+  };
+  if (editorialStudio) {
+    // Teal-green mask, tan ceramics and dark packages follow the installed-card photographs.
+    studioColour(mat.board, 0x0a5945, .55, .03, .05);
+    mat.board.clearcoat = .04;
+    studioColour(mat.metal, 0x909b98, .38, .87, .55);
+    studioColour(mat.darkMetal, 0x5a605c, .43, .70, .46);
+    studioColour(mat.gold, 0xa68b50, .41, .71, .5);
+    studioColour(mat.chip, 0x2b2d2b, .69, .03, .10);
+    studioColour(mat.chipTop, 0x31352f, .68, .03, .10);
+    studioColour(mat.ceramic, 0xb2946d, .65, .02, .08);
+    studioColour(mat.resistor, 0x272722, .66, .02, .08);
+    studioColour(mat.blackPlastic, 0x272a27, .70, .01, .07);
+    studioColour(mat.diode, 0x292b29, .67, .03, .08);
+    mat.boardEdge.opacity = .3;
+  }
+  // Cast shadows from the package bodies, not every via, pin or silkscreen stroke.
+  const studioShadow = (root) => {
+    if (!editorialStudio) return;
+    root.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      mesh.geometry.computeBoundingSphere();
+      const size = mesh.geometry.boundingSphere.radius;
+      // Imported connector geometry is in metres; local board geometry is in mm.
+      const radiusMm = size < .025 && mesh.material.metalness > .6 ? size * 1000 : size;
+      mesh.castShadow = radiusMm >= 1;
+      mesh.receiveShadow = !mesh.material.isMeshBasicMaterial;
+    });
   };
 
   // Sampled directly from Expansion_Card.kicad_pcb Edge.Cuts, including the
@@ -135,6 +222,7 @@
     object.userData.partRef = ref;
     object.userData.partInfo = customInfo || partInfo[ref] || [ref, 'Placed from the real KiCad footprint.'];
     pickRoots.push(object);
+    studioShadow(object);
     return object;
   };
 
@@ -226,7 +314,8 @@
   const topMaskGeometry = new THREE.ShapeGeometry(boardShape, 16);
   topMaskGeometry.rotateX(-Math.PI / 2);
   topMaskGeometry.translate(0, PCB_TOP + 0.018, 0);
-  const topMask = new THREE.Mesh(topMaskGeometry, topMaskMaterial);
+  const topMask = new THREE.Mesh(topMaskGeometry, editorialStudio ? mat.board : topMaskMaterial);
+  topMask.receiveShadow = editorialStudio;
   topMask.renderOrder = 2;
   topMask.raycast = () => {};
   mirroredCardGroup.add(topMask);
@@ -234,7 +323,7 @@
   // ExtrudeGeometry already separates cap faces (material 0) from side walls
   // (material 1). Assign the side material directly; this avoids the coplanar
   // edge overlay that produced the previous vertical z-fighting/mesh stripes.
-  board.material = [mat.board, sideMaskMaterial];
+  board.material = [mat.board, editorialStudio ? studioColour(mat.board.clone(), 0x284a3d, .76, 0, .07) : sideMaskMaterial];
 
   const boardEdge = new THREE.LineSegments(new THREE.EdgesGeometry(boardGeometry, 28), mat.boardEdge);
   boardEdge.renderOrder = 4;
@@ -685,6 +774,8 @@
           material.side = THREE.DoubleSide;
           object.material = material;
         });
+        studioShadow(exact);
+        if (editorialStudio) renderer.shadowMap.needsUpdate = true;
         exactUsbGroup.add(exact);
         usbFallback.visible = false;
         registerExplodePart(exact, { offset: new THREE.Vector3(0, 6.0, 10.5), rotation: new THREE.Euler(THREE.MathUtils.degToRad(-8), 0, THREE.MathUtils.degToRad(6)), delay: 0.08 });
@@ -739,7 +830,9 @@
     return geometry;
   };
 
-  const shellMaterial = new THREE.MeshPhysicalMaterial({
+  const shellMaterial = editorialStudio
+    ? new THREE.MeshStandardMaterial({ color: 0x919ca4, metalness: .05, roughness: .42, transparent: true, opacity: .30, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: .6 })
+    : new THREE.MeshPhysicalMaterial({
     color: 0xe2e9e8,
     roughness: 0.32,
     metalness: 0.01,
@@ -760,6 +853,12 @@
     .then((buffer) => {
       shellMesh = new THREE.Mesh(parseBinarySTL(buffer), shellMaterial);
       shellMesh.renderOrder = 3;
+      if (editorialStudio) {
+        shellMesh.receiveShadow = true;
+        const perimeter = new THREE.LineSegments(new THREE.EdgesGeometry(shellMesh.geometry, 35), new THREE.LineBasicMaterial({ color: 0x657582, transparent: true, opacity: .38 }));
+        perimeter.raycast = () => {};
+        shellMesh.add(perimeter);
+      }
       // Do not let the transparent shell steal hover hits from the electronics.
       shellMesh.raycast = () => {};
       shellGroup.add(shellMesh);
@@ -1038,6 +1137,7 @@
     });
   };
 
+  let shadowPhase = -1;
   const clock = new THREE.Clock();
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const animate = () => {
@@ -1070,6 +1170,10 @@
       target.z + distance * cp * Math.cos(yaw)
     );
     camera.lookAt(target);
+    if (editorialStudio && shadowPhase !== componentExplodeProgress) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowPhase = componentExplodeProgress;
+    }
     renderer.render(scene, camera);
     if(simplified)root.dataset.explorerProgress=componentExplodeProgress.toFixed(4);
     return yaw!==targetYaw||pitch!==targetPitch||distance!==targetDistance||componentExplodeProgress!==componentExplodeTarget;
@@ -1077,7 +1181,7 @@
 
   resetPartPanel();
   setPreset('iso', false);
-  requestRender = window.PortfolioExplorer.start(animate, stage, { demand: simplified });
+  requestRender = window.PortfolioExplorer.start(animate, stage, { demand: simplified, latestIntersection: editorialStudio });
   if(simplified){
     if(explodeButton)explodeButton.textContent='Disassemble';
     root.addEventListener('click',event=>{if(event.target.closest('button'))resetPartPanel();requestRender();});

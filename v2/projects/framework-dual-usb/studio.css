@@ -1,0 +1,22 @@
+/* Match the v2 Raspberry Pi assembly's stage height and exposed control row. */
+.v2-case [data-dual-usb-editorial-studio] {
+  border: 0;
+}
+.v2-case [data-dual-usb-editorial-studio] .framework-dual-3d-stage {
+  min-height: 0;
+  height: 530px;
+  aspect-ratio: auto;
+  background: radial-gradient(ellipse at 50% 42%, #282a27, #171817 78%);
+}
+.v2-case [data-dual-usb-editorial-studio] .framework-dual-3d-toolbar {
+  border: 0;
+  background: none;
+}
+.v2-case [data-dual-usb-editorial-studio] .framework-dual-3d-status:not(.is-ready) {
+  background: #282a27;
+  border: 0;
+  border-radius: .7rem;
+}
+@media (max-width: 600px) {
+  .v2-case [data-dual-usb-editorial-studio] .framework-dual-3d-stage { height: 375px; }
+}

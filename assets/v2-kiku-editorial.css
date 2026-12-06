@@ -1,0 +1,103 @@
+/* Kiku's device surfaces keep their texture; the page around them uses the
+   same warm, unboxed controls and spacing as the rest of the portfolio. */
+body.v2.kiku-page :is(
+  .kiku-section,.kiku-story-navigation,.kiku-inspector [data-model-controls],
+  .kiku-source-disclosure,.kiku-sim-toolbar,.kiku-sim-state,.kiku-sim-audio,
+  .kiku-sim-explainer,.kiku-segments,.kiku-signal-bottom,.kiku-output-branches span,
+  .kiku-detail,.kiku-hardware-list article
+) { border: 0; }
+
+body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) {
+  flex-wrap: wrap;
+  gap: .38rem;
+}
+body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) button {
+  min-height: 44px;
+  padding: .55rem .78rem;
+  border: 0;
+  border-radius: 99px;
+  background: #252621;
+  color: var(--k-ink);
+  font: 500 .875rem/1.25 var(--v2-font);
+}
+body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) button:hover {
+  background: #34342e;
+}
+body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) button[aria-pressed=true] {
+  background: var(--k-accent);
+  color: var(--v2-on-accent);
+}
+body.v2.kiku-page :is(.kiku-part-choice select,.kiku-sim-reset,.kiku-sim-look,.kiku-story-load) {
+  border: 0;
+  border-radius: 99px;
+}
+body.v2.kiku-page .kiku-part-choice select { background: #252621; }
+body.v2.kiku-page .kiku-story-caption { min-height: 0; }
+body.v2.kiku-page :is(.kiku-sim-state,.kiku-sim-fallback) {
+  min-height: 0;
+  border: 0;
+  border-radius: var(--v2-editorial-radius);
+  background: #20211d;
+  padding: clamp(.9rem,2.2vw,1.5rem);
+}
+body.v2.kiku-page .kiku-look-choice {
+  border: 0;
+  border-radius: 99px;
+  background: #252621;
+  color: var(--k-ink);
+}
+body.v2.kiku-page .kiku-look-choice[aria-pressed=true],
+body.v2.kiku-page .kiku-sim-audio-play {
+  background: var(--k-accent);
+  color: var(--v2-on-accent);
+}
+body.v2.kiku-page .kiku-sim-audio-controls .kiku-sim-button {
+  border-radius: 99px;
+  box-shadow: none;
+}
+body.v2.kiku-page .kiku-sim-audio-mute {
+  background: #252621;
+  color: var(--k-ink);
+}
+body.v2.kiku-page .kiku-sim-audio-mute[aria-pressed=true] {
+  background: #46463b;
+  color: var(--k-ink);
+}
+body.v2.kiku-page .kiku-sim-audio-volume { accent-color: var(--k-accent); }
+body.v2.kiku-page .kiku-sim-qualification { margin-top: 1.1rem; }
+body.v2.kiku-page .kiku-segments { padding-bottom: .8rem; }
+body.v2.kiku-page .kiku-signal-path { padding-block: clamp(1.5rem,3vw,2.75rem); }
+body.v2.kiku-page .kiku-signal-bottom {
+  padding-top: 0;
+  align-items: start;
+  gap: .8rem clamp(1.5rem,5vw,4rem);
+}
+body.v2.kiku-page .kiku-signal-bottom > p { min-height: 0; }
+body.v2.kiku-page .kiku-output-branches span { padding: 0; }
+body.v2.kiku-page .kiku-output-branches { gap: .6rem; }
+body.v2.kiku-page .kiku-decision-grid { margin-block: clamp(2rem,4vw,3.1rem); }
+body.v2.kiku-page .kiku-detail summary,
+body.v2.kiku-page .kiku-source-disclosure summary {
+  min-height: 44px;
+  width: fit-content;
+  gap: .7rem;
+  padding: .45rem 0;
+  color: var(--k-ink);
+  font: 500 .97rem/1.35 var(--v2-font);
+}
+body.v2.kiku-page .kiku-detail summary:hover,
+body.v2.kiku-page .kiku-source-disclosure summary:hover {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+body.v2.kiku-page .kiku-hardware-list article { padding-block: 1rem; }
+body.v2.kiku-page .kiku-source-disclosure { margin-top: .2rem; }
+body.v2.kiku-page :is(button,summary,select,a,input):focus-visible {
+  outline: 2px solid var(--k-accent);
+  outline-offset: 3px;
+}
+@media(max-width:560px) {
+  body.v2.kiku-page .kiku-segments button { flex: 0 1 auto; }
+  body.v2.kiku-page .kiku-section-head { gap: .7rem; }
+  body.v2.kiku-page .kiku-model-views button { min-width: 44px; }
+}

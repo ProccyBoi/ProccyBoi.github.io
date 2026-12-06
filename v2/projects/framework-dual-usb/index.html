@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://proccyboi.github.io/v2/projects/framework-dual-usb/">
   <link rel="preload" as="image" href="assets/images/projects/framework-dual-hero-960.webp" media="(max-width: 760px)" type="image/webp">
   <link rel="preload" as="image" href="assets/images/projects/framework-dual-hero-1920.webp" media="(min-width: 761px)" type="image/webp">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project-flow.css?v=20260907"><link rel="stylesheet" href="assets/skylabs-object.css?v=20260831a"><link rel="stylesheet" href="assets/framework-dual-usb-3d.css?v=20260831a"><link rel="stylesheet" href="assets/project-integrated.css?v=20260907"><script src="assets/site.js" defer></script><script src="assets/explorer-runtime.js?v=20260907" defer></script><script src="assets/vendor/three.min.js" defer></script><script src="assets/vendor/GLTFLoader.js" defer></script><script src="assets/framework-dual-usb-3d.js?v=board-view-1" defer></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project-flow.css?v=20260907"><link rel="stylesheet" href="assets/skylabs-object.css?v=20260831a"><link rel="stylesheet" href="assets/framework-dual-usb-3d.css?v=20260831a"><link rel="stylesheet" href="assets/project-integrated.css?v=20260907"><script src="assets/site.js" defer></script><script src="assets/explorer-runtime.js?v=editorial-studio-1" defer></script><script src="assets/vendor/three.min.js" defer></script><script src="assets/vendor/GLTFLoader.js" defer></script><script src="assets/framework-dual-usb-3d.js?v=editorial-studio-1" defer></script>
 <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
   <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/v2/projects/framework-dual-usb/studio.css?v=1">
 </head>
 <body class="v2 v2-case project-page">
   <a class="skip-link" href="/v2/projects/framework-dual-usb/#main">Skip to content</a>
@@ -49,7 +50,7 @@
 <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Fit three Type-C connectors, the hub, downstream power switching and connector protection into the outline of one laptop bay.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>USB 2.0 meets the small-peripheral use case while keeping the routing and power design within the expansion-card envelope.</p><p>The CH334F implements the hub. Two TPS2065 switches limit downstream power, with USBLC6-2SC6 devices providing connector-side ESD protection.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>Photographs show both sides of the assembled PCB, the two downstream ports and the card installed in a Framework laptop.</p></div><div class="v2-evidence-note"><h3>Outcome</h3><p>The assembled card fits the standard clear shell and presents two Type-C ports from a single bay.</p></div></div><nav class="v2-evidence-links" aria-label="Project evidence"><a href="/v2/projects/framework-dual-usb/#build">See the installed card <span aria-hidden="true">↗</span></a><a href="/v2/projects/framework-dual-usb/#explore">Inspect the CAD assembly <span aria-hidden="true">↗</span></a></nav></section>
 
 
-    <section class="project-interactive" id="explore" aria-labelledby="dual-explore-title" data-dual-usb-inspector>
+    <section class="project-interactive" id="explore" aria-labelledby="dual-explore-title" data-dual-usb-inspector data-dual-usb-editorial-studio>
       <div class="project-interactive-inner">
         <header class="project-interactive-header"><div><h2 id="dual-explore-title">Dual USB-C assembly</h2></div><p>Rotate the card in its Framework enclosure, identify a part or separate the assembly.</p></header>
         <div class="object-toolbar framework-dual-3d-toolbar v2-assembly-controls" aria-label="Assembly"><button type="button" class="object-tool" data-dual-usb-explode aria-pressed="false">Disassemble</button></div>

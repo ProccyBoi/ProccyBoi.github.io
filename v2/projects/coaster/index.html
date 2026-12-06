@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-coaster-viewport.css?v=1">
 </head>
 <body class="v2 v2-case project-page">
   <a class="skip-link" href="/v2/projects/coaster/#main">Skip to content</a>
@@ -49,7 +50,7 @@
 
     <section class="project-interactive" id="explore" aria-labelledby="coaster-explore-title" data-coaster-inspector>
       <div class="project-interactive-inner">
-        <header class="project-interactive-header"><div><h2 id="coaster-explore-title">Coaster assembly</h2></div><p>Rotate the board and resin enclosure, or place a cup to see how the light and temperature sensors drive the 24 RGB LEDs. The drink controls simulate the sensor response.</p></header>
+        <header class="project-interactive-header"><div><h2 id="coaster-explore-title">Coaster assembly</h2></div><p>Rotate the assembly or place a cup to see how the sensors change the LEDs.</p></header>
         <div class="object-toolbar coaster-3d-toolbar v2-assembly-controls" aria-label="Assembly"><button type="button" class="object-tool" data-coaster-explode aria-pressed="false">Disassemble</button></div>
         <div class="object-stage coaster-3d-stage" data-coaster-stage tabindex="0" aria-label="Interactive 3D RGB drink coaster. Drag or use arrow keys to orbit, pinch or scroll to zoom, tap or press Enter to identify the centred object, and use 1 or 2 for Empty or Cup."><canvas data-coaster-canvas aria-hidden="true"></canvas><p class="coaster-3d-status" data-coaster-status>Loading board and enclosure…</p><output class="v2-part-readout" data-coaster-readout hidden aria-live="polite"></output></div><div class="coaster-demo"><div class="coaster-vessel-list" role="group" aria-label="Drink simulation"><button type="button" class="object-tool" data-coaster-vessel="none" aria-pressed="true">Empty</button><button type="button" class="object-tool" data-coaster-vessel="cup" aria-pressed="false">Cup</button></div><aside class="coaster-sim" data-coaster-sim aria-label="Simulated drink and sensor values"><strong>Drink simulation</strong><dl><div><dt>Vessel</dt><dd data-coaster-sim-vessel>Empty</dd></div><div><dt>VEML7700</dt><dd data-coaster-sim-lux>320 lx</dd></div><div><dt>SHT4x</dt><dd data-coaster-sim-temp>23.0 °C</dd></div><div><dt>Firmware</dt><dd data-coaster-sim-mode>Empty · LEDs off</dd></div></dl></aside></div>
         <dl class="project-interactive-facts"><div><dt>PCB</dt><dd>80 mm diameter</dd></div><div><dt>Pixels</dt><dd>24 RGB LEDs</dd></div><div><dt>Finish</dt><dd>Black solder mask</dd></div><div><dt>Firmware sim</dt><dd>4 Hz sensors · 40 fps LEDs</dd></div></dl>
