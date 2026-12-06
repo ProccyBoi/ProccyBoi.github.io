@@ -519,9 +519,6 @@ def make_case(path, slug=None, source=None):
     source = re.sub(r'<div class="project-body shell"(?! id=)', '<div class="project-body shell" id="details"', source, count=1)
     if 'id="build"' not in source and 'class="project-gallery"' in source:
         source = source.replace('class="project-gallery"', 'class="project-gallery" id="build"', 1)
-    if 'class="engineering-brief' not in source and slug in BRIEFS and slug != 'dash':
-        brief = '<dl class="engineering-brief shell" aria-label="Engineering brief">' + ''.join(f'<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>' for a, b in BRIEFS[slug]) + '</dl>'
-        source = source.replace('</section>', '</section>\n' + brief, 1)
     # The closed gallery dialog does not need its placeholder image at startup.
     source = re.sub(r'(<img src="[^"]+" alt="") data-lightbox-image', r'\1 loading="lazy" data-lightbox-image', source)
     source = common(source, 'v2-case')
@@ -782,6 +779,8 @@ def enrich_case(source, slug):
     if slug == 'skylabs':
         source = source.replace('for 40 Hz onboard logging', 'targeting 40 Hz onboard logging').replace('scheduled at 40 Hz', 'with a 40 Hz target').replace('STM32G474 sensor acquisition, 40 Hz binary logging', 'STM32G474 sensor acquisition, a 40 Hz binary logging target')
     records = json.loads(CASE_EVIDENCE_PATH.read_text(encoding='utf-8')) if CASE_EVIDENCE_PATH.exists() else {}
+    tree = Tree(source)
+    source = replace_nodes(source, [(node, '') for node in tree.nodes if node.tag == 'dl' and node.has('engineering-brief')])
     record = records.get(slug)
     if not record:
         return source
@@ -790,18 +789,6 @@ def enrich_case(source, slug):
     for node in reversed([node for node in tree.nodes if 'data-v2-engineering-evidence' in node.attrs]):
         start = node.start - 1 if source[node.start-1:node.start] == '\n' else node.start
         source = source[:start] + source[node.end:]
-    tree = Tree(source)
-    brief = tree.find('dl', 'engineering-brief')
-    facts = [(label, record[key]) for key, label in [('role', 'My contribution'), ('maturity', 'Project stage'), ('media_label', 'Presentation')] if record.get(key)]
-    summary = '<dl class="engineering-brief shell" aria-label="Engineering brief">' + ''.join(f'<div><dt>{escape(label)}</dt><dd>{escape(value)}</dd></div>' for label, value in facts) + '</dl>'
-    if brief:
-        if 'data-v2-added-block' in brief.attrs:
-            summary = summary.replace('<dl ', '<dl data-v2-only data-v2-added-block ', 1)
-        source = replace_nodes(source, [(brief, summary)])
-    else:
-        hero = tree.find('section', 'project-hero')
-        if hero:
-            source = source[:hero.end] + '\n' + summary.replace('<dl ', '<dl data-v2-only data-v2-added-block ', 1) + source[hero.end:]
     sections = []
     for key, label in [('problem', 'Problem'), ('decisions', 'Design decisions'), ('challenges', 'Challenges and troubleshooting'), ('validation', 'Evidence and validation'), ('outcome', 'Outcome')]:
         value = record.get(key)
@@ -812,9 +799,9 @@ def enrich_case(source, slug):
     links = ''.join(f'<a href="{escape(item["href"], quote=True)}">{escape(item["label"])} <span aria-hidden="true">↗</span></a>' for item in record.get('links', []))
     block = '<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid">' + ''.join(sections) + '</div>' + ('<nav class="v2-evidence-links" aria-label="Project evidence">' + links + '</nav>' if links else '') + '</section>'
     tree = Tree(source)
-    brief = tree.find('dl', 'engineering-brief')
-    if brief:
-        source = source[:brief.end] + '\n' + block + source[brief.end:]
+    hero = tree.find('section', 'project-hero')
+    if hero:
+        source = source[:hero.end] + '\n' + block + source[hero.end:]
     path = '/v2/projects/' + slug + '/'
     # Keep navigation in document order so the existing scrollspy can select
     # the last section above its marker without Overview overriding the notes.

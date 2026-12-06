@@ -1,6 +1,6 @@
 # Skylabs Sensor Test PCB simulator
 
-Open `index.html` in a current browser with WebGL enabled. All rendering scripts and board data are included locally. Drag to rotate, pinch or scroll to zoom, and use **Reset view** to restore the starting angle. From the focused 3D viewer, the arrow keys rotate, plus and minus zoom, and Home resets the view. Select one of the three banks to adjust its brightness and power. The two addressable RGB banks also support colour and spatial patterns; the four red emitters share one fixed-red control.
+Open `index.html` in a current browser with WebGL enabled. All rendering scripts and board data are included locally. Drag to rotate and use the **−**, **+**, and **Reset view** camera controls beneath the board. The neutral studio stage and orthographic framing follow the other Skylabs board viewers. From the focused 3D viewer, the arrow keys rotate, plus and minus zoom, and Home resets the view. Select one of the three banks to adjust its brightness and power. The two addressable RGB banks also support colour and spatial patterns; the four red emitters share one fixed-red control.
 
 ## Model provenance
 

@@ -79,6 +79,11 @@ const sections = new Map([
   [document.querySelector('[data-glitch-viewer]'), loadViewer],
 ]);
 sections.delete(null);
+const eagerViewer=document.querySelector('[data-glitch-viewer]');
+if(eagerViewer&&window.V2CaseCad?.allowed()){
+  sections.delete(eagerViewer);
+  window.V2CaseCad.schedule(()=>loadViewer(eagerViewer));
+}
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {

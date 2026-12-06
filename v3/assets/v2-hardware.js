@@ -104,6 +104,11 @@
           const pmrem=new T.PMREMGenerator(renderer);environment=pmrem.fromScene(studio,.06);scene.environment=environment.texture;pmrem.dispose();panel.geometry.dispose();material.dispose();
         }
         const loaded=await window.V2HardwareModels.load(root.dataset.hardware);if(token!==generation){releaseGroup(loaded.group);return;}
+        // Keep the black receiver finish separate from the source GLB and other boards.
+        if(loaded.metadata?.slug==='lora-receiver')loaded.group.traverse(object=>{
+          for(const material of [].concat(object.material||[]))
+            if(material.name===loaded.metadata.materials?.mask)material.color.setHex(0x121416).convertSRGBToLinear();
+        });
         model=loaded;initialRotation=model.defaultRotation||{x:1.03,y:-.16,z:-.26};rotation={...initialRotation};window.V2CadGeometry.prepareMotion(model.parts);scene.add(model.group);renderer.shadowMap.enabled=model.parts.length<80;renderer.shadowMap.type=T.PCFSoftShadowMap;
         partByMesh=new Map();model.parts.forEach(part=>part.object.traverse(object=>{if(object.isMesh)partByMesh.set(object,part);}));
         keyboardParts=model.parts.flatMap(part=>part.object.userData.componentCenters||[{ref:part.ref,value:part.value}]);

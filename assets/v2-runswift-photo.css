@@ -3,9 +3,12 @@
 }
 .v2-case .runswift-photo img {
   display: block;
-  height: clamp(320px, 41vw, 540px);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 11.6;
   max-height: none;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 46%;
 }
 .v2-case .runswift-photo figcaption {
   padding: .85rem 1rem;
@@ -17,10 +20,4 @@
   color: #f3f0e8;
   text-decoration: underline;
   text-underline-offset: .19em;
-}
-@media (max-width: 600px) {
-  .v2-case .runswift-photo img {
-    height: auto;
-    max-height: 67svh;
-  }
 }
