@@ -22,7 +22,7 @@ assert.match(projects, /id="collection" tabindex="-1"/);
 assert.match(projects, /class="v3-story-skip" href="\/v2\/projects\/#collection"/);
 assert.match(projects, /class="v3-link v2-collection-jump"[^>]*>Browse projects<\/a>/);
 assert.match(projects, /data-v2-search/);
-assert.equal((projects.match(/data-v2-project href=/g) || []).length, 21, 'Sixteen primary entries plus five demo destinations');
+assert.equal((projects.match(/data-v2-project href=/g) || []).length, 22, 'Seventeen primary entries plus five demo destinations');
 assert.match(projects, /data-v2-project-subentry href="\/v2\/projects\/isolated-glitch-tester\/"/);
 assert.deepEqual([...projects.matchAll(/<article id="([^"]+)" data-aircraft-chapter="(\d+)"/g)].map(match => [match[1], match[2]]), [['skylabs-aircraft', '0'], ['skylabs-telemetry', '1']]);
 const source = read('assets/v3-aircraft-hero.js');

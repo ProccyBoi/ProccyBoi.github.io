@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" role="img" aria-labelledby="title description">
+  <title id="title">Bondwire winding over a CMOS substrate</title>
+  <desc id="description">Conceptual view redrawn from Thesis C figure 3.3. Three arched bondwires are connected in series by metal traces on a CMOS die. The circuit simulation used an estimated 20 nanohenries and 0.5 ohms. This is not a fabrication drawing.</desc>
+  <defs>
+    <radialGradient id="back"><stop stop-color="#302d25"/><stop offset="1" stop-color="#191a17"/></radialGradient>
+    <linearGradient id="die" x2="1" y2="1"><stop stop-color="#3f6b5e"/><stop offset="1" stop-color="#315148"/></linearGradient>
+    <linearGradient id="work" x1="0" x2="0" y2="1"><stop stop-color="#f8d595"/><stop offset="1" stop-color="#b68146"/></linearGradient>
+    <path id="pad" d="m-12-5 20-4 10 12-20 4z"/>
+  </defs>
+  <rect width="720" height="500" rx="24" fill="url(#back)"/>
+  <path d="m105 301 430-75 100 103-430 75z" fill="url(#die)" stroke="#507d70" stroke-width="2"/>
+  <path d="m105 301 100 103v21L105 323z" fill="#263c35"/>
+  <path d="m205 404 430-75v21l-430 75z" fill="#29443a"/>
+  <g fill="none" stroke="#83c7af" stroke-width="7" stroke-linecap="round">
+    <path d="m143 323 74-15m88 31 45-57m88 30 43-54m83 29 38 17"/>
+  </g>
+  <g fill="#cdb184" stroke="#f4d09b" stroke-width="1.5">
+    <use href="#pad" x="217" y="308"/><use href="#pad" x="305" y="339"/>
+    <use href="#pad" x="350" y="282"/><use href="#pad" x="438" y="312"/>
+    <use href="#pad" x="481" y="258"/><use href="#pad" x="564" y="287"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M217 308c-3-139 47-185 88 31m45-57c-3-136 47-181 88 30m43-54c-3-134 45-175 83 29" stroke="#2b1f14" stroke-width="10"/>
+    <path d="M217 308c-3-139 47-185 88 31m45-57c-3-136 47-181 88 30m43-54c-3-134 45-175 83 29" stroke="url(#work)" stroke-width="6"/>
+  </g>
+  <g fill="none" stroke="#d9c6a6" stroke-width="1.5">
+    <path d="M249 142v48M505 93h74v34l-16 152M119 415v-35l36-60M543 428v-27l-8-42"/>
+  </g>
+  <g fill="#e9e5db" font-family="system-ui, sans-serif" font-size="26" font-weight="550">
+    <text x="159" y="130">Bondwire</text><text x="504" y="77">Bond pad</text>
+    <text x="59" y="445">Metal traces</text><text x="442" y="454">CMOS die</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" role="img" aria-labelledby="title description">
+  <title id="title">Simulated efficiency by input-voltage variant</title>
+  <desc id="description">At selected operating settings, the 1.2 volt design reached 68.56 percent at 70 megahertz, the 3.3 volt design reached 71.09 percent at 70 megahertz, and the 5 volt design reached 54.28 percent at 90 megahertz. All had nominal 0.9 volt output. Data from Thesis C Table 5.1. The behavioral controller's power is excluded.</desc>
+  <rect width="720" height="500" rx="24" fill="#20211d"/>
+  <g stroke="#45443b" stroke-width="1">
+    <path d="M84 372h580m-580-73h580m-580-73h580m-580-73h580m-580-73h580"/>
+  </g>
+  <g fill="#c6bfb0" font-family="system-ui,sans-serif" text-anchor="end" font-size="22">
+    <text x="69" y="379">0</text><text x="69" y="306">25</text><text x="69" y="233">50</text><text x="69" y="160">75</text><text x="69" y="87">100</text>
+  </g>
+  <g>
+    <rect x="124" y="171.8048" width="128" height="200.1952" rx="8" fill="#6f8879"/>
+    <rect x="309" y="164.4172" width="128" height="207.5828" rx="8" fill="#ddba83"/>
+    <rect x="494" y="213.5024" width="128" height="158.4976" rx="8" fill="#6f8879"/>
+  </g>
+  <g fill="#e9e5db" font-family="system-ui,sans-serif" text-anchor="middle" font-size="27" font-weight="650">
+    <text x="188" y="156">68.56%</text><text x="373" y="148" fill="#efd19f">71.09%</text><text x="558" y="197">54.28%</text>
+    <text x="188" y="418">1.2 V</text><text x="373" y="418">3.3 V</text><text x="558" y="418">5 V</text>
+  </g>
+  <g fill="#c6bfb0" font-family="system-ui,sans-serif" font-size="23">
+    <text x="36" y="45">Simulated efficiency (%)</text>
+    <g text-anchor="middle">
+      <text x="188" y="453">70 MHz</text><text x="373" y="453">70 MHz</text><text x="558" y="453">90 MHz</text>
+    </g>
+  </g>
+</svg>
