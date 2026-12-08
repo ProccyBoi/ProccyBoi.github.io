@@ -105,6 +105,98 @@
       part.object.quaternion.copy(part.quaternion);
     }
   }
+  // The packed Dual assembly stays byte-identical. Replay the case study's
+  // material finish on its landing-page instance, under the shared Pi studio.
+  function applyDualStudio(assembly, T = window.THREE) {
+    const palette = {
+      0x0b6035:[0x0a5945,.55,.03,.05], // solder mask
+      0x7d868a:[0x909b98,.38,.87,.55], // connector shells
+      0x444b4f:[0x5a605c,.43,.70,.46],
+      0x8b641f:[0xa68b50,.41,.71,.50],
+      0x07090a:[0x2b2d2b,.69,.03,.10],
+      0x111416:[0x31352f,.68,.03,.10],
+      0x6f624b:[0xb2946d,.65,.02,.08],
+      0x141311:[0x272722,.66,.02,.08],
+      0x080a0b:[0x272a27,.70,.01,.07],
+      0x0c0e0f:[0x292b29,.67,.03,.08]
+    };
+    const copies = new Map();
+    const finish = (source, role) => {
+      const color = source.color?.getHex();
+      const spec = role === 'side' ? [0x284a3d,.76,0,.07] : role === 'top' ? palette[0x0b6035] : palette[color];
+      if (role === 'enclosure') {
+        if (!copies.has(source)) copies.set(source, new T.MeshStandardMaterial({
+          color:0x919ca4, metalness:.05, roughness:.42, transparent:true, opacity:.30,
+          side:T.DoubleSide, depthWrite:false, envMapIntensity:.6
+        }));
+        return copies.get(source);
+      }
+      if (!spec || !(source.isMeshStandardMaterial || role)) return source;
+      if (!copies.has(source)) {
+        const material = source.isMeshStandardMaterial ? source.clone() :
+          new T.MeshPhysicalMaterial({side:source.side});
+        const [hex,roughness,metalness,envMapIntensity] = spec;
+        material.color.setHex(hex).convertSRGBToLinear();
+        Object.assign(material,{roughness,metalness,envMapIntensity});
+        if (material.isMeshPhysicalMaterial) material.clearcoat=.04;
+        copies.set(source,material);
+      }
+      return copies.get(source);
+    };
+    assembly.group.traverse(object => {
+      if (object.isLineSegments) {object.material.opacity=.30;return;}
+      if (!object.isMesh) return;
+      let parent=object;
+      while (parent && parent!==assembly.group && parent.userData.partRef!=='Enclosure') parent=parent.parent;
+      const isEnclosure=parent?.userData.partRef==='Enclosure', raw=object.material;
+      const isTop=!Array.isArray(raw)&&raw.isMeshBasicMaterial&&!raw.map&&raw.color.getHex()===0x000702;
+      if (Array.isArray(raw)) object.material=raw.map((m,i)=>finish(m,object.userData.mechanicalRole==='pcb'&&i===1?'side':null));
+      else object.material=finish(raw,isEnclosure?'enclosure':isTop?'top':null);
+      // Contact shadows from solid bodies only, not the small pins, pads or silk.
+      if (isTop || Array.isArray(raw)) object.receiveShadow=true;
+      else if (!isEnclosure && raw.isMeshStandardMaterial && raw.color.getHex()!==0x8b641f && /^dual-opaque-batch-/.test(object.name)) {
+        object.castShadow=true;object.receiveShadow=true;
+      }
+    });
+    assembly.group.userData.dualStudio = true;
+  }
+  // One retouch-free studio finish for the four source CAD packs. Colour and
+  // silk stay on their original models; only reflectance and housing optics
+  // are matched. Do not edit material instances shared with other viewers.
+  function applyMaterials(assembly,name,T=window.THREE) {
+    if(assembly.group.userData.frameworkStudio)return;
+    if(name==='dual')applyDualStudio(assembly,T);
+    const copies=new Map();
+    const maskNames={esp32:'mat_17',pi:'mat_20',logic:'mat_23'};
+    const finish=(source,housing)=>{
+      if(!source.isMeshStandardMaterial || source.map)return source;
+      if(copies.has(source))return copies.get(source);
+      const next=source.clone();
+      if(housing){
+        next.color.setRGB(.51,.55,.59);
+        Object.assign(next,{roughness:.4,metalness:.05,envMapIntensity:.65,opacity:.27});
+        if(next.isMeshPhysicalMaterial) next.clearcoat=.1;
+      } else if(source.name===maskNames[name]){
+        Object.assign(next,{roughness:.52,metalness:.03,envMapIntensity:.24});
+      } else if(source.metalness>.5){
+        Object.assign(next,{roughness:Math.min(.46,Math.max(.3,source.roughness)),envMapIntensity:.75});
+      } else if(!source.transparent){
+        Object.assign(next,{roughness:Math.min(.83,Math.max(.59,source.roughness)),envMapIntensity:.16});
+      }
+      copies.set(source,next);
+      return next;
+    };
+    assembly.group.traverse(object=>{
+      if(!object.isMesh)return;
+      let node=object;
+      while(node&&node!==assembly.group&&node.userData.partRef!=='Enclosure'&&node.name!=='Enclosure')node=node.parent;
+      const housing=node!==null&&node!==assembly.group;
+      const material=object.material;
+      if(!Array.isArray(material)&&material.name&&material.name===maskNames[name])object.castShadow=false;
+      object.material=Array.isArray(material)?material.map(source=>finish(source,housing)):finish(material,housing);
+    });
+    assembly.group.userData.frameworkStudio=true;
+  }
   function create(T, assemblies) {
     const group = new T.Group(); group.name = 'Framework expansion cards';
     const objects = new Map(), bounds = new Map();
@@ -249,5 +341,5 @@
     }
     return {group,objects,bounds,frame,stats,names};
   }
-  window.V2FrameworkScene = Object.freeze({create});
+  window.V2FrameworkScene = Object.freeze({create,applyMaterials});
 })();

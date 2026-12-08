@@ -284,11 +284,7 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 .v2-framework-card{display:block;min-width:0;min-height:44px}
 .v2-framework-art{position:relative;display:block;aspect-ratio:1.05;isolation:isolate}
 .v2-framework-object{position:absolute;inset:0;display:block;overflow:hidden;overflow:clip;transform-origin:50% 65%;pointer-events:none}
-.v2 .v2-framework-object img{width:100%;height:100%;object-fit:contain;transform:scale(var(--framework-scale,1.15));transform-origin:50% 50%}
-.v2-framework-card--esp32{--framework-scale:1.22}
-.v2-framework-card--dual{--framework-scale:1.14}
-.v2-framework-card--pi{--framework-scale:1.08}
-.v2-framework-card--logic{--framework-scale:1.75}
+.v2 .v2-framework-object img{width:100%;height:100%;object-fit:contain}
 .v2-framework-copy{display:block;position:relative;padding-top:18px;border-top:1px solid var(--v2-line)}
 .v2-framework-copy h4{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:clamp(19px,1.7vw,25px);font-weight:500;line-height:1.18;letter-spacing:-.025em}
 .v2-framework-copy h4 span{flex:none;color:var(--v2-accent);font-size:18px;transition:transform .2s ease}
@@ -567,17 +563,16 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 .v2-home :is(.v2-proof-copy,.v2-builds-heading,.v2-build-links) p{color:var(--v2-muted);font-size:clamp(.91rem,1.3vw,1.05rem);line-height:1.5;max-width:48ch}
 .v2-home .v2-proof-actions{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:3px}
 .v2-home :is(.v2-proof-image,.v2-build-links a):is(:hover,:focus-visible) h3{color:var(--v2-accent)}
-.v2-home .v2-build-links{display:grid;grid-template:repeat(2,minmax(0,auto)) / minmax(0,1.9fr) minmax(0,1fr);align-items:start;gap:16px clamp(22px,4vw,64px)}
-.v2-home .v2-build-links>a{display:block;min-width:0;border:0;padding:0}
-.v2-home .v2-build-links>a:nth-child(3){grid-column:2;grid-row:2}
-.v2-home .v2-build-links>a:nth-child(2){grid-column:2;grid-row:1}
-.v2-home .v2-build-links>a.v2-build-reflow{grid-column:1;grid-row:1 / span 2}
-.v2-home .v2-build-links h3{display:block;margin:0 0 .4em;font-size:clamp(20px,2.4vw,32px);line-height:1.1;font-weight:450}
-.v2-home .v2-build-links>a:not(.v2-build-reflow){padding:10px 0;min-height:44px}
-.v2-home .v2-build-preview{display:block;overflow:hidden;aspect-ratio:2/1;border-radius:clamp(14px,2.2vw,29px);background:radial-gradient(ellipse,#242a26,#111411 80%);margin-bottom:18px}
-.v2-home .v2-build-preview img{width:100%;height:100%;object-fit:contain;transform:scale(1.18)}
-.v2-home .v2-build-open{display:inline-flex;align-items:center;min-height:44px;margin-top:3px;color:var(--v2-accent);font-size:.9rem}
-.v2-home .v2-build-reflow:hover .v2-build-open{text-decoration:underline;text-underline-offset:.25em}
+.v2-home .v2-build-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(16px,2.8vw,42px)}
+.v2-home .v2-build-links>a{display:block;min-width:0;border:0;padding:0;border-radius:16px}
+.v2-home .v2-build-links h3{display:block;margin:0 0 .3em;font-size:clamp(20px,2.1vw,30px);line-height:1.12;font-weight:450;transition:color .2s}
+.v2-home .v2-build-copy p{margin:0}
+.v2-home .v2-build-preview{display:block;overflow:hidden;aspect-ratio:4/3;border-radius:clamp(10px,1.35vw,22px);background:radial-gradient(ellipse at 50% 42%,#262924,#1c1e1a 74%);margin-bottom:clamp(11px,1.4vw,20px)}
+.v2-home .v2-build-preview img{display:block;width:100%;height:100%;object-fit:contain}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .v2-home .v2-build-preview img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .v2-home .v2-build-links>a:hover .v2-build-preview img{transform:scale(1.035)}
+}
 .v2-home .v2-selected-work .v2-gallery-heading{border:0;padding-top:0}
 .v2-home .v2-framework-card{border-radius:clamp(12px,1.6vw,22px);-webkit-tap-highlight-color:transparent}
 .v2-home .v2-framework-card .v2-framework-copy{border:0;border-radius:clamp(10px,1.3vw,16px);padding:12px .55rem;text-align:center}
@@ -598,10 +593,11 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 }
 @media(max-width:700px){
   .v2-home .v2-proof-list{grid-template-columns:minmax(0,1fr)}
-  .v2-home .v2-build-links{grid-template:auto auto / repeat(2,minmax(0,1fr));gap:14px 20px}
-  .v2-home .v2-build-links>a.v2-build-reflow{grid-column:1/-1;grid-row:1}
-  .v2-home .v2-build-links>a:nth-child(2){grid-column:1;grid-row:2}
-  .v2-home .v2-build-links>a:nth-child(3){grid-column:2;grid-row:2}
+  .v2-home .v2-build-links{grid-template-columns:minmax(0,1fr);gap:18px}
+  .v2-home .v2-build-links>a{display:grid;grid-template-columns:minmax(92px,28%) minmax(0,1fr);align-items:center;gap:clamp(12px,4vw,24px)}
+  .v2-home .v2-build-preview{margin-bottom:0}
+  .v2-home .v2-build-links h3{font-size:clamp(18px,4vw,23px)}
+  .v2-home .v2-build-copy p{font-size:.92rem}
 }
 .v2-home .v2-proof-art--cad img{scale:1.32}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.v2-home .v2-proof-image:hover .v2-proof-art--cad img{scale:1.38}}
@@ -692,14 +688,14 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
   <script src="/assets/v2-home-entry.js?v=review-1" defer></script>
   <script src="/assets/v2-build-preview.js?v=review-1" defer></script>
   <script src="/assets/v2-scene-prep.js?v=neutral-loader-2" defer></script>
-  <script src="/assets/v2-selected-work.js?v=dual-studio-1" defer></script>
+  <script src="/assets/v2-selected-work.js?v=lineup-studio-1" defer></script>
   <script src="/assets/v2-scroll-smoothing.js?v=20261011" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <script>document.documentElement.classList.add("v2-home-quiet"); if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
   <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=home-review-1" media="(max-width: 640px)">
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=home-polish-1">
 </head>
 <body class="v2 v2-home">
   <a class="v2-skip" href="#main">Skip to content</a>
@@ -771,14 +767,20 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
       </div>
     </section>
     <section class="v2-builds v2-shell" id="demos" aria-labelledby="demos-title">
-      <header class="v2-builds-heading"><h2 id="demos-title">Inside the builds</h2><p>Interactive models show how the electronics are assembled and fit inside each device.</p></header>
+      <header class="v2-builds-heading"><h2 id="demos-title">Inside the builds</h2></header>
       <div class="v2-build-links">
         <a class="v2-build-reflow" href="/v2/projects/skylabs/reflow/">
-          <span class="v2-build-preview"><img src="/assets/images/v2/hardware/skylabs-telemetry.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="CAD render of the populated Skylabs telemetry PCB"><video data-preview-src="/assets/video/skylabs-reflow-preview.mp4?v=studio-2" preload="none" muted loop playsinline aria-hidden="true"></video></span>
-          <div><h3>Skylabs reflow</h3><p>Follow the telemetry board through component placement and solder reflow.</p><span class="v2-build-open">Open the simulation</span></div>
+          <span class="v2-build-preview"><img src="/assets/images/v2/hardware/skylabs-telemetry.webp" width="1600" height="1200" loading="lazy" decoding="async" alt=""><video data-preview-src="/assets/video/skylabs-reflow-preview.mp4?v=studio-2" preload="none" muted loop playsinline aria-hidden="true"></video></span>
+          <div class="v2-build-copy"><h3>Skylabs reflow</h3><p>See how the telemetry board is assembled and soldered.</p></div>
         </a>
-        <a href="/v2/projects/dash/#explore"><h3>Dash</h3><p>Open the housing to inspect the board, display and battery.</p></a>
-        <a href="/v2/projects/kiku/#overview"><h3>Kiku</h3><p>See how the audio electronics and controls fit inside the player.</p></a>
+        <a href="/v2/projects/dash/#explore">
+          <span class="v2-build-preview"><img src="/assets/images/v2/hardware/dash.webp" width="1600" height="1200" loading="lazy" decoding="async" alt=""></span>
+          <div class="v2-build-copy"><h3>Dash assembly</h3><p>Open the enclosure to see the board, display and battery.</p></div>
+        </a>
+        <a href="/v2/projects/kiku/#explore">
+          <span class="v2-build-preview"><img src="/assets/images/v2/catalogue/kiku.webp" width="717" height="538" loading="lazy" decoding="async" alt=""></span>
+          <div class="v2-build-copy"><h3>Kiku assembly</h3><p>See how the speaker, display and controls fit together.</p></div>
+        </a>
       </div>
     </section>
     <section class="v2-work v2-shell v2-selected-work" data-selected-work data-framework-background aria-labelledby="work-title">
@@ -790,19 +792,19 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
         </header>
         <div class="v2-framework-grid" data-framework-collection>
           <a class="v2-framework-card v2-framework-card--esp32" href="/v2/projects/framework-expansion-card/#explore">
-            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-cad.webp" width="1600" height="1200" alt="Black Framework ESP32-S3 circuit board with its USB-C plug" loading="lazy" decoding="async" fetchpriority="low"></span></span>
+            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-lineup-esp32.webp" width="960" height="720" alt="Black Framework ESP32-S3 circuit board with its USB-C plug" loading="lazy" decoding="async" fetchpriority="low"></span></span>
             <div class="v2-framework-copy"><h4>ESP32-S3</h4><p>Development board</p></div>
           </a>
           <a class="v2-framework-card v2-framework-card--dual" href="/v2/projects/framework-dual-usb/#explore">
-            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-dual-studio.webp" width="1600" height="1200" alt="Dual USB-C expansion card with two ports and a clear Framework enclosure" loading="lazy" decoding="async" fetchpriority="low"></span></span>
+            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-lineup-dual.webp" width="960" height="720" alt="Dual USB-C expansion card with two ports and a clear Framework enclosure" loading="lazy" decoding="async" fetchpriority="low"></span></span>
             <div class="v2-framework-copy"><h4>Dual USB-C</h4><p>Two USB 2.0 ports</p></div>
           </a>
           <a class="v2-framework-card v2-framework-card--pi" href="/v2/projects/framework-raspberry-pi/#explore">
-            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-pi-cad.webp?v=product-20261007" width="1600" height="1200" alt="RP2354B microcontroller expansion card in its clear housing" loading="lazy" decoding="async" fetchpriority="low"></span></span>
+            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-lineup-pi.webp" width="960" height="720" alt="RP2354B microcontroller expansion card in its clear housing" loading="lazy" decoding="async" fetchpriority="low"></span></span>
             <div class="v2-framework-copy"><h4>RP2354B</h4><p>Microcontroller board</p></div>
           </a>
           <a class="v2-framework-card v2-framework-card--logic" href="/v2/projects/framework-logic-analyser/#explore">
-            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/hardware/framework-logic-analyser.webp" width="1600" height="1200" alt="STM32 logic analyser expansion card with a seven-pin signal connector" loading="lazy" decoding="async" fetchpriority="low"></span></span>
+            <span class="v2-framework-art"><span class="v2-framework-object" data-framework-object><img data-selected-image src="/assets/images/v2/framework-lineup-logic.webp" width="960" height="720" alt="STM32 logic analyser expansion card with a seven-pin signal connector" loading="lazy" decoding="async" fetchpriority="low"></span></span>
             <div class="v2-framework-copy"><h4>Logic analyser</h4><p>STM32 signal capture</p></div>
           </a>
         </div>
@@ -812,6 +814,6 @@ body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbc
     <section class="v2-about-preview v2-shell" id="about" aria-labelledby="about-title"><h2 id="about-title">About</h2><div class="v2-about-copy"><p>I study electrical engineering at UNSW and teach in its labs. At Skylabs, I lead avionics and payload work.</p><a class="v2-text-link" href="/v2/about/">Experience and CV</a></div></section>
     <section class="v2-contact" aria-labelledby="contact-title"><div class="v2-shell"><h2 id="contact-title">Contact</h2><a class="v2-contact-email" href="mailto:andrew.noah.chung@gmail.com">andrew.noah.chung@gmail.com</a></div></section>
   </main>
-  <footer class="v2-footer"><div class="v2-shell"><a class="v2-brand" href="/v2/">Andrew Chung</a><div><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a></div><p><a href="/v0/">Original portfolio</a><br>© <span data-v2-year>2026</span> Andrew Chung</p></div></footer>
+  <footer class="v2-footer"><div class="v2-shell"><a class="v2-brand" href="/v2/">Andrew Chung</a><div><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a><a href="/assets/documents/Andrew_Chung_Public_CV.pdf">CV</a></div><p>© <span data-v2-year>2026</span> Andrew Chung</p></div></footer>
 </body>
 </html>

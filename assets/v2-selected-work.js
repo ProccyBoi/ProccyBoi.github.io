@@ -304,7 +304,7 @@
       window.V2HeroAssets?Promise.resolve():script('/assets/v2-hero-assets.js?v=speed-20261029'),
       window.V2HeroEnvironment?Promise.resolve():script('/assets/v2-hero-environment.js?v=speed-20261029'),
       script('/assets/v2-selected-assets.js?v=load-20261012'),
-      script('/assets/v2-framework-scene.js?v=column-alignment-1'),
+      script('/assets/v2-framework-scene.js?v=lineup-studio-1'),
       script('/assets/v2-gpu-preparation.js?v=paced-20261011')
     ]).then(()=>{if(allowed()&&!failed&&preparationEligible()&&activePage&&!document.hidden)window.V2HeroEnvironment.prefetch().catch(()=>{});});
   }
@@ -347,61 +347,6 @@
     observer=new MutationObserver(()=>{if(hero.dataset.assemblyModelsSettled==='3'||['unavailable','static'].includes(hero.dataset.assemblyState))finish();});
     observer.observe(hero,{attributes:true,attributeFilter:['data-assembly-models-settled','data-assembly-state']});
   });
-  // The packed Dual assembly stays byte-identical. Replay the case study's
-  // material finish on its landing-page instance, under the shared Pi studio.
-  function applyDualStudio(assembly, T = window.THREE) {
-    const palette = {
-      0x0b6035:[0x0a5945,.55,.03,.05], // solder mask
-      0x7d868a:[0x909b98,.38,.87,.55], // connector shells
-      0x444b4f:[0x5a605c,.43,.70,.46],
-      0x8b641f:[0xa68b50,.41,.71,.50],
-      0x07090a:[0x2b2d2b,.69,.03,.10],
-      0x111416:[0x31352f,.68,.03,.10],
-      0x6f624b:[0xb2946d,.65,.02,.08],
-      0x141311:[0x272722,.66,.02,.08],
-      0x080a0b:[0x272a27,.70,.01,.07],
-      0x0c0e0f:[0x292b29,.67,.03,.08]
-    };
-    const copies = new Map();
-    const finish = (source, role) => {
-      const color = source.color?.getHex();
-      const spec = role === 'side' ? [0x284a3d,.76,0,.07] : role === 'top' ? palette[0x0b6035] : palette[color];
-      if (role === 'enclosure') {
-        if (!copies.has(source)) copies.set(source, new T.MeshStandardMaterial({
-          color:0x919ca4, metalness:.05, roughness:.42, transparent:true, opacity:.30,
-          side:T.DoubleSide, depthWrite:false, envMapIntensity:.6
-        }));
-        return copies.get(source);
-      }
-      if (!spec || !(source.isMeshStandardMaterial || role)) return source;
-      if (!copies.has(source)) {
-        const material = source.isMeshStandardMaterial ? source.clone() :
-          new T.MeshPhysicalMaterial({side:source.side});
-        const [hex,roughness,metalness,envMapIntensity] = spec;
-        material.color.setHex(hex).convertSRGBToLinear();
-        Object.assign(material,{roughness,metalness,envMapIntensity});
-        if (material.isMeshPhysicalMaterial) material.clearcoat=.04;
-        copies.set(source,material);
-      }
-      return copies.get(source);
-    };
-    assembly.group.traverse(object => {
-      if (object.isLineSegments) {object.material.opacity=.30;return;}
-      if (!object.isMesh) return;
-      let parent=object;
-      while (parent && parent!==assembly.group && parent.userData.partRef!=='Enclosure') parent=parent.parent;
-      const isEnclosure=parent?.userData.partRef==='Enclosure', raw=object.material;
-      const isTop=!Array.isArray(raw)&&raw.isMeshBasicMaterial&&!raw.map&&raw.color.getHex()===0x000702;
-      if (Array.isArray(raw)) object.material=raw.map((m,i)=>finish(m,object.userData.mechanicalRole==='pcb'&&i===1?'side':null));
-      else object.material=finish(raw,isEnclosure?'enclosure':isTop?'top':null);
-      // Contact shadows from solid bodies only, not the small pins, pads or silk.
-      if (isTop || Array.isArray(raw)) object.receiveShadow=true;
-      else if (!isEnclosure && raw.isMeshStandardMaterial && raw.color.getHex()!==0x8b641f && /^dual-opaque-batch-/.test(object.name)) {
-        object.castShadow=true;object.receiveShadow=true;
-      }
-    });
-    assembly.group.userData.dualStudio = true;
-  }
   async function initialize(promote=false) {
     if(ready){prepareInBackground();request();return;}
     if(!allowed()||failed||!track||aircraftHasPriority()||!preparationEligible())return;
@@ -416,8 +361,7 @@
         await idleTurn();if(!allowed()||failed||!activePage||document.hidden||aircraftHasPriority()||!preparationEligible())return;
         if(assemblies[name])continue;
         const assembly=await window.V2SelectedAssets.loadStatic(name,assembly=>{
-          if(name==='pi')window.V2ProductStudio.applyMaterials(assembly,name);
-          if(name==='dual')applyDualStudio(assembly);
+          window.V2FrameworkScene.applyMaterials(assembly,name);
         },{shouldContinue:()=>allowed()&&!failed&&track&&activePage&&!document.hidden&&!aircraftHasPriority()&&preparationEligible()});
         if(!assembly||!allowed()||failed||!track||!activePage||document.hidden||aircraftHasPriority()||!preparationEligible())return;
         assemblies[name]=assembly;
