@@ -16,6 +16,8 @@
   const simplified = document.body.classList.contains('v2');
   // The v2 case opts in explicitly. Legacy, v3 and homepage CAD capture retain their own presentation.
   const editorialStudio = root.hasAttribute('data-dual-usb-editorial-studio');
+  const surface = editorialStudio ? window.V2DualSurface : null;
+  const profile = surface?.finish;
   let requestRender = () => {};
   let fitRequested = simplified;
   const requestFit = () => { fitRequested = simplified; requestRender(); };
@@ -26,7 +28,7 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, editorialStudio ? 2 : 3));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = editorialStudio ? 1 : 0.98;
+  renderer.toneMappingExposure = profile ? .94 : editorialStudio ? 1 : .98;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 2.0, 300);
@@ -38,7 +40,30 @@
     scene.add(light);
     return light;
   };
-  if (editorialStudio) {
+  if (profile && window.V2ProductStudio && window.V2HeroEnvironment) {
+    // Use the exact home/capture light and reflection rig; convert its
+    // normalized positions to the case viewer's millimetre coordinates.
+    const {key} = window.V2ProductStudio.createLights(THREE,scene);
+    for(const lamp of scene.children.filter(node=>node.isDirectionalLight)){
+      lamp.target.position.copy(target);
+      lamp.position.normalize().multiplyScalar(85).add(target);
+      if(lamp.target.parent!==scene)scene.add(lamp.target);
+    }
+    key.shadow.mapSize.set(1536,1536);
+    key.shadow.bias=-.00015;
+    key.shadow.normalBias=.045;
+    Object.assign(key.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:155});
+    key.shadow.camera.updateProjectionMatrix();
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate=false;
+    renderer.shadowMap.needsUpdate=true;
+    window.V2HeroEnvironment.load(THREE).then(environment=>{
+      scene.environment=environment;
+      renderer.shadowMap.needsUpdate=true;
+      requestRender();
+    }).catch(()=>{}); // The identical direct lights work without a probe.
+  } else if (editorialStudio) {
     // Same softbox colours and light balance as the Raspberry Pi case.
     scene.add(new THREE.HemisphereLight(0xe8f0e8, 0x22251d, 0.7));
     const key = addDirectional(0xfff3db, 1.65, -45, 80, 50);
@@ -143,10 +168,10 @@
     return material;
   };
   if (editorialStudio) {
-    // Teal-green mask, tan ceramics and dark packages follow the installed-card photographs.
-    studioColour(mat.board, 0x0a5945, .55, .03, .05);
+    // Keep the medium-dark green of the assembled PCB, not a fabricated black revision.
+    studioColour(mat.board, profile?.mask ?? 0x0a5945, profile?.maskRoughness ?? .55, .03, profile?.maskEnvironment ?? .05);
     mat.board.clearcoat = .04;
-    studioColour(mat.metal, 0x909b98, .38, .87, .55);
+    studioColour(mat.metal, profile?.metal ?? 0x909b98, profile ? .35 : .38, .87, profile ? .67 : .55);
     studioColour(mat.darkMetal, 0x5a605c, .43, .70, .46);
     studioColour(mat.gold, 0xa68b50, .41, .71, .5);
     studioColour(mat.chip, 0x2b2d2b, .69, .03, .10);
@@ -319,11 +344,12 @@
   topMask.renderOrder = 2;
   topMask.raycast = () => {};
   mirroredCardGroup.add(topMask);
+  surface?.add(THREE,mirroredCardGroup,requestFit);
 
   // ExtrudeGeometry already separates cap faces (material 0) from side walls
   // (material 1). Assign the side material directly; this avoids the coplanar
   // edge overlay that produced the previous vertical z-fighting/mesh stripes.
-  board.material = [mat.board, editorialStudio ? studioColour(mat.board.clone(), 0x284a3d, .76, 0, .07) : sideMaskMaterial];
+  board.material = [mat.board, editorialStudio ? studioColour(mat.board.clone(), profile?.edge ?? 0x284a3d, profile ? .73 : .76, 0, profile ? .10 : .07) : sideMaskMaterial];
 
   const boardEdge = new THREE.LineSegments(new THREE.EdgesGeometry(boardGeometry, 28), mat.boardEdge);
   boardEdge.renderOrder = 4;
@@ -669,6 +695,7 @@
     const shell = new THREE.Mesh(usbRingGeometry(8.94, 3.31, 8.34, 2.56, bodyLength, 1.52, 1.27), mat.metal);
     shell.position.set(0, 1.655, centreZ);
     group.add(shell);
+    surface?.socketStamp(THREE,group);
 
     const rear = new THREE.Mesh(new THREE.BoxGeometry(7.65, 2.42, 1.10), mat.blackPlastic);
     rear.position.set(0, 1.54, 3.03);
@@ -831,7 +858,7 @@
   };
 
   const shellMaterial = editorialStudio
-    ? new THREE.MeshStandardMaterial({ color: 0x919ca4, metalness: .05, roughness: .42, transparent: true, opacity: .30, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: .6 })
+    ? new THREE.MeshStandardMaterial({ color: profile ? new THREE.Color(.51,.55,.59) : 0x919ca4, metalness: .05, roughness: profile ? .40 : .42, transparent: true, opacity: profile ? .27 : .30, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: profile ? .65 : .6 })
     : new THREE.MeshPhysicalMaterial({
     color: 0xe2e9e8,
     roughness: 0.32,
@@ -855,7 +882,7 @@
       shellMesh.renderOrder = 3;
       if (editorialStudio) {
         shellMesh.receiveShadow = true;
-        const perimeter = new THREE.LineSegments(new THREE.EdgesGeometry(shellMesh.geometry, 35), new THREE.LineBasicMaterial({ color: 0x657582, transparent: true, opacity: .38 }));
+        const perimeter = new THREE.LineSegments(new THREE.EdgesGeometry(shellMesh.geometry, 35), new THREE.LineBasicMaterial({ color: 0x657582, transparent: true, opacity: profile ? .17 : .38 }));
         perimeter.raycast = () => {};
         shellMesh.add(perimeter);
       }
@@ -877,8 +904,8 @@
   let exploded = false;
   let componentExplodeProgress = 0;
   let componentExplodeTarget = 0;
-  let yaw = THREE.MathUtils.degToRad(-31);
-  let pitch = THREE.MathUtils.degToRad(29);
+  let yaw = THREE.MathUtils.degToRad(profile ? -22 : -31);
+  let pitch = THREE.MathUtils.degToRad(profile ? 52 : 29);
   let distance = 58;
   let targetYaw = yaw;
   let targetPitch = pitch;
@@ -888,7 +915,7 @@
   const limitZoom = value => THREE.MathUtils.clamp(value, simplified ? cameraFitDistance * 0.45 : 35, simplified ? cameraFitDistance * 2.2 : 90);
 
   const presets = {
-    iso: { yaw: -31, pitch: 29, distance: 58 },
+    iso: { yaw: profile ? -22 : -31, pitch: profile ? 52 : 29, distance: 58 },
     top: { yaw: 0, pitch: 84, distance: 55 },
     side: { yaw: -90, pitch: 9, distance: 55 }
   };

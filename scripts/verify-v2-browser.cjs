@@ -41,7 +41,7 @@ async function posters(page) {
     assert.equal(await page.locator('[data-assembly-explore]').getAttribute('href'),routes[0],'First screen has a genuine project link independently of scene selectors');
     assert.equal(await page.locator('h1').count(),1);
     assert.equal(await page.locator('#overview .v2-proof-row').count(),3,'Three concise proof rows');
-    assert.deepEqual(await page.locator('#overview .v2-proof-image').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/skylabs/','/v2/projects/isolated-glitch-tester/','/v2/projects/tramtrace/']);
+    assert.deepEqual(await page.locator('#overview .v2-proof-image').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/skylabs/','/v2/projects/switch-mode-power-supplies/','/v2/projects/tramtrace/']);
     assert.deepEqual(await page.locator('#demos .v2-build-links > a').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/skylabs/reflow/','/v2/projects/dash/#explore','/v2/projects/kiku/#explore'],'Three purposeful build destinations');
     assert.deepEqual(await page.locator('[data-framework-collection] .v2-framework-card').evaluateAll(items=>items.map(item=>item.getAttribute('href'))),['/v2/projects/framework-expansion-card/#explore','/v2/projects/framework-dual-usb/#explore','/v2/projects/framework-raspberry-pi/#explore','/v2/projects/framework-logic-analyser/#explore'],'Four Framework assemblies remain discoverable');
     await page.locator('[data-assembly-select="1"]').click();

@@ -304,7 +304,8 @@
       window.V2HeroAssets?Promise.resolve():script('/assets/v2-hero-assets.js?v=speed-20261029'),
       window.V2HeroEnvironment?Promise.resolve():script('/assets/v2-hero-environment.js?v=speed-20261029'),
       script('/assets/v2-selected-assets.js?v=load-20261012'),
-      script('/assets/v2-framework-scene.js?v=lineup-studio-1'),
+      script('/assets/v2-framework-scene.js?v=dual-refinement-1'),
+      script('/assets/v2-dual-surface.js?v=1'),
       script('/assets/v2-gpu-preparation.js?v=paced-20261011')
     ]).then(()=>{if(allowed()&&!failed&&preparationEligible()&&activePage&&!document.hidden)window.V2HeroEnvironment.prefetch().catch(()=>{});});
   }
@@ -360,10 +361,12 @@
       for(const name of names){
         await idleTurn();if(!allowed()||failed||!activePage||document.hidden||aircraftHasPriority()||!preparationEligible())return;
         if(assemblies[name])continue;
+        let detail;
         const assembly=await window.V2SelectedAssets.loadStatic(name,assembly=>{
-          window.V2FrameworkScene.applyMaterials(assembly,name);
+          detail=window.V2FrameworkScene.applyMaterials(assembly,name);
         },{shouldContinue:()=>allowed()&&!failed&&track&&activePage&&!document.hidden&&!aircraftHasPriority()&&preparationEligible()});
         if(!assembly||!allowed()||failed||!track||!activePage||document.hidden||aircraftHasPriority()||!preparationEligible())return;
+        detail?.then(()=>{ if(ready){poseRevision++;request();} });
         assemblies[name]=assembly;
         root.dataset.selectedModelsReady=String(Object.keys(assemblies).length);
       }

@@ -380,9 +380,14 @@ def main() -> int:
             target = local_target(link.attrs.get("href", ""), collection.base)
             match = re.fullmatch(r"/v2/projects/([^/]+)/?", target[2]) if target else None
             if match:
-                if match.group(1) in collection_projects:
-                    error(collection.path, f"duplicate collection project: {match.group(1)}", link.line)
-                collection_projects.add(match.group(1))
+                slug = match.group(1)
+                if subproject and link.attrs["data-v2-project-subentry"] == "isolated-glitch-tester" and (slug, target[1]) == ("switch-mode-power-supplies", "explore"):
+                    # Keep the original direct V04 route in the inventory while
+                    # the catalogue links to the same inspector in Switchmode.
+                    slug = "isolated-glitch-tester"
+                if slug in collection_projects:
+                    error(collection.path, f"duplicate collection project: {slug}", link.line)
+                collection_projects.add(slug)
                 if primary:
                     category_counts[link.project_group] += 1
                     category_counts["all"] += 1
@@ -526,6 +531,15 @@ def main() -> int:
                 reference(page, match.group(1).strip(), doc.base, refresh.line, navigation=True)
             else:
                 error(page, "refresh redirect has no resolvable URL", refresh.line)
+
+    switchmode = ROOT / "v2/projects/switch-mode-power-supplies/index.html"
+    case = document(switchmode)
+    if case:
+        assembled = [i for i, tag in enumerate(case.elements) if "data-glitch-viewer" in tag.attrs]
+        bench = [i for i, tag in enumerate(case.elements) if "data-glitch-demo" in tag.attrs]
+        earlier = [i for i, tag in enumerate(case.elements) if tag.attrs.get("id") == "build"]
+        if not (len(assembled) == len(bench) == len(earlier) == 1 and assembled[0] < bench[0] < earlier[0]):
+            error(switchmode, "embed the V04 3D viewer and virtual bench before the V03 gallery")
 
     unique_errors = list(dict.fromkeys(errors))
     summary = (f"V2 audit: {len(pages)} HTML pages; {len(v2_projects - STANDALONE_TOOLS)} projects and {len(v2_projects & STANDALONE_TOOLS)} standalone tools; "

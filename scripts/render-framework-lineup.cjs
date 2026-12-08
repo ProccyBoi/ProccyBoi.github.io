@@ -10,7 +10,7 @@ const {chromium}=require('playwright');
 const base=process.env.V2_BASE_URL||'http://127.0.0.1:8080';
 const out=process.env.FRAMEWORK_LINEUP_OUT||path.resolve(__dirname,'../assets/images/v2');
 const names=['esp32','dual','pi','logic'];
-const files=['/assets/vendor/three.min.js','/assets/v2-hero-assets.js','/assets/v2-hero-environment.js','/assets/v2-selected-assets.js','/assets/v2-framework-scene.js'];
+const files=['/assets/vendor/three.min.js','/assets/v2-hero-assets.js','/assets/v2-hero-environment.js','/assets/v2-selected-assets.js','/assets/v2-dual-surface.js','/assets/v2-framework-scene.js'];
 async function main(){
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
@@ -22,7 +22,11 @@ async function main(){
     const captures=await page.evaluate(async names=>{
       const T=window.THREE,{V2SelectedAssets,V2ProductStudio,V2HeroEnvironment,V2FrameworkScene}=window;
       const assemblies={};
-      for(const name of names)assemblies[name]=await V2SelectedAssets.loadStatic(name,model=>V2FrameworkScene.applyMaterials(model,name));
+      for(const name of names){
+        let surface;
+        assemblies[name]=await V2SelectedAssets.loadStatic(name,model=>{surface=V2FrameworkScene.applyMaterials(model,name);});
+        await surface;
+      }
       const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
       const width=960,height=720,aspect=width/height;
       renderer.setPixelRatio(1);renderer.setSize(width,height,false);renderer.setClearColor(0x000000,0);
@@ -80,11 +84,13 @@ async function main(){
     assert.deepEqual(errors,[]);
     assert.deepEqual(captures.map(a=>a.name),names);
     fs.mkdirSync(out,{recursive:true});
+    const dualOnly=process.argv.includes('--dual');
     for(const {url,name,...report} of captures){
+      if(dualOnly&&name!=='dual')continue;
       assert.ok(url.startsWith('data:image/webp;base64,'));
       assert.ok(report.meshes>=15&&report.triangles>10000);
       const data=Buffer.from(url.split(',')[1],'base64');
-      fs.writeFileSync(path.join(out,'framework-lineup-'+name+'.webp'),data);
+      fs.writeFileSync(path.join(out,'framework-lineup-'+name+(name==='dual'?'-studio':'')+'.webp'),data);
       console.log(name,JSON.stringify({...report,bytes:data.length}));
     }
   }finally{await browser.close();}

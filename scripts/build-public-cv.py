@@ -2,9 +2,9 @@ from pathlib import Path
 import shutil
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
@@ -42,6 +42,7 @@ PALE = colors.HexColor("#EDF5FA")
 
 def register_fonts():
     candidates = [
+        ("DejaVu", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
         ("DejaVu", Path("C:/Windows/Fonts/DejaVuSans.ttf"), Path("C:/Windows/Fonts/DejaVuSans-Bold.ttf")),
         ("Aptos", Path("C:/Windows/Fonts/Aptos.ttf"), Path("C:/Windows/Fonts/Aptos-Bold.ttf")),
         ("Arial", Path("C:/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")),
@@ -56,7 +57,6 @@ def register_fonts():
 
 FONT, FONT_BOLD = register_fonts()
 
-styles = getSampleStyleSheet()
 name_style = ParagraphStyle(
     "Name",
     fontName=FONT_BOLD,
@@ -94,8 +94,8 @@ section_style = ParagraphStyle(
 entry_title_style = ParagraphStyle(
     "EntryTitle",
     fontName=FONT_BOLD,
-    fontSize=8.5,
-    leading=10.5,
+    fontSize=10.1,
+    leading=12.7,
     textColor=INK,
 )
 entry_meta_style = ParagraphStyle(
@@ -109,8 +109,8 @@ entry_meta_style = ParagraphStyle(
 body_style = ParagraphStyle(
     "Body",
     fontName=FONT,
-    fontSize=7.6,
-    leading=9.6,
+    fontSize=9.1,
+    leading=12.2,
     textColor=INK,
     spaceAfter=1.5,
 )
@@ -125,8 +125,8 @@ bullet_style = ParagraphStyle(
 small_style = ParagraphStyle(
     "Small",
     fontName=FONT,
-    fontSize=7.2,
-    leading=9,
+    fontSize=8.3,
+    leading=10.8,
     textColor=INK,
 )
 
@@ -134,7 +134,7 @@ small_style = ParagraphStyle(
 def section(title):
     return Table(
         [[Paragraph(title.upper(), section_style), ""]],
-        colWidths=[45 * mm, None],
+        colWidths=[65 * mm, None],
         style=TableStyle(
             [
                 ("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
@@ -157,8 +157,8 @@ def entry(company, role, dates, bullets):
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+                ("TOPPADDING", (0, 0), (-1, -1), 3),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
             ]
         ),
     )
@@ -175,7 +175,7 @@ def footer(canvas, doc):
     canvas.line(MARGIN_X, 9 * mm, PAGE_W - MARGIN_X, 9 * mm)
     canvas.setFont(FONT, 6.5)
     canvas.setFillColor(MUTED)
-    canvas.drawString(MARGIN_X, 5.7 * mm, "Public CV - private phone and address details removed")
+    canvas.drawString(MARGIN_X, 5.7 * mm, "Electrical engineering portfolio")
     canvas.drawRightString(PAGE_W - MARGIN_X, 5.7 * mm, f"Andrew Chung / {doc.page}")
     canvas.restoreState()
 
@@ -190,6 +190,7 @@ doc = BaseDocTemplate(
     title="Andrew Chung - Public CV",
     author="Andrew Chung",
     subject="Electrical engineering, embedded systems and robotics",
+    invariant=1,
 )
 frame = Frame(
     MARGIN_X,
@@ -208,7 +209,9 @@ header = Table(
     [[
         Paragraph("Andrew Chung", name_style),
         Paragraph(
-            "andrew.noah.chung@gmail.com<br/>linkedin.com/in/22anc<br/>proccyboi.github.io/proccy-boi/",
+            '<link href="mailto:andrew.noah.chung@gmail.com">andrew.noah.chung@gmail.com</link><br/>'
+            '<link href="https://www.linkedin.com/in/22anc/">linkedin.com/in/22anc</link><br/>'
+            '<link href="https://proccyboi.github.io/">proccyboi.github.io</link>',
             contact_style,
         ),
     ], [Paragraph("Electrical engineering / embedded systems / robotics", role_style), ""]],
@@ -228,78 +231,88 @@ story.extend([header, Spacer(1, 4)])
 
 story.append(section("Professional experience"))
 story.append(entry(
-    "Switchmode Power Supplies Pty Ltd",
-    "Electronics Engineer Trainee",
-    "Jun. 2026 - Present",
-    ["Maintenance, testing and repair of low- to high-voltage power supplies and equipment."],
+    "Anduril Industries",
+    "Electrical Engineering Intern",
+    "Nov. 2026 to present",
+    [
+        "Develop electronic hardware and build automated test infrastructure and verification procedures.",
+    ],
 ))
 story.append(entry(
-    "UNSW Electrical Engineering and Telecommunications Society",
-    "President",
-    "Sep. 2024 - Jan. 2026",
+    "Switchmode Power Supplies Pty Ltd",
+    "Electronics Engineer Trainee",
+    "Jun. to Nov. 2026",
     [
-        "Managed a team of 50+ students working with faculty, industry and alumni.",
-        "Delivered 100+ events in 2025, achieving 2.5 million views and 4,000 hours of course support.",
+        "Tested, maintained and repaired low- and high-voltage power supplies and equipment.",
+        "Developed a custom bench tester to detect output voltage glitches.",
     ],
 ))
 story.append(entry(
     "UNSW Casual Academic",
     "Senior Lab Demonstrator",
-    "Dec. 2023 - Present",
+    "Dec. 2023 to present",
     [
-        "Teaching, assessment and practical workshops across ELEC1111, ELEC2133, ELEC3106, ELEC3117, ELEC4123, DESN1000 and DESN2000.",
+        "Teach and assess practical labs, workshops and exams in electrical engineering and design.",
+        "Courses: ELEC1111, ELEC2133, ELEC3106, ELEC3117, ELEC4123, DESN1000 and DESN2000.",
+    ],
+))
+story.append(entry(
+    "UNSW Electrical Engineering and Telecommunications Society",
+    "President",
+    "Sep. 2024 to Jan. 2026",
+    [
+        "Led a team of 50+ students and coordinated with faculty, industry and alumni.",
+        "In 2025, the society delivered 100+ events, recorded 2.5 million views and provided 4,000 hours of course support.",
     ],
 ))
 story.append(entry(
     "UNSW Deans Engineering Unit",
     "Student Ambassador",
-    "Sep. 2023 - Present",
-    ["Advises prospective students and supports engineering outreach events, registration and guest logistics."],
+    "Sep. 2023 to present",
+    ["Support prospective students and help run engineering outreach events."],
 ))
 
 story.append(section("Education"))
 story.append(entry(
-    "University of New South Wales",
+    "University of New South Wales (UNSW)",
     "Bachelor of Electrical Engineering (Honours) / Master of Electrical Engineering",
-    "2023 - 2027",
-    [
-        "WAM: 82.",
-        "High Distinctions across design proficiency, microelectronics, electrical systems, analogue and digital circuits, programming and networks.",
-    ],
+    "2023 to 2027",
+    [],
 ))
 
 story.append(section("Selected projects"))
 story.append(entry(
     "UNSW Skylabs",
-    "Avionics & Payload Team Lead",
-    "Aug. 2025 - Present",
+    "Avionics &amp; Payload Team Lead",
+    "Aug. 2025 to present",
     [
-        "Designed, built and tested ESP32-based telemetry hardware integrating GNSS, IMU, differential-pressure, atmospheric, temperature, humidity and strain sensing, plus ESC interfacing.",
-        "Represented UNSW at the AIAA Design/Build/Fly competition in Wichita, Kansas.",
+        "Design, build and test ESP32- and STM32-based flight telemetry boards with LoRa, GNSS and onboard sensing.",
+        "Lead a 14-person team. Represented UNSW at the AIAA Design/Build/Fly competition in Wichita, Kansas.",
     ],
 ))
 story.append(entry(
     "rUNSWift",
-    "Behaviours / Hardware Team Member",
-    "Dec. 2024 - Present",
+    "Behaviours &amp; Hardware Team Member",
+    "Dec. 2024 to Dec. 2026",
     [
-        "Develops and tests Python/C++ ROS2 software for NAO V5/6 and Booster K1 humanoid robots.",
-        "Prepared and led the Sydney team at RoboCup 2025 in El Salvador.",
+        "Developed and tested Python and C++ software with ROS 2 for NAO and Booster K1 robots.",
+        'Coordinated the Sydney-side team during RoboCup 2025 and co-authored the <link href="https://hsl.robocup.org/wp-content/uploads/2026/03/rUNSWift-tdp-69730fadbaa05.pdf" color="#17679A">2026 team description paper</link>.',
     ],
 ))
 story.append(entry(
-    "LoRa Talkie / Dash / Metroboard",
-    "Personal embedded-systems projects",
+    "Kiku, Metroboard, Dual USB-C and Dash",
+    "Personal embedded systems projects",
     "Selected work",
     [
-        "LoRa Morse-code walkie-talkie with a custom C++ GUI; ESP32 safe-driving detector with sensing, audio, display, battery management and custom housing; live Sydney rail indicator with 290+ LEDs, Wi-Fi and TfNSW GTFS real-time data.",
+        "Built an STM32 pocket audio player and a 290+ LED live Sydney rail display using TfNSW GTFS real-time data.",
+        "Designed a protected USB 2.0 expansion card for Framework laptops and an ESP32 driving-safety device.",
     ],
 ))
 
 story.append(section("Skills and recognition"))
 skills = Table(
     [[
-        Paragraph("<b>Technical</b><br/>C, C++, Python, Assembly, KiCad, LTspice, MATLAB, Simulink, ROS2, PCB design, embedded systems, RF/GNSS, electronics testing and repair", small_style),
+        Paragraph("<b>Technical</b><br/>C, C++, Python, Assembly, KiCad, LTspice, MATLAB, Simulink, ROS 2, PCB design, embedded systems, RF/GNSS, electronics testing and repair", small_style),
         Paragraph("<b>Recognition</b><br/>Australian Defence Force Future Innovators Award (2020); City of Ryde Young Volunteer of the Year nominee (2022); Duke of Edinburgh Bronze", small_style),
     ]],
     colWidths=[(PAGE_W - 2 * MARGIN_X) * 0.58, (PAGE_W - 2 * MARGIN_X) * 0.42],
