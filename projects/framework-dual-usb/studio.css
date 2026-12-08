@@ -23,6 +23,6 @@
 /* Keep the matching assembled poster visible until the live model is ready. */
 .v2-case [data-dual-usb-editorial-studio] .framework-dual-3d-stage:not(:has(.is-ready)) {
   background:
-    center / min(82%, 555px) auto no-repeat url("/assets/images/v2/framework-lineup-dual-studio.webp"),
+    center / min(82%, 555px) auto no-repeat url("/assets/images/v2/framework-lineup-dual-studio.webp?v=passives-1"),
     radial-gradient(ellipse at 50% 42%, #282a27, #171817 78%);
 }
