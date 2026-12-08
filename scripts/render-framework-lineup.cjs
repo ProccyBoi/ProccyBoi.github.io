@@ -10,7 +10,7 @@ const {chromium}=require('playwright');
 const base=process.env.V2_BASE_URL||'http://127.0.0.1:8080';
 const out=process.env.FRAMEWORK_LINEUP_OUT||path.resolve(__dirname,'../assets/images/v2');
 const names=['esp32','dual','pi','logic'];
-const files=['/assets/vendor/three.min.js','/assets/v2-hero-assets.js','/assets/v2-hero-environment.js','/assets/v2-selected-assets.js','/assets/v2-dual-surface.js','/assets/v2-framework-scene.js'];
+const files=['/assets/vendor/three.min.js','/assets/v2-hero-assets.js','/assets/v2-hero-environment.js','/assets/v2-selected-assets.js','/assets/v2-dual-passive-data.js','/assets/v2-dual-surface.js','/assets/v2-framework-scene.js'];
 async function main(){
   const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{

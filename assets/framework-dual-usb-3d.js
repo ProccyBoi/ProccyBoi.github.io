@@ -406,13 +406,14 @@
   padMaterial.emissive = new THREE.Color(0x1d1202);
   padMaterial.emissiveIntensity = 0.10;
 
-  FRONT_PADS.forEach(([x, y, width, height, shape, angle]) => {
+  FRONT_PADS.forEach(([x, y, width, height, shape, angle, ref]) => {
+    const finish = surface && /^[CR]\d+$/.test(ref) ? surface.solder(THREE) : padMaterial;
     let pad;
     if (shape === 'oval' || shape === 'circle') {
-      pad = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.035, 18), padMaterial);
+      pad = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.035, 18), finish);
       pad.scale.set(width, 1, height);
     } else {
-      pad = new THREE.Mesh(new THREE.BoxGeometry(width, 0.035, height), padMaterial);
+      pad = new THREE.Mesh(new THREE.BoxGeometry(width, 0.035, height), finish);
     }
     // Keep the geometry physically close to the board while maintaining enough
     // separation for stable rasterisation at grazing incidence.
@@ -485,7 +486,10 @@
     const spec = capacitor ? packageSpec.C0805 : packageSpec.R0805;
     group.userData.packageEnvelope = spec;
 
-    if (capacitor) {
+    if (surface?.passive(THREE,group,capacitor?'C':'R')) {
+      // Current v2 uses the standard KiCad meshes; the legacy viewer keeps
+      // its existing geometric fallback.
+    } else if (capacitor) {
       // Exact sub-envelopes from KiCad C_0805_2012Metric.wrl.
       const body = new THREE.Mesh(new THREE.BoxGeometry(1.19888, 1.16840, 1.16840), mat.ceramic);
       body.position.y = 0.62484;

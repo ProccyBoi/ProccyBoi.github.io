@@ -210,6 +210,10 @@
       if(!Array.isArray(material)&&material.name&&material.name===maskNames[name])object.castShadow=false;
       object.material=Array.isArray(material)?material.map(source=>finish(source,housing)):finish(material,housing);
     });
+    if(name==='dual'){
+      const board=assembly.group.children[0]?.children[0]?.children[0]?.children[0];
+      if(board)window.V2DualSurface?.replacePacked(T,assembly.group,board);
+    }
     assembly.group.userData.frameworkStudio=true;
     return surface;
   }
