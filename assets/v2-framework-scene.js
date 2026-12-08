@@ -91,6 +91,7 @@
       // once; its mirrored/rotated source transforms remain unchanged.
       for(const object of sourceRoot.children) {
         if(object.userData.partRef==='Enclosure')register(object,'enclosure','Enclosure',30);
+        else if(/^(J1|J2)$/.test(object.userData.partRef || ''))register(object,'connector',object.userData.partRef,30);
         else if(!object.name.startsWith('dual-opaque-batch-'))register(object,'pcb','BOARD',30);
       }
     }
@@ -107,10 +108,12 @@
   }
   // The packed Dual assembly stays byte-identical. Replay the case study's
   // material finish on its landing-page instance, under the shared Pi studio.
+  // Photo-derived board surface and stamping are separate presentation layers.
   function applyDualStudio(assembly, T = window.THREE) {
+    const profile=window.V2DualSurface?.finish;
     const palette = {
-      0x0b6035:[0x0a5945,.55,.03,.05], // solder mask
-      0x7d868a:[0x909b98,.38,.87,.55], // connector shells
+      0x0b6035:[profile?.mask ?? 0x0a5945,.54,.03,.18], // solder mask
+      0x7d868a:[profile?.metal ?? 0x909b98,.35,.87,.67], // connector shells
       0x444b4f:[0x5a605c,.43,.70,.46],
       0x8b641f:[0xa68b50,.41,.71,.50],
       0x07090a:[0x2b2d2b,.69,.03,.10],
@@ -123,7 +126,7 @@
     const copies = new Map();
     const finish = (source, role) => {
       const color = source.color?.getHex();
-      const spec = role === 'side' ? [0x284a3d,.76,0,.07] : role === 'top' ? palette[0x0b6035] : palette[color];
+      const spec = role === 'side' ? [profile?.edge ?? 0x284a3d,.73,0,.10] : role === 'top' ? palette[0x0b6035] : palette[color];
       if (role === 'enclosure') {
         if (!copies.has(source)) copies.set(source, new T.MeshStandardMaterial({
           color:0x919ca4, metalness:.05, roughness:.42, transparent:true, opacity:.30,
@@ -159,13 +162,25 @@
       }
     });
     assembly.group.userData.dualStudio = true;
+    const board=assembly.group.children[0]?.children[0]?.children[0]?.children[0];
+    if(!board || !window.V2DualSurface)return;
+    const stock=assembly.group.children[0].children[0];
+    assembly.group.updateMatrixWorld(true);
+    for(const ref of ['J1','J2']){
+      const mount=board.getObjectByName(ref);
+      if(mount && !mount.children.length){
+        window.V2DualSurface.socketStamp(T,mount);
+        stock.attach(mount);
+      }
+    }
+    return window.V2DualSurface.add(T,board);
   }
   // One retouch-free studio finish for the four source CAD packs. Colour and
   // silk stay on their original models; only reflectance and housing optics
   // are matched. Do not edit material instances shared with other viewers.
   function applyMaterials(assembly,name,T=window.THREE) {
     if(assembly.group.userData.frameworkStudio)return;
-    if(name==='dual')applyDualStudio(assembly,T);
+    const surface=name==='dual' ? applyDualStudio(assembly,T) : undefined;
     const copies=new Map();
     const maskNames={esp32:'mat_17',pi:'mat_20',logic:'mat_23'};
     const finish=(source,housing)=>{
@@ -196,6 +211,7 @@
       object.material=Array.isArray(material)?material.map(source=>finish(source,housing)):finish(material,housing);
     });
     assembly.group.userData.frameworkStudio=true;
+    return surface;
   }
   function create(T, assemblies) {
     const group = new T.Group(); group.name = 'Framework expansion cards';

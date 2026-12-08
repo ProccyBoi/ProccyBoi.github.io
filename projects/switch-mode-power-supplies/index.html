@@ -5,30 +5,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
-  <title>Switchmode Power Supplies | Andrew Chung</title>
-  <meta name="description" content="Isolated Glitch Tester V04, followed by two earlier boards from my time at Switchmode Power Supplies.">
+  <title>Switchmode Power Supplies: Isolated Glitch Tester V04 | Andrew Chung</title>
+  <meta name="description" content="Explore the Isolated Glitch Tester v04 in 3D, connect virtual leads to the board and watch its fault LEDs light up.">
   <meta name="theme-color" content="#141412">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Switchmode Power Supplies | Andrew Chung">
-  <meta property="og:description" content="Isolated Glitch Tester V04, followed by two earlier boards from my time at Switchmode Power Supplies.">
+  <meta property="og:title" content="Switchmode Power Supplies: Isolated Glitch Tester V04 | Andrew Chung">
+  <meta property="og:description" content="An isolated voltage-fault tester with a 3D component inspector and a hands-on virtual bench.">
   <meta property="og:url" content="https://proccyboi.github.io/projects/switch-mode-power-supplies/">
-  <meta property="og:image" content="https://proccyboi.github.io/assets/images/v2/catalogue/switchmode-v04.webp">
+  <meta property="og:image" content="https://proccyboi.github.io/assets/isolated-glitch-tester/assembly.webp?v=20261120-studio">
+  <meta property="og:image:alt" content="CAD rendering of the Isolated Glitch Tester v04 PCB">
   <link rel="canonical" href="https://proccyboi.github.io/projects/switch-mode-power-supplies/">
-  <link rel="preload" as="image" href="/assets/images/v2/catalogue/switchmode-v04.webp" type="image/webp">
-  <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/project-flow.css?v=20260907">
+  <link rel="stylesheet" href="assets/project-integrated.css">
+  <link rel="stylesheet" href="assets/isolated-glitch-tester/project.css?v=20261120-studio">
+  <link rel="stylesheet" href="assets/isolated-glitch-tester/viewer.css?v=20261120-bench-plus">
+  <link rel="stylesheet" href="assets/isolated-glitch-tester/demo.css?v=20261120-bench-plus">
   <script src="assets/site.js" defer></script>
+  <script src="/assets/v2-case-cad-start.js?v=1" defer></script><script type="module" src="assets/isolated-glitch-tester/project.js?v=auto-cad-1"></script>
 <link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
-  <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
+  <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
   <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
 <link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
+  <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
-</head>
-<body class="v2 v2-case">
-  <a class="skip-link" href="/projects/switch-mode-power-supplies/#main">Skip to content</a>
+  <style>
+    .switchmode-title { grid-column: 1 / -1; grid-row: 1; margin: 0; }
+    .v2-case .switchmode-title h1 { margin: .35rem 0 .2rem; }
+    .switchmode-case .project-hero-actions a:first-child { border-radius: 100vw; }
+    .switchmode-case .glitch-tester-poster-art { overflow: hidden; }
+    .switchmode-case .glitch-tester-poster-art img { scale: 1.2; }
+  </style>
 
+</head>
+<body class="v2 v2-case project-page glitch-tester-page switchmode-case">
+  <a class="skip-link" href="/projects/switch-mode-power-supplies/#main">Skip to content</a>
   <header class="v2-header"><div class="v2-nav-shell">
       <a class="v2-brand" href="/">Andrew Chung</a>
       <nav class="v2-nav" id="v2-navigation" aria-label="Primary navigation" data-v2-nav>
@@ -39,37 +54,81 @@
       </nav><button class="v2-menu" data-v2-menu type="button" aria-expanded="false" aria-controls="v2-navigation" aria-label="Open navigation"><span></span><span></span></button>
     </div></header>
 
-  <nav class="v2-case-nav" aria-label="Case study sections" data-v2-case-section-nav><div class="shell"><a class="v2-case-back" href="/projects/#collection" aria-label="All work">← <span>All work</span></a><span class="v2-case-nav-title">Switchmode Power Supplies</span><div class="v2-case-nav-links"><a href="/projects/switch-mode-power-supplies/#overview" data-v2-section>Overview</a><a href="/projects/switch-mode-power-supplies/#engineering" data-v2-section data-v2-only>Engineering</a><a href="/projects/switch-mode-power-supplies/#details" data-v2-section>Details</a><a href="/projects/switch-mode-power-supplies/#build" data-v2-section>Build</a></div></div><span class="v2-reading-progress" data-v2-progress aria-hidden="true"></span></nav>
-<main id="main">
+  <nav class="v2-case-nav" aria-label="Case study sections" data-v2-case-section-nav><div class="shell"><a class="v2-case-back" href="/projects/#collection" aria-label="All work">← <span>All work</span></a><span class="v2-case-nav-title">Switchmode Power Supplies</span><div class="v2-case-nav-links"><a href="/projects/switch-mode-power-supplies/#overview" data-v2-section>Overview</a><a href="/projects/switch-mode-power-supplies/#explore" data-v2-section>3D assembly</a><a href="/projects/switch-mode-power-supplies/#demo" data-v2-section>Board demo</a><a href="/projects/switch-mode-power-supplies/#details" data-v2-section>Details</a><a href="/projects/switch-mode-power-supplies/#build" data-v2-section>Earlier boards</a></div></div><span class="v2-reading-progress" data-v2-progress aria-hidden="true"></span></nav>
+
+  <main id="main">
     <section class="project-hero" id="overview" aria-labelledby="project-title">
     <div class="project-hero-grid"><div class="project-hero-copy"><div>
 
-            <h1 id="project-title">Switchmode Power Supplies</h1>
-            <p>At Switchmode, I tested and repaired power supplies and helped develop a bench tester to catch output faults. V04 is the featured revision.</p>
-          </div><div class="project-hero-actions"><a href="/projects/isolated-glitch-tester/#explore">Explore the V04 board</a></div></div><div class="project-hero-media contain-media">
-          <img src="/assets/images/v2/catalogue/switchmode-v04.webp" width="960" height="650" alt="CAD render of the Isolated Glitch Tester V04 board, with rotary selector, toggle switches and fault LEDs" fetchpriority="high" decoding="async">
-        </div></div>
+            <hgroup class="switchmode-title"><p class="eyebrow">Switchmode Power Supplies</p><h1 id="project-title">Isolated Glitch Tester V04</h1></hgroup>
+            <p>A bench PCB for catching slow drift and short voltage spikes during power-supply testing.</p>
+          </div><nav class="project-hero-actions" aria-label="Explore the tester">
+            <a href="/projects/switch-mode-power-supplies/#demo">Try the virtual bench</a>
+            <a href="/projects/switch-mode-power-supplies/#explore">Explore the 3D board</a>
+          </nav></div><figure class="project-hero-media v2-cad-media glitch-tester-poster">
+          <div class="glitch-tester-poster-art"><img src="assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="CAD assembly of the Isolated Glitch Tester v04 with rotary selector, toggle switches, trim controls and fault LEDs" fetchpriority="high" decoding="async"></div>
+          <figcaption class="v2-media-label">CAD assembly</figcaption>
+        </figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
-            <div><dt>Company</dt><dd>Switchmode Power Supplies Pty Ltd</dd></div>
-            <div><dt>Role</dt><dd>Electronics Engineer Trainee</dd></div>
-            <div><dt>Dates</dt><dd>Jun–Nov 2026</dd></div>
-            <div><dt>Featured board</dt><dd>Isolated Glitch Tester V04</dd></div>
-            <div><dt>Earlier boards</dt><dd>Tester V03 and Bus V02</dd></div>
+            <div><dt>Board</dt><dd>57 × 121.1 × 1.6 mm</dd></div>
+            <div><dt>Stack-up</dt><dd>2-layer PCB</dd></div>
+            <div><dt>Fault outputs</dt><dd>4 latched indicators</dd></div>
+            <div><dt>Spike thresholds</dt><dd>±75 mV and ±150 mV</dd></div>
           </dl></div></section>
-<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>The V04 page shows its CAD assembly and an interactive demo. The photographs below document the earlier V03 tester and V02 bus board.</p></div></div><nav class="v2-evidence-links" aria-label="Project evidence"><a href="/projects/switch-mode-power-supplies/#build">Inspect the photographed boards <span aria-hidden="true">↗</span></a></nav></section>
+
+    <section class="project-interactive v2-hardware-section" id="explore" aria-labelledby="glitch-viewer-heading">
+      <div class="project-interactive-inner">
+        <header class="project-interactive-header">
+          <div><h2 id="glitch-viewer-heading">Board assembly</h2></div>
+          <p>Flip the board to find the comparator and latch circuits. Select a part or search all 129 footprints for a closer look.</p>
+        </header>
+        <div data-glitch-viewer>
+          <div class="glitch-tester-placeholder">
+            <img src="assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="Isolated Glitch Tester v04 assembly render" loading="lazy" decoding="async">
+            <p data-glitch-viewer-status role="status" hidden></p>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to rotate the board and inspect individual footprints.</p></noscript>
+      </div>
+    </section>
+
+    <section class="project-interactive glitch-tester-demo-section" id="demo" aria-labelledby="glitch-demo-heading">
+      <div class="project-interactive-inner">
+        <header class="project-interactive-header">
+          <div><h2 id="glitch-demo-heading">Interactive board demo</h2></div>
+          <p>Drag a lead onto its connector or tap to plug it in. Try the switches and watch the fault LEDs.</p>
+        </header>
+        <div data-glitch-demo>
+          <div class="glitch-tester-placeholder">
+            <img src="assets/isolated-glitch-tester/assembly.webp?v=20261120-studio" width="1600" height="1200" alt="Isolated Glitch Tester v04 board with its terminals, switches and LEDs" loading="lazy" decoding="async">
+            <p data-glitch-demo-status role="status" hidden></p>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to connect leads and operate the board on the virtual bench.</p></noscript>
+      </div>
+    </section>
 
     <div class="project-body shell" id="details">
-      <section class="project-summary" aria-labelledby="switchmode-boards" data-reveal>
-        <h2 id="switchmode-boards">Boards</h2>
+      <section class="project-summary" id="engineering" aria-labelledby="glitch-details-heading">
+        <h2 id="glitch-details-heading">Two ways to detect a fault</h2>
         <div class="project-prose">
-          <ul>
-            <li><a href="/projects/isolated-glitch-tester/">Isolated Glitch Tester V04 CAD and board demo</a></li>
-            <li>Isolated Glitch Tester V03</li>
-            <li>Isolated Glitch Tester Bus V02</li>
-          </ul>
+          <p>The isolated input feeds two detection paths. A low-pass filter tracks drift, while the spike path catches short excursions. An LM339 compares both paths against high and low limits.</p>
+          <p>The four comparator outputs feed a CD4043 latch, so a momentary fault stays visible until reset. The board also breaks out signals to an oscilloscope and provides separate reference adjustments and a buzzer mute.</p>
         </div>
       </section>
-
+      <section class="project-summary" aria-labelledby="glitch-model-heading">
+        <h2 id="glitch-model-heading">Model sources</h2>
+        <div class="project-prose">
+          <p>The assembly follows the v04 KiCad layout. The inspector lists each model’s source and identifies the footprints marked do-not-populate. <a href="assets/isolated-glitch-tester/models/MODEL-CREDITS.txt">KiCad model credits</a> and <a href="assets/isolated-glitch-tester/models/RECONSTRUCTION-CREDITS.txt">reconstruction sources</a>.</p>
+          <p><a href="/projects/switch-mode-power-supplies/#build">See the earlier tester boards</a></p>
+        </div>
+      </section>
+    </div>
+    <div class="project-body shell">
+      <section class="project-summary" aria-labelledby="switchmode-role">
+        <h2 id="switchmode-role">At Switchmode Power Supplies</h2>
+        <div class="project-prose"><p>As an Electronics Engineer Trainee from June to November 2026, I tested and repaired power supplies and helped develop bench equipment for catching output faults. The photographs below show the V03 tester and the V02 bus board.</p></div>
+      </section>
       <div class="section-heading" data-reveal>
         <div>
           <p class="eyebrow">Earlier revision</p>
@@ -130,15 +189,13 @@
         </figure>
       </section>
     </div>
-
     <nav class="v2-continue shell" aria-label="More project stories"><p class="eyebrow">More projects</p><div>
       <a href="/projects/tamagotchi-sd-card/"><span>← Previous project</span><strong>Tamagotchi SD Card</strong></a>
-      <a href="/projects/isolated-glitch-tester/"><span>Next project →</span><strong>Isolated Glitch Tester v04</strong></a>
+      <a href="/projects/runswift/"><span>Next project →</span><strong>rUNSWift</strong></a>
     </div><a class="v2-all-work" href="/projects/#collection">All projects <span aria-hidden="true">↗</span></a></nav>
-  </main>
+</main>
 
   <footer class="v2-footer"><div class="v2-shell"><a class="v2-footer-name" href="/">Andrew Chung</a><div class="v2-footer-links"><a href="/projects/">Projects</a><a href="/about/#contact">Contact</a><a href="https://github.com/ProccyBoi" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/22anc/" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Sydney, Australia</p><p>© <span data-current-year>2026</span> Andrew Chung</p></div></footer>
-
   <dialog class="lightbox" data-lightbox aria-label="Image viewer">
     <div class="lightbox-frame">
       <div class="lightbox-image-wrap"><img src="assets/images/projects/switchmode-channel-hero-960.jpg" alt="" loading="lazy" data-lightbox-image></div>
