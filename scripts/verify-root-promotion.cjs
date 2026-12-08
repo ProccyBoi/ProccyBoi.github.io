@@ -20,7 +20,7 @@ for (const route of ['', 'about/', 'book/', 'projects/', 'projects/skylabs/', 'p
 assert.ok(!root.includes('http-equiv="refresh"'), 'The default homepage must render at root');
 assert.match(legacy, /<link rel="canonical" href="https:\/\/proccyboi\.github\.io\/v0\/"/);
 assert.match(legacy, /href="\/v0\/projects\//);
-assert.match(root, /href="\/v0\/"/);
+assert.doesNotMatch(root, /href="\/v0\/"|Original portfolio/, "Archive stays live without a homepage link");
 const preservation = root.match(/<script>\s*(\(\(\) => \{\s*const archived[\s\S]*?)<\/script>/)[1];
 function redirects(raw, expected) {
   const url = new URL(raw, origin), destinations = [];

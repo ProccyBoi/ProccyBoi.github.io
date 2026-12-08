@@ -35,3 +35,10 @@
 .v2-about .about-hero-aside.about-portrait img{aspect-ratio:4/4.5;object-fit:cover;object-position:50% 17%}
 .v2-about .about-project-link{text-underline-offset:.21em}
 @media(max-width:820px){.v2-about .about-hero-aside.about-portrait{justify-self:start}}
+
+/* Subtle, visible organisation links and a centred contact section. */
+.v2-about .timeline-item a.timeline-place{color:var(--text);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-underline-offset:.2em}
+.v2-about .timeline-item a.timeline-place:hover{color:var(--v2-accent);text-decoration-color:currentColor}
+.v2-about .about-contact{text-align:center}
+.v2-about .about-contact h2,.v2-about .about-contact > p:not(.eyebrow){max-width:none;overflow-wrap:anywhere}
+.v2-about .about-contact .contact-actions{justify-content:center}
