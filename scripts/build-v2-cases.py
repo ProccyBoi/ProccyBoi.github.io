@@ -9,7 +9,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
-import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 HARDWARE_CATALOG = json.loads((ROOT / 'scripts/content/hardware-catalog.json').read_text(encoding='utf-8'))
@@ -130,8 +129,6 @@ BRIEFS = {
 def route_links(source):
     source = re.sub(r'(href=["\'])/?(projects/|about/)', r'\1/v2/\2', source)
     source = source.replace('href="./"', 'href="/v2/"')
-    source = source.replace('https://proccyboi.github.io/projects/', 'https://proccyboi.github.io/v2/projects/')
-    source = source.replace('https://proccyboi.github.io/about/', 'https://proccyboi.github.io/v2/about/')
     return source
 
 
@@ -549,9 +546,9 @@ def make_pi_case():
   <meta name="theme-color" content="#141412">
   <meta property="og:type" content="website"><meta property="og:title" content="Raspberry Pi Expansion Card | Andrew Chung">
   <meta property="og:description" content="An RP2354B microcontroller board in the Framework expansion-card format.">
-  <meta property="og:url" content="https://proccyboi.github.io/v2/projects/framework-raspberry-pi/">
-  <meta property="og:image" content="https://proccyboi.github.io/assets/images/v2/framework-pi-cad.webp">
-  <link rel="canonical" href="https://proccyboi.github.io/v2/projects/framework-raspberry-pi/">
+  <meta property="og:url" content="https://andrewchung.engineer/projects/framework-raspberry-pi/">
+  <meta property="og:image" content="https://andrewchung.engineer/assets/images/v2/framework-pi-cad.webp">
+  <link rel="canonical" href="https://andrewchung.engineer/projects/framework-raspberry-pi/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/project-integrated.css">
@@ -585,8 +582,8 @@ def make_hardware_case(record):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/">
   <title>{title} | Andrew Chung</title><meta name="description" content="{escape(record['summary'])}"><meta name="theme-color" content="#141412">
   <meta property="og:type" content="website"><meta property="og:title" content="{title} | Andrew Chung"><meta property="og:description" content="{escape(record['summary'])}">
-  <meta property="og:url" content="https://proccyboi.github.io/v2/projects/{slug}/"><meta property="og:image" content="https://proccyboi.github.io{poster}">
-  <link rel="canonical" href="https://proccyboi.github.io/v2/projects/{slug}/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://andrewchung.engineer/projects/{slug}/"><meta property="og:image" content="https://andrewchung.engineer{poster}">
+  <link rel="canonical" href="https://andrewchung.engineer/projects/{slug}/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/project-integrated.css">
   <link rel="preload" as="image" href="{poster}" type="image/webp">
 </head><body class="project-page v2-hardware-page"><a class="skip-link" href="/v2/projects/{slug}/#main">Skip to content</a><header class="site-header"></header><main id="main">
@@ -820,16 +817,7 @@ def enrich_case(source, slug):
     return source
 
 
-def update_sitemap(generated):
-    path = ROOT / 'sitemap.xml'
-    source = path.read_text(encoding='utf-8')
-    urls = ['https://proccyboi.github.io/' + name.as_posix().removesuffix('index.html') for name in generated if name.as_posix() != 'v2/projects/skylabs/flight-review/index.html']
-    source = re.sub(r'\s*<url>\s*<loc>(https://proccyboi\.github\.io/v2/projects/[^<]*)</loc>.*?</url>', lambda match: match[0] if match[1] in urls else '', source, flags=re.S)
-    existing = {node.text for node in ET.fromstring(source).iter() if node.tag.rsplit('}', 1)[-1] == 'loc'}
-    additions = [f'  <url><loc>{url}</loc></url>' for url in urls if url not in existing]
-    if additions:
-        source = source.replace('</urlset>', '\n'.join(additions) + '\n</urlset>')
-    path.write_text(normalized(source), encoding='utf-8')
+# The canonical sitemap is maintained independently of older build inputs.
 
 
 def main():
@@ -849,7 +837,6 @@ def main():
         slug = relative.removeprefix('projects/').removesuffix('/index.html') if relative.startswith('projects/') else ''
         output.write_text(normalized(enrich_case(content, slug)), encoding='utf-8')
         generated.append(output.relative_to(ROOT))
-    update_sitemap(generated)
     print('Generated', len(generated), 'v2 pages:')
     print('\n'.join(str(path) for path in generated))
 

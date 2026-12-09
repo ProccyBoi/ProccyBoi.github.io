@@ -1,7 +1,7 @@
 /* Verify the published fleet route and delivery bytes against this checkout. */
 'use strict';
 const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
-const base=process.env.V2_BASE_URL||'https://proccyboi.github.io';
+const base=process.env.V2_BASE_URL||'https://andrewchung.engineer';
 const revision=process.env.GITHUB_SHA||'local-review';
 const files=[
  ...['assets/v3-aircraft-scene.js','assets/v3-aircraft-hero.js','assets/v2-skylabs-systems.js','assets/v3-aircraft-electronics.js','assets/v2-hero-assets.js','assets/models/hero/telemetry.bin.gz','assets/v2-skylabs-film.js','assets/models/aircraft/skylabs-mechanism/sensor-body.glb.gz','assets/models/aircraft/skylabs-mechanism/sensor-identification.json'].map(file=>[file,'/'+file]),

@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent
 ASSETS={name:'/v4/assets/'+name+'?v='+hashlib.sha256((ROOT/'assets'/name).read_text(encoding='utf-8').encode('utf-8')).hexdigest()[:12] for name in ('site.css','site.js')}
 DATA=json.loads((ROOT/'content/projects.json').read_text())
 BY={r['slug']:r for r in DATA}
-BASE='https://proccyboi.github.io'
+BASE='https://andrewchung.engineer'
 ARROW='<span class="icon-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 17 17 3M3 3h14v14"/></svg></span>'
 OUT={}
 def e(v):return escape(str(v),quote=True)

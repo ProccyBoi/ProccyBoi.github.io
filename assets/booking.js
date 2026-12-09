@@ -14,6 +14,7 @@
   const selectionTime = app.querySelector("[data-selection-time]");
   const selectionMeta = app.querySelector("[data-selection-meta]");
   const form = app.querySelector("[data-booking-form]");
+  let responseFrame = app.querySelector("[data-booking-response]");
   const submit = app.querySelector("[data-booking-submit]");
   const formError = app.querySelector("[data-booking-form-error]");
   const success = app.querySelector("[data-booking-success]");
@@ -34,6 +35,8 @@
     selectedSlot: null,
     requestNumber: 0,
     submitTimer: 0,
+    submissionId: 0,
+    pending: null,
   };
 
   const visitorZoneLabel = document.querySelector("[data-visitor-time-zone]");
@@ -336,40 +339,85 @@
     loadAvailability();
   });
 
+  // HtmlService may run its reply script below a Google wrapper frame. Only
+  // accept the new browsing context created for THIS submit or its descendants.
+  const isResponseWindow = (source, expected) => {
+    try {
+      for (let frame = source, depth = 0; frame && depth < 8; depth += 1) {
+        if (frame === expected) return true;
+        const parent = frame.parent;
+        if (!parent || parent === frame) return false;
+        frame = parent;
+      }
+    } catch {
+      // A closed or inaccessible browsing context is not a confirmation.
+    }
+    return false;
+  };
+  const isReplyOrigin = (origin) => (
+    origin === "https://script.google.com" ||
+    origin === "https://script.googleusercontent.com" ||
+    /^https:\/\/[a-z0-9-]+(?:-script|\.script)\.googleusercontent\.com$/.test(origin)
+  );
+
   form.addEventListener("submit", (event) => {
-    if (!state.selectedSlot || !endpoint) {
+    if (state.pending) {
+      event.preventDefault();
+      return;
+    }
+    if (!state.selectedSlot || !endpoint || !responseFrame) {
       event.preventDefault();
       formError.textContent = "Choose an available time before confirming the booking.";
       formError.hidden = false;
       return;
     }
 
+    const freshFrame = responseFrame.cloneNode(false);
+    freshFrame.name = `booking-response-${++state.submissionId}`;
+    responseFrame.replaceWith(freshFrame);
+    responseFrame = freshFrame;
+    if (!freshFrame.contentWindow) {
+      event.preventDefault();
+      formError.textContent = "The booking form could not open. Please email me instead.";
+      formError.hidden = false;
+      return;
+    }
+    const attempt = { frame: freshFrame.contentWindow, email: form.elements.email.value };
+    state.pending = attempt;
+    form.target = freshFrame.name;
     form.action = endpoint;
     formError.hidden = true;
     submit.disabled = true;
     submit.textContent = "Confirming…";
     window.clearTimeout(state.submitTimer);
     state.submitTimer = window.setTimeout(() => {
+      if (state.pending !== attempt) return;
+      state.pending = null;
+      state.submitTimer = 0;
       submit.disabled = false;
       submit.textContent = "Confirm booking";
-      formError.textContent = "The booking took too long to confirm. Your time has not been reserved; please try again.";
+      formError.textContent = "I couldn’t confirm whether this time was booked. Check your email for an invitation before trying again.";
       formError.hidden = false;
     }, 20_000);
   });
 
   window.addEventListener("message", (event) => {
-    const trustedOrigin = event.origin === "https://script.google.com"
-      || event.origin.endsWith(".googleusercontent.com");
-    if (!trustedOrigin || event.data?.source !== "andrew-booking") return;
+    const attempt = state.pending;
+    if (!attempt || !isReplyOrigin(event.origin) || !isResponseWindow(event.source, attempt.frame)) return;
+    const reply = event.data;
+    if (!reply || reply.source !== "andrew-booking" || typeof reply.ok !== "boolean") return;
 
+    state.pending = null;
     window.clearTimeout(state.submitTimer);
+    state.submitTimer = 0;
     submit.disabled = false;
     submit.textContent = "Confirm booking";
 
-    if (!event.data.ok) {
-      formError.textContent = event.data.message || "That time could not be booked. Refresh the calendar and try again.";
+    if (!reply.ok) {
+      formError.textContent = typeof reply.message === "string" && reply.message
+        ? reply.message : "That time could not be booked. Refresh the calendar and try again.";
       formError.hidden = false;
-      if (event.data.refresh) loadAvailability();
+      if (reply.refresh === true) loadAvailability();
       return;
     }
 
@@ -377,7 +425,7 @@
     status.hidden = true;
     days.hidden = true;
     details.hidden = true;
-    successCopy.textContent = `A calendar invitation has been sent to ${form.elements.email.value}.`;
+    successCopy.textContent = `A calendar invitation has been sent to ${attempt.email}.`;
     success.hidden = false;
   });
 

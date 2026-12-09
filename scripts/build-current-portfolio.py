@@ -30,7 +30,7 @@ for section in sections:
             # Rewrite only the route prefix, never shared CAD and image URLs.
             original_text = text
             text = re.sub(r'(?<=[\x22\x27])/v2/', "/", text)
-            text = re.sub(r'(?<=href=")https://proccyboi\.github\.io/v2/', "/", text)
+            text = re.sub(r'(?<=href=")https://andrewchung\.engineer/v2/', "/", text)
             if source.suffix == ".html":
                 text = text.replace('<html lang="en">', '<html lang="en" data-portfolio-edition="current">', 1)
                 text = text.replace("<!doctype html>", "<!doctype html>\n<!-- Generated from /v2/ by scripts/build-current-portfolio.py. -->", 1)
