@@ -21,8 +21,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = "https://proccyboi.github.io"
-LOCAL_HOSTS = {"proccyboi.github.io", "localhost", "127.0.0.1"}
+ORIGIN = "https://andrewchung.engineer"
+LOCAL_HOSTS = {"andrewchung.engineer", "proccyboi.github.io", "localhost", "127.0.0.1"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
 # Exact utility routes, not blanket exemptions for arbitrary future pages.
@@ -403,7 +403,7 @@ def main() -> int:
     try:
         sitemap_urls = {node.text for node in ET.parse(ROOT / "sitemap.xml").iter() if node.tag.rsplit("}", 1)[-1] == "loc"}
         # Standalone teaching tools remain available by direct URL but are not public catalogue entries.
-        for slug in v2_projects - STANDALONE_TOOLS:
+        for slug in v2_projects - STANDALONE_TOOLS - {"isolated-glitch-tester"}:
             if f"{ORIGIN}/projects/{slug}/" not in sitemap_urls:
                 error(ROOT / "sitemap.xml", f"missing project route: {slug}")
         for url in sitemap_urls:

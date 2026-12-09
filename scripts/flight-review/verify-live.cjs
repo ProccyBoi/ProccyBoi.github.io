@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const root = path.resolve(__dirname, '../..');
-const origin = 'https://proccyboi.github.io';
+const origin = 'https://andrewchung.engineer';
 const files = [
   'shared/flight-review/index.html',
   'assets/flight-review.js',

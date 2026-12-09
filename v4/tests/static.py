@@ -18,12 +18,12 @@ for p in pages:
  for tag,a in parsed.tags:
   if tag=='svg' and (a.get('aria-hidden')!='true' or a.get('focusable')!='false'):problems.append(f'{rel}: decorative icon semantics')
  if 'Anduril' in raw:problems.append(f'{rel}: reference branding leaked into site')
- base='https://proccyboi.github.io/'+str(rel).replace('index.html','')
+ base='https://andrewchung.engineer/'+str(rel).replace('index.html','')
  for tag,attrs in parsed.tags:
   attr='href' if tag in ['a','link'] else 'src' if tag in ['img','script'] else None
   if not attr or not attrs.get(attr):continue
   u=urlparse(urljoin(base,attrs[attr]))
-  if u.scheme not in ['http','https'] or u.netloc!='proccyboi.github.io':continue
+  if u.scheme not in ['http','https'] or u.netloc!='andrewchung.engineer':continue
   target=ROOT/unquote(u.path.lstrip('/'))
   if target.is_dir():target/= 'index.html'
   if not target.is_file():problems.append(f'{rel}: missing {attrs[attr]}');continue

@@ -21,7 +21,7 @@ function staticChecks() {
     assert.ok(html.includes(`assets/${asset}`), `${asset} must be reused or linked`);
   }
   assert.match(html, /<body class="v2 v2-book">/);
-  assert.match(html, /rel="canonical" href="https:\/\/proccyboi.github.io\/v2\/book\/"/);
+  assert.match(html, /rel="canonical" href="https:\/\/andrewchung\.engineer\/book\/"/);
   assert.match(html, /href="\/v2\/book\/#main"/);
   assert.match(html, /<main id="main"[^>]*tabindex="-1"/);
   assert.match(html, /<noscript>[\s\S]*live calendar needs JavaScript[\s\S]*<\/noscript>/);
@@ -111,11 +111,17 @@ async function mockNetwork(context, base) {
       if (!['GET', 'HEAD'].includes(request.method())) return route.abort();
       return route.continue();
     }
+    // HTML Service can wrap a legitimate reply in a sandbox frame. Fulfil both
+    // levels in memory; the synthetic reply stays on this test page's origin.
+    const wrappedReply = 'https://mock-script.googleusercontent.com/userCodeAppPanel';
+    const replyBody = () => `<!doctype html><script>window.top.postMessage(${JSON.stringify({ source: 'andrew-booking', ...state.response })}, ${JSON.stringify(new URL(base).origin)});<\/script>`;
+    if (url.href === wrappedReply) return route.fulfill({ contentType: 'text/html', body: replyBody() });
     if (url.origin + url.pathname !== endpoint) return route.abort();
     if (request.method() === 'POST') {
       state.submissions.push(Object.fromEntries(new URLSearchParams(request.postData())));
       if (state.holdSubmission) await new Promise(resolve => { state.releaseSubmission = resolve; });
-      return route.fulfill({ contentType: 'text/html', body: `<!doctype html><script>parent.postMessage(${JSON.stringify({ source: 'andrew-booking', ...state.response })}, '*');<\/script>` });
+      return route.fulfill({ contentType: 'text/html', body: state.response.ok
+        ? `<!doctype html><iframe src="${wrappedReply}"></iframe>` : replyBody() });
     }
     assert.equal(url.searchParams.get('action'), 'availability');
     const callback = url.searchParams.get('callback');
@@ -259,6 +265,7 @@ async function browserChecks() {
     assert.equal(state.submissions[0].duration, '30');
     assert.equal(state.submissions[0].format, 'in-person');
     assert.equal(state.submissions[0].return_origin, new URL(base).origin);
+    const firstFrame = await page.locator('[data-booking-response]').getAttribute('name');
     state.releaseSubmission(); state.holdSubmission = false;
     await page.locator('[data-booking-success]').waitFor({ state: 'visible' });
     assert.match(await page.locator('[data-booking-success-copy]').textContent(), /booking-test@example.invalid/);
@@ -272,6 +279,7 @@ async function browserChecks() {
     await page.locator('[data-booking-submit]').click();
     await page.locator('[data-booking-form-error]').waitFor({ state: 'visible' });
     assert.match(await page.locator('[data-booking-form-error]').textContent(), /Mock slot conflict/);
+    assert.notEqual(await page.locator('[data-booking-response]').getAttribute('name'), firstFrame, 'A new submit uses a fresh response context');
     assert.equal(await page.locator('[data-booking-submit]').isEnabled(), true);
     state.response = { ok: true };
     await page.locator('[data-booking-submit]').click();

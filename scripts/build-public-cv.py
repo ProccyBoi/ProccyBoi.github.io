@@ -211,7 +211,7 @@ header = Table(
         Paragraph(
             '<link href="mailto:andrew.noah.chung@gmail.com">andrew.noah.chung@gmail.com</link><br/>'
             '<link href="https://www.linkedin.com/in/22anc/">linkedin.com/in/22anc</link><br/>'
-            '<link href="https://proccyboi.github.io/">proccyboi.github.io</link>',
+            '<link href="https://andrewchung.engineer/">andrewchung.engineer</link>',
             contact_style,
         ),
     ], [Paragraph("Electrical engineering / embedded systems / robotics", role_style), ""]],
@@ -284,10 +284,10 @@ story.append(section("Selected projects"))
 story.append(entry(
     "UNSW Skylabs",
     "Avionics &amp; Payload Team Lead",
-    "Aug. 2025 to present",
+    "May 2026 to present",
     [
         "Design, build and test ESP32- and STM32-based flight telemetry boards with LoRa, GNSS and onboard sensing.",
-        "Lead a 14-person team. Represented UNSW at the AIAA Design/Build/Fly competition in Wichita, Kansas.",
+        "Joined Skylabs in August 2025; now lead a 14-person team. Represented UNSW at AIAA Design/Build/Fly in Wichita.",
     ],
 ))
 story.append(entry(
@@ -305,7 +305,7 @@ story.append(entry(
     "Selected work",
     [
         "Built an STM32 pocket audio player and a 290+ LED live Sydney rail display using TfNSW GTFS real-time data.",
-        "Designed a protected USB 2.0 expansion card for Framework laptops and an ESP32 driving-safety device.",
+        "Built a protected USB 2.0 Framework card and adapted an ESP32 vehicle prototype into Dash, a desk companion.",
     ],
 ))
 
