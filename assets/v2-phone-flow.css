@@ -23,7 +23,7 @@
      includes all three assemblies, as does the larger static composition. */
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage {
     position:relative;inset:auto;margin:.55rem calc(-1 * var(--v2-gutter)) 0;
-    height:clamp(198px,64vw,350px);background:radial-gradient(ellipse 70% 48% at center,#202b36,transparent);
+    height:clamp(198px,64vw,350px);
   }
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage :is(.assembly-poster-dash,.assembly-poster-pi){display:none}
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage .assembly-poster-tram {
@@ -110,7 +110,7 @@
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-copy article:not(:first-child) {
     grid-area:telemetry;padding-top:.55rem;
   }
-  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran] .v3-aircraft-copy .v2-collection-jump {color:#acd1ff}
+  :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran] .v3-aircraft-copy .v2-collection-jump {color:var(--v2-accent)}
 }
 
 @media (max-width:640px) {

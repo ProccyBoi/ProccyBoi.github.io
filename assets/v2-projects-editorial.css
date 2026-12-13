@@ -1,28 +1,24 @@
 /* Projects reads as an editorial index: neutral frames with the original board colours. */
 body.v2.v2-collection-editorial:not(.v3-product){
-  --v2-accent:#9fcfff;
-  --v2-copper:var(--v2-accent);
-  --v2-on-accent:#101820;
-  --collection-paper:#f3f6f8;
-  --collection-dim:#b1bbc5;
-  --collection-surface:#1a2027;
+  --collection-paper:#efede4;
+  --collection-dim:#b6b3a8;
+  --collection-surface:#22231f;
   --collection-radius:5px;
 }
-.v2-collection-editorial .v2-projects-aircraft{--v2-bg:#0d1014}
 .v2-collection-editorial .v2-projects-aircraft :is(.v3-link,.v3-aircraft-skip,.v3-story-skip,.v3-story-nav a){border:0;text-decoration:none}
 .v2-collection-editorial .v2-projects-aircraft :is(.v3-link,.v3-aircraft-skip,.v3-story-skip,.v3-story-nav a):hover{text-decoration:underline;text-underline-offset:.24em}
-.v2-collection-editorial .v2-projects-aircraft .v2-collection-jump{padding:.58rem .88rem;background:#0b111bd9;border-radius:4px;min-height:44px}
-.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-skip{background:#0b111bd9;border-radius:4px;padding-inline:.82rem}
+.v2-collection-editorial .v2-projects-aircraft .v2-collection-jump{padding:.58rem .88rem;background:#141412d9;border-radius:4px;min-height:44px}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-skip{background:#141412d9;border-radius:4px;padding-inline:.82rem}
 .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy h2{max-width:13ch;font-size:clamp(2.2rem,5.5vw,4.7rem);line-height:1.04;letter-spacing:-.045em}
 .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy article:not(:first-child) .v3-link{margin-top:.45rem;min-height:44px}
 .v2-collection-editorial .v2-projects-aircraft:not(.is-story) .v3-aircraft-foot{display:none}
 .v2-collection-editorial .v2-projects-aircraft.is-story .v3-aircraft-foot{bottom:22px}
 .v2-collection-editorial .v2-projects-aircraft.is-story:has([data-aircraft-chapter="0"].is-current) .v3-story-skip{display:none}
-.v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav{gap:.15rem;background:#0b111bcd;padding-inline:.25rem;border-radius:4px;width:max-content}
+.v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav{gap:.15rem;background:#141412cd;padding-inline:.25rem;border-radius:4px;width:max-content}
 .v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav a{font-size:.82rem;color:#eeeee5;padding:.66rem .75rem;border-radius:4px;min-height:44px}
 .v2-collection-editorial .v2-projects-aircraft.is-story .v3-story-nav a[aria-current]{background:#e9ebe526;color:#fff}
 .v2-collection-editorial .v2-projects-aircraft.is-story .v3-aircraft-progress{height:2px;width:68px;left:50%;right:auto;bottom:12px;transform:translateX(-50%);background:#f3f1e740;border-radius:99px;overflow:hidden}
-.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-progress span{background:#9fcfff}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-progress span{background:var(--v2-accent)}
 .v2-collection-editorial .v2-collection-controls{border:0;background:var(--v2-bg)}
 .v2-collection-editorial .v2-collection-controls > .shell{gap:1rem 1.5rem;padding-block:1rem}
 .v2-collection-editorial .v2-collection-categories{gap:.16rem;align-items:center;flex-wrap:wrap;overflow:visible}
@@ -71,7 +67,7 @@ body.v2.v2-collection-editorial:not(.v3-product){
 .v2-collection-editorial .project-list-row{display:block;border:0;padding:1rem 1.15rem;border-radius:var(--collection-radius);background:var(--collection-surface)}
 .v2-collection-editorial .project-list-row h3{font-size:clamp(1.1rem,1.85vw,1.42rem);font-weight:500;line-height:1.2;letter-spacing:-.025em;margin-bottom:.27rem}
 .v2-collection-editorial .project-list-row p{font-size:.91rem;line-height:1.45;color:var(--collection-dim)}
-.v2-collection-editorial .project-list-row:is(:hover,:focus-visible){background:#232d38}
+.v2-collection-editorial .project-list-row:is(:hover,:focus-visible){background:var(--v2-raised)}
 .v2-collection-editorial :is(a,button,input):focus-visible{outline-color:var(--v2-accent)}
 @media(max-width:900px){
   .v2-collection-editorial .project-catalog,.v2-collection-editorial .project-list.v2-related-tool{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -118,19 +114,19 @@ body.v2.v2-collection-editorial:not(.v3-product){
   line-height:1.4;letter-spacing:-.018em;color:#fff
 }
 .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy .v2-flight-detail{
-  margin-top:1rem;line-height:1.55;font-size:clamp(1rem,1.3vw,1.18rem);max-width:33ch;color:#ebeff5
+  margin-top:1rem;line-height:1.55;font-size:clamp(1rem,1.3vw,1.18rem);max-width:33ch;color:var(--v2-ink)
 }
 .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy article:first-child .v2-collection-jump{
-  font-size:.94rem;min-height:44px;padding:.65rem 1.05rem;background:#f3f6f8;color:#101820
+  font-size:.94rem;min-height:44px;padding:.65rem 1.05rem;background:var(--v2-ink);color:var(--v2-on-accent)
 }
 .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy .v2-collection-jump:hover{background:var(--v2-accent);text-decoration:none}
 .v2-collection-editorial .v2-projects-aircraft.is-story .v3-aircraft-foot{justify-content:space-between}
 .v2-collection-editorial .v2-projects-aircraft:not(.is-story) .v3-aircraft-copy article:not(:first-child) {border:0}
-.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy article:not(:first-child) .v3-link {color:#c4e2ff}
+.v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy article:not(:first-child) .v3-link {color:var(--v2-accent)}
 .v2-collection-editorial .catalog-card-copy .v2-preview-credit{white-space:normal}
 .v2-collection-editorial :is(.v2-featured-card,.v2-robotics-card) .catalog-card-copy p{font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.55}
 .v2-collection-editorial .v2-collection-categories a[aria-current]{color:var(--v2-accent)}
-.v2-collection-editorial .v2-project-search input::placeholder{color:#b1bbc5}
+.v2-collection-editorial .v2-project-search input::placeholder{color:var(--collection-dim)}
 .v2-collection-editorial #collection {scroll-margin-top:var(--header-height)}
 @media(max-width:640px){
   :root:not(.v2-3d-requested) .v2-collection-editorial .v2-projects-aircraft .v3-aircraft-copy article:first-child .v2-collection-jump{background:transparent;padding:0;color:var(--v2-accent)}

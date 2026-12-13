@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andrew Chung — Electrical &amp; Embedded Systems Engineering</title>
   <meta name="description" content="Electrical engineering and embedded systems by Andrew Chung in Sydney. Explore flight telemetry, live rail displays, power-supply testing and pocket audio.">
-  <meta name="theme-color" content="#0d1014">
+  <meta name="theme-color" content="#141412">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Andrew Chung — Electrical &amp; Embedded Systems Engineering">
   <meta property="og:description" content="Explore Andrew Chung’s circuit boards, embedded firmware and flight telemetry systems.">
@@ -25,10 +25,9 @@
 /* Source: assets/v2.css */
 @font-face{font-family:Archivo;src:url('/assets/fonts/archivo-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'IBM Plex Mono';src:url('/assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
-:root{color-scheme:dark;--v2-bg:#0d1014;--v2-panel:#171c22;--v2-raised:#222a32;--v2-on-accent:#171610;--v2-ink:#f3f6f8;--v2-muted:#b1bbc5;--v2-line:#333c46;--v2-accent:#9fcfff;--v2-copper:var(--v2-accent);--v2-font:Archivo,Arial,sans-serif;--v2-mono:'IBM Plex Mono',monospace;--v2-gutter:clamp(22px,4.2vw,80px)}
+:root{color-scheme:dark;--v2-bg:#141412;--v2-panel:#1c1d19;--v2-raised:#292a25;--v2-on-accent:#201e19;--v2-ink:#ecebe3;--v2-muted:#aaa99f;--v2-line:#393a34;--v2-accent:#d7d0bf;--v2-copper:var(--v2-accent);--v2-font:Archivo,Arial,sans-serif;--v2-mono:'IBM Plex Mono',monospace;--v2-gutter:clamp(22px,4.2vw,80px)}
 /* The boards retain their own material colours. */
-body.v2:not(.v3-product){--v2-accent:#9fcfff;--v2-copper:#9fcfff;--v2-on-accent:#101820}
-body.v2:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#9fcfff22}
+body.v2:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#d7d0bf2b}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-family:var(--v2-font);font-weight:400;-webkit-font-smoothing:antialiased}
 .v2 *{box-sizing:border-box}.v2 h1,.v2 h2,.v2 h3,.v2 p{margin:0}.v2 img{display:block;max-width:100%;height:auto}.v2 a{color:inherit;text-decoration:none}.v2 button,.v2 input{font:inherit}.v2 button{color:inherit}.v2 [hidden]{display:none!important}.v2 ::selection{background:var(--v2-accent);color:var(--v2-bg)}
@@ -53,7 +52,7 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 @media(max-width:380px){.v2-section-heading{align-items:start;flex-direction:column;gap:20px}}
 
 .v2-nav[data-indicator]::after{content:"";position:absolute;bottom:4px;left:0;width:1px;height:1px;background:var(--v2-accent);transform:translateX(var(--nav-x,0px)) scaleX(var(--nav-width,0));transform-origin:left;opacity:var(--nav-opacity,0);transition:transform .28s cubic-bezier(.22,.68,0,1),opacity .18s;pointer-events:none}
-.v2 a,.v2 button{touch-action:manipulation;-webkit-tap-highlight-color:#9fcfff22}.v2 h1,.v2 h2,.v2 h3{text-wrap:balance}.v2-button:active{transform:translateY(1px)}
+.v2 a,.v2 button{touch-action:manipulation;-webkit-tap-highlight-color:#d7d0bf2b}.v2 h1,.v2 h2,.v2 h3{text-wrap:balance}.v2-button:active{transform:translateY(1px)}
 @media(max-width:540px){.v2-nav[data-indicator]::after{display:none}}
 
 /* Small navigation targets retain the existing v2 spacing and treatment. */
@@ -607,11 +606,8 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
 }
 /* Source: assets/v2-home-controls.css */
 /* The header and scene destinations are available on the very first frame. */
-.v2-home .v2-assembly-stage {
-  background:radial-gradient(ellipse 78% 44% at 52% 63%, #202b36 0%, transparent 96%);
-}
 .v2-home .v2-assembly-intro h1 {font-weight:480;letter-spacing:-.055em}
-.v2-home .v2-assembly-summary>p {font-size:clamp(1.05rem,1.45vw,1.42rem);line-height:1.48;letter-spacing:-.016em;text-wrap:pretty;color:#c4cdd5}
+.v2-home .v2-assembly-summary>p {font-size:clamp(1.05rem,1.45vw,1.42rem);line-height:1.48;letter-spacing:-.016em;text-wrap:pretty;color:#c9c8bf}
 .v2-home .v2-assembly-actions:not(:has(a:not(.v2-phone-flow-only))) {margin:0}
 .v2-home .v2-assembly-progress {background:none}
 .v2-home .v2-assembly-progress span {opacity:.52}
@@ -689,12 +685,12 @@ body.v2{margin:0;min-width:0;background:var(--v2-bg);color:var(--v2-ink);font-fa
   <script src="/assets/v2-scene-prep.js?v=neutral-loader-2" defer></script>
   <script src="/assets/v2-selected-work.js?v=folio-261213" defer></script>
   <script src="/assets/v2-scroll-smoothing.js?v=20261011" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=charcoal-261213">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <script>if (new URLSearchParams(location.search).get("view") === "3d") document.documentElement.classList.add("v2-3d-requested"); if (navigator.connection?.saveData) document.documentElement.classList.add("v2-3d-save-data");</script>
   <style>.v2 .v2-phone-flow-only{display:none}</style>
-  <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=folio-261213" media="(max-width: 640px)">
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
+  <link rel="stylesheet" href="/assets/v2-phone-flow.css?v=charcoal-261213" media="(max-width: 640px)">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=charcoal-261213">
 </head>
 <body class="v2 v2-home">
   <a class="v2-skip" href="#main">Skip to content</a>

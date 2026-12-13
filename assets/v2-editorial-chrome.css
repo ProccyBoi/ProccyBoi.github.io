@@ -1,8 +1,5 @@
 /* Shared navigation, case studies and reading surfaces. */
 body.v2:not(.v3):not(.v4):not(.v5):not(.v3-product) {
-  --v2-accent:#9fcfff;
-  --v2-copper:var(--v2-accent);
-  --v2-on-accent:#101820;
   --v2-editorial-radius:5px;
   --content:95rem;
   --gutter:var(--v2-gutter);
@@ -36,13 +33,12 @@ body.v2:not(.v3):not(.v4):not(.v5):not(.v3-product) {
   .v2 .v2-footer>.v2-shell>div{gap:0 .9rem}
   .v2-home .v2-about-preview,.v2-home .v2-contact .v2-shell{grid-template-columns:1fr;gap:1rem}
 }
-html[data-v2-way]:has(>body.v2:not(.v3)){--way-blue:#9fcfff}
 .v2 .v2-reading-progress{opacity:.45}
 .v2 :is(.v2-nav,.v2-waybar,.v2-way-sheet) :is(a,button)[aria-current]{color:var(--v2-accent)}
 .v2 :is(.v2-footer,.v2-nav,.project-hero-actions,.v2-evidence-links,.v2-continue) a [aria-hidden=true]{display:none}
 .v2-case :is(.project-hero-media,.project-gallery :is(picture,img)){border-radius:var(--v2-editorial-radius)}
 .v2-case .project-summary{border-block:0}
-.v2-case .project-hero-copy>div>p:not(.eyebrow){border:0;padding-top:0;line-height:1.55;text-wrap:pretty;color:#c7d0d8}
+.v2-case .project-hero-copy>div>p:not(.eyebrow){border:0;padding-top:0;line-height:1.55;text-wrap:pretty;color:#cfcec6}
 .v2-case .project-hero-copy .project-hero-actions{flex-direction:row;flex-wrap:wrap;gap:.35rem 1.35rem;max-width:none;align-items:center}
 .v2-case .project-hero-copy .project-hero-actions a{
   justify-content:center;min-height:44px;padding:.65rem 0;
@@ -62,7 +58,7 @@ html[data-v2-way]:has(>body.v2:not(.v3)){--way-blue:#9fcfff}
 .v2-case .v2-case-nav a:hover,.v2-case .v2-evidence-links a:hover{color:var(--v2-accent)}
 .v2-case .project-hero:not(.kiku-story) .project-hero-media{border-radius:var(--v2-editorial-radius);background:var(--v2-panel)}
 .v2-case .project-hero:not(.kiku-story) .project-hero-media.v2-cad-media{
-  background:radial-gradient(ellipse at 50% 43%,#222c36, #151b22 86%)
+  background:radial-gradient(ellipse at 50% 43%,var(--v2-raised), var(--v2-panel) 86%)
 }
 .v2-case .project-hero:not(.kiku-story) .project-hero-media .v2-media-label{
   position:absolute;inset:auto auto 0 0;padding:.5rem .75rem;max-width:100%;

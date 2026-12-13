@@ -1,9 +1,6 @@
 /* The header and scene destinations are available on the very first frame. */
-.v2-home .v2-assembly-stage {
-  background:radial-gradient(ellipse 78% 44% at 52% 63%, #202b36 0%, transparent 96%);
-}
 .v2-home .v2-assembly-intro h1 {font-weight:480;letter-spacing:-.055em}
-.v2-home .v2-assembly-summary>p {font-size:clamp(1.05rem,1.45vw,1.42rem);line-height:1.48;letter-spacing:-.016em;text-wrap:pretty;color:#c4cdd5}
+.v2-home .v2-assembly-summary>p {font-size:clamp(1.05rem,1.45vw,1.42rem);line-height:1.48;letter-spacing:-.016em;text-wrap:pretty;color:#c9c8bf}
 .v2-home .v2-assembly-actions:not(:has(a:not(.v2-phone-flow-only))) {margin:0}
 .v2-home .v2-assembly-progress {background:none}
 .v2-home .v2-assembly-progress span {opacity:.52}
