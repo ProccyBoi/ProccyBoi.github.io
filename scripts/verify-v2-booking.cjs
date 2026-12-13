@@ -208,7 +208,7 @@ async function browserChecks() {
     assert.match(await page.locator('[data-visitor-time-zone]').textContent(), /Sydney time/);
     assert.equal(await page.locator('.v2-nav a[aria-current="page"]').getAttribute('href'), '/v2/book/');
     assert.equal(await page.locator('[data-week-previous]').isDisabled(), true);
-    assert.equal(await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(20, 20, 18)');
+    assert.equal(await page.locator('body').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(13, 16, 20)');
 
     // Native radio keyboard operation, each duration, format and selection.
     for (const duration of [15, 30, 45, 60]) {

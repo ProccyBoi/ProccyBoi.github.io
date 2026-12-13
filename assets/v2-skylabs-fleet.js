@@ -132,7 +132,10 @@
  }
  function draw(value){
   if(!ready)return;progress=clamp(value);const T=THREE,w=stage.clientWidth,h=stage.clientHeight,aspect=w/h,portrait=clamp((1.68-aspect)/.82);
-  const dpr=Math.min(devicePixelRatio,1.5);if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr);if(canvas.width!==Math.round(w*renderer.getPixelRatio())||canvas.height!==Math.round(h*renderer.getPixelRatio()))renderer.setSize(w,h,false);
+  // Match WebGLRenderer's integer drawing buffer at fractional desktop zoom.
+  const dpr=Math.min(devicePixelRatio,1.5);
+  if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr);
+  if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr))renderer.setSize(w,h,false);
   const focus=flyPair(progress,portrait),motion=flightMotion(progress);
   const returnWide=beat(progress,.701,.789)*(1-motion.recovering);
   const peel=beat(progress,.355,.555),inspect=beat(progress,.525,.61);
@@ -156,21 +159,29 @@
   // Measured named wing spar, no invented cross-member or external extension.
   // The ellipse clears its actual 3 x 22 mm section. Terminal point is the
   // measured 1.5 mm-radius FRONT notch, rigidly tracked on the isolated body.
-  const points=[],sx=.32031582,sy=.008291693;
-  for(let i=0;i<=48;i++){const angle=Math.PI+i/48*Math.PI*2;points.push(new T.Vector3(sx+Math.cos(angle)*.004,sy+Math.sin(angle)*.014,.0555));}
-  points.push(new T.Vector3(.35,.031,.035),new T.Vector3(.37,.030,0));
-  const attach=sensor.localToWorld(sensor.userData.tetherLocal.clone());plane.worldToLocal(attach);
   const tip=plane.worldToLocal(sensor.localToWorld(sensor.userData.forwardTipLocal.clone()));
   const distanceM=tip.distanceTo(towExit);
-  // The exposed tow always begins at the same belly plane. The notch remains
-  // the actual tether attachment; a separate nose point is used for the rule.
-  const outside=attach.y<towExit.y;
-  if(outside)points.push(towExit.clone());
-  const guide=points[points.length-1],mid=guide.clone().lerp(attach,.5);
-  const slack=outside?.003+.030*trail:.018*(1-vertical);
-  mid.y-=slack;
-  points.push(...new T.QuadraticBezierCurve3(guide,mid,attach).getPoints(32).slice(1));
-  line.geometry.dispose();line.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(points,false,'centripetal'),160,.00065+.0023*trail,6,false);line.userData.anchor=points[0].toArray();line.userData.attachment=attach.toArray();line.userData.slack=slack;line.visible=peel>.8;
+  // The line lives in aircraft coordinates. Camera and aircraft travel alone
+  // do not change the curve. Keep its buffers while the carriage holds still.
+  line.visible=peel>.8;
+  const last=line.userData;
+  if(line.visible&&(last.lower!==lower||last.vertical!==vertical||last.trail!==trail)){
+   const points=[],sx=.32031582,sy=.008291693;
+   for(let i=0;i<=48;i++){const angle=Math.PI+i/48*Math.PI*2;points.push(new T.Vector3(sx+Math.cos(angle)*.004,sy+Math.sin(angle)*.014,.0555));}
+   points.push(new T.Vector3(.35,.031,.035),new T.Vector3(.37,.030,0));
+   const attach=sensor.localToWorld(sensor.userData.tetherLocal.clone());plane.worldToLocal(attach);
+   // The exposed tow always begins at the same belly plane. The notch remains
+   // the actual tether attachment; a separate nose point is used for the rule.
+   const outside=attach.y<towExit.y;
+   if(outside)points.push(towExit.clone());
+   const guide=points[points.length-1],mid=guide.clone().lerp(attach,.5);
+   const slack=outside?.003+.030*trail:.018*(1-vertical);
+   mid.y-=slack;
+   points.push(...new T.QuadraticBezierCurve3(guide,mid,attach).getPoints(32).slice(1));
+   line.geometry.dispose();
+   line.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(points,false,'centripetal'),160,.00065+.0023*trail,6,false);
+   Object.assign(last,{lower,vertical,trail,anchor:points[0].toArray(),attachment:attach.toArray(),slack});
+  }
   renderer.render(scene,camera);
   // Track scene layout becomes ready before its first render; retain the
   // poster until the canvas actually has a submitted frame.

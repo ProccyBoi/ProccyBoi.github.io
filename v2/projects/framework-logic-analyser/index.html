@@ -2,25 +2,25 @@
 <html lang="en"><head><meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1"><base href="/">
-  <title>Framework Logic Analyser | Andrew Chung</title><meta name="description" content="An STM32 logic analyser with logic, serial-bus and passive CAN capture in a Framework expansion card."><meta name="theme-color" content="#141412">
+  <title>Framework Logic Analyser | Andrew Chung</title><meta name="description" content="A four-channel STM32G474 logic analyser design for a Framework laptop. Explore the PCB, prototype firmware, passive CAN monitoring and Python host tests."><meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website"><meta property="og:title" content="Framework Logic Analyser | Andrew Chung"><meta property="og:description" content="An STM32 logic analyser with logic, serial-bus and passive CAN capture in a Framework expansion card.">
   <meta property="og:url" content="https://andrewchung.engineer/projects/framework-logic-analyser/"><meta property="og:image" content="https://andrewchung.engineer/assets/images/v2/hardware/framework-logic-analyser.webp?v=mechanics-20261003">
   <link rel="canonical" href="https://andrewchung.engineer/projects/framework-logic-analyser/"><link rel="icon" href="/assets/portfolio-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/project-integrated.css">
   <link rel="preload" as="image" href="/assets/images/v2/hardware/framework-logic-analyser.webp?v=mechanics-20261003" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 
 </head><body class="v2 v2-case project-page v2-hardware-page"><a class="skip-link" href="/v2/projects/framework-logic-analyser/#main">Skip to content</a><header class="v2-header"><div class="v2-nav-shell">
       <a class="v2-brand" href="/v2/">Andrew Chung</a>
@@ -33,9 +33,20 @@
     </div></header><nav class="v2-case-nav" aria-label="Case study sections" data-v2-case-section-nav><div class="shell"><a class="v2-case-back" href="/v2/projects/#collection" aria-label="All work">← <span>All work</span></a><span class="v2-case-nav-title">Framework Logic Analyser</span><div class="v2-case-nav-links"><a href="/v2/projects/framework-logic-analyser/#overview" data-v2-section>Overview</a><a href="/v2/projects/framework-logic-analyser/#engineering" data-v2-section data-v2-only>Engineering</a><a href="/v2/projects/framework-logic-analyser/#explore" data-v2-section>Interactive</a><a href="/v2/projects/framework-logic-analyser/#details" data-v2-section>Details</a></div></div><span class="v2-reading-progress" data-v2-progress aria-hidden="true"></span></nav>
 <main id="main">
   <section class="project-hero" id="overview" aria-labelledby="project-title">
-    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Framework Logic Analyser</h1><p>An STM32 logic analyser with logic, serial-bus and passive CAN capture in a Framework expansion card.</p></div><div class="project-hero-actions"><a href="/v2/projects/framework-logic-analyser/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/framework-logic-analyser/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/framework-logic-analyser.webp?v=mechanics-20261003" width="1600" height="1200" alt="Framework Logic Analyser" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
-    <div class="v2-case-specs shell"><dl class="project-meta"><div><dt>Controller</dt><dd>STM32G474CEU6</dd></div><div><dt>Board</dt><dd>26 × 30 mm · 4 layers</dd></div><div><dt>Logic capture</dt><dd>4 channels</dd></div><div><dt>Capture limit</dt><dd>10 MS/s · 32,768 samples</dd></div></dl></div></section>
-<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Bring logic and serial-bus capture into a 26 × 30 mm expansion card while keeping passive monitoring from driving the bus under observation.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>Timer-triggered DMA samples the GPIO inputs. Native USB CDC carries commands and captured bytes to a Python tool that exports VCD or CSV.</p><p>The firmware boots with the muxes disconnected, CAN in standby and the multiprotocol transceiver shut down. Route changes disable the drivers before reconnecting inputs.</p><p>Raw GPIO routes are limited to 3.3 V logic. RS-232 is excluded from passive capture because that transceiver mode also enables its transmitter.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>Published host-side tests exercise binary framing, VCD/CSV export and command validation using simulated serial data. The hardware document maps firmware pins and safe states to the routed PCB.</p></div><div class="v2-evidence-note"><h3>Outcome</h3><p>The prototype firmware implements immediate capture with configured limits of 10 MS/s and 32,768 samples, plus passive Classical CAN monitoring. Hardware trigger and pre-trigger capture remain unimplemented.</p></div></div><nav class="v2-evidence-links" aria-label="Project evidence"><a href="https://github.com/ProccyBoi/framework-logic-analyser-firmware">Firmware and host tooling <span aria-hidden="true">↗</span></a><a href="https://github.com/ProccyBoi/framework-logic-analyser-firmware/blob/main/docs/HARDWARE.md">Hardware map and electrical limits <span aria-hidden="true">↗</span></a><a href="https://github.com/ProccyBoi/framework-logic-analyser-firmware/blob/main/tests/test_host.py">Host-side tests <span aria-hidden="true">↗</span></a></nav></section>
+    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Framework Logic Analyser</h1><p>I designed an STM32 card and wrote prototype firmware to capture logic signals and monitor serial buses from a Framework laptop.</p></div><div class="project-hero-actions"><a href="/v2/projects/framework-logic-analyser/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/framework-logic-analyser/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/framework-logic-analyser.webp?v=mechanics-20261003" width="1600" height="1200" alt="Framework Logic Analyser" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
+    <div class="v2-case-specs shell"><dl class="project-meta"><div><dt>Controller</dt><dd>STM32G474CEU6</dd></div><div><dt>Board</dt><dd>26 × 30 mm · 4 layers</dd></div><div><dt>Logic capture</dt><dd>4 channels</dd></div><div><dt>Firmware limits</dt><dd>10 MS/s · 32,768 samples</dd></div></dl></div></section>
+    <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Listening without driving the bus</h2>
+      <div class="v2-evidence-grid">
+        <div class="v2-evidence-note"><h3>Safe switching</h3>
+          <p>At boot the firmware disconnects the multiplexers, puts CAN in standby and shuts down the multiprotocol transceiver. It disables the drivers before changing routes. I excluded RS-232 from passive capture because that mode also enables the transmitter.</p>
+        </div>
+        <div class="v2-evidence-note"><h3>From pins to files</h3>
+          <p>Timer-triggered DMA samples the GPIO inputs. I used native USB CDC for commands and captured bytes, then wrote a Python tool to export VCD and CSV. Host tests use simulated serial data to check framing, exports and command validation.</p>
+        </div>
+      </div>
+      <nav class="v2-evidence-links" aria-label="Project evidence"><a href="https://github.com/ProccyBoi/framework-logic-analyser-firmware">Firmware and host tooling</a><a href="https://github.com/ProccyBoi/framework-logic-analyser-firmware/blob/main/docs/HARDWARE.md">Hardware map and electrical limits</a><a href="https://github.com/ProccyBoi/framework-logic-analyser-firmware/blob/main/tests/test_host.py">Host-side tests</a></nav>
+    </section>
   <section class="project-interactive v2-hardware-section" id="explore" aria-labelledby="explore-title"><div class="project-interactive-inner">
       <header class="project-interactive-header"><div><h2 id="explore-title">Framework Logic Analyser assembly</h2></div></header>
       <figure data-hardware="/assets/models/hardware/framework-logic-analyser/assembly.json" data-hardware-title="Framework Logic Analyser assembly">
@@ -45,7 +56,7 @@
       <p data-hardware-status role="status" aria-live="polite"></p>
     </figure>
 
-    </div></section><div class="project-body shell" id="details"><section class="project-summary"><h2>Capture interfaces</h2><div class="project-prose"><p>The card brings logic and serial-bus capture into a Framework expansion bay. Its STM32G474 supports four-channel logic and SPI capture, two-channel UART and I²C capture, and passive monitoring of CAN, RS-485 and RS-422.</p><p>The firmware documents a maximum capture rate of 10 MS/s and a buffer of 32,768 samples. Those limits describe the acquisition modes; they do not imply that every protocol runs at the maximum rate.</p></div></section><section class="project-summary"><h2>Signal routing</h2><div class="project-prose"><p>Two MAX14778 multiplexers route the inputs. A TCAN3413 handles the CAN interface, while a THVD4411 provides the multiprotocol transceiver. A seven-pin connector brings the signals and power to the edge of the card.</p><p>The four-layer PCB measures 26 × 30 mm.</p></div></section></div>
+    </div></section><div class="project-body shell" id="details"><section class="project-summary"><h2>Capture interfaces</h2><div class="project-prose"><p>The STM32G474 supports four-channel logic and SPI capture, two-channel UART and I²C capture, and passive monitoring of Classical CAN, RS-485 and RS-422. Raw GPIO inputs are limited to 3.3 V logic.</p><p>Capture starts immediately. The prototype does not support hardware triggering or pre-trigger capture. The configured limits are 10 MS/s and 32,768 samples. The host tests do not measure sustained rates on hardware or establish that every protocol can reach that speed.</p></div></section><section class="project-summary"><h2>Signal routing</h2><div class="project-prose"><p>Two MAX14778 multiplexers route the inputs. A TCAN3413 handles the CAN interface, while a THVD4411 provides the multiprotocol transceiver. A seven-pin connector brings the signals and power to the edge of the card.</p><p>The four-layer PCB measures 26 × 30 mm.</p></div></section></div>
 <nav class="v2-continue shell" aria-label="More project stories"><p class="eyebrow">More projects</p><div>
       <a href="/v2/projects/metroboard/"><span>← Previous project</span><strong>Metroboard</strong></a>
       <a href="/v2/projects/tamagotchi-sd-card/"><span>Next project →</span><strong>Tamagotchi SD Card</strong></a>

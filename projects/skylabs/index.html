@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Skylabs | Andrew Chung</title>
-  <meta name="description" content="UNSW Skylabs live LoRa telemetry, flight-data, avionics and ground-station hardware developed by Andrew Chung.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="Explore UNSW Skylabs’ Design/Build/Fly aircraft and the telemetry system Andrew Chung built, from the STM32 flight logger to the ground station and 3D replay.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Skylabs | Andrew Chung">
   <meta property="og:description" content="Live LoRa telemetry and flight-data systems across aircraft and ground hardware.">
@@ -24,19 +24,19 @@
   <script src="assets/site.js" defer></script>
 
 <link rel="preload" as="image" href="/assets/images/v2/hardware/skylabs-telemetry.webp" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-skylabs-fleet.css?v=auto-cad-1">
-<script src="/assets/v2-skylabs-fleet.js?v=auto-cad-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-skylabs-fleet.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <link rel="stylesheet" href="/assets/v2-skylabs-workbench.css?v=1">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
@@ -63,7 +63,7 @@
 
 
             <h1 id="skylabs-title">Skylabs</h1>
-            <p>Avionics for recording flights, tracking the aircraft from the ground and replaying the data after landing.</p>
+            <p>I built the flight logger, LoRa ground station and replay tools for UNSW’s Design/Build/Fly aircraft.</p>
           </div><div class="project-hero-actions"><a href="/projects/skylabs/#explore">Explore flight hardware <span aria-hidden="true">↗</span></a><a href="/projects/skylabs/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/skylabs-telemetry.webp" width="1600" height="1200" alt="Skylabs aircraft telemetry circuit board" fetchpriority="high"></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Team</dt><dd>UNSW Skylabs</dd></div>
@@ -108,21 +108,21 @@
 
     <div class="project-body shell" id="details">
       <section class="project-summary" aria-labelledby="skylabs-overview">
-        <h2 id="skylabs-overview">My work</h2>
+        <h2 id="skylabs-overview">My role at Skylabs</h2>
         <div class="project-prose">
-          <p>I joined UNSW Skylabs in August 2025 and became Avionics &amp; Payload Team Lead in May 2026. I represented UNSW at AIAA Design/Build/Fly 2026 in Wichita.</p>
-          <p>I built the STM32 flight logger, the ESP32 LoRa ground station and the flight replay tools.</p>
-          <div class="hero-actions">
+          <p>I joined UNSW Skylabs in August 2025 and represented UNSW at the 2026 AIAA Design/Build/Fly competition in Wichita. In May 2026 I became Avionics &amp; Payload Team Lead. I now lead a team of 14.</p>
+          <p>I designed and tested the electronics on both sides of the radio link. The STM32 records flight data onboard while the ESP32 ground station keeps an independent copy of the packets it receives.</p>
+        <div class="hero-actions">
             <a class="skylabs-review-link" href="/shared/flight-review/">Open Flight Review</a>
           </div>
         </div>
       </section>
 
       <section class="project-summary" id="system" aria-labelledby="skylabs-system">
-        <h2 id="skylabs-system">Logging and flight replay</h2>
+        <h2 id="skylabs-system">From the flight log to replay</h2>
         <div class="project-prose">
-          <p>The aircraft binary log is the high-rate record, with a 40 Hz target. A smaller telemetry packet crosses the 915 MHz link at up to 10 Hz, where the ground station records it again and forwards a live stream over USB or its own Wi-Fi dashboard.</p>
-          <p>After landing, the replay tool puts the 3D route, attitude, artificial horizon, altitude, speed and GPS readings on one timeline. That makes it easier to trace faults from the replay back to the hardware.</p>
+          <p>I set a 40 Hz target for the aircraft’s binary log. A smaller packet crosses the 915 MHz radio link at up to 10 Hz. The ground station shares that live stream by USB or through its Wi-Fi dashboard.</p>
+          <p>My replay tool aligns the 3D route, attitude, artificial horizon, altitude, speed and GPS readings on one timeline. In one test flight the logger averaged 20.27 Hz. The <a href="/projects/skylabs/boards/telemetry/#engineering">flight analysis</a> explains what I changed afterwards.</p>
         </div>
       </section>
 

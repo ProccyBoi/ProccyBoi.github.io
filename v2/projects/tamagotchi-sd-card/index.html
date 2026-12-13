@@ -2,25 +2,25 @@
 <html lang="en"><head><meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1"><base href="/">
-  <title>Tamagotchi SD Card | Andrew Chung</title><meta name="description" content="An STM32F072 board combining a full-size SD-card socket, USB-C and a seven-pin interface."><meta name="theme-color" content="#141412">
+  <title>Tamagotchi SD Card | Andrew Chung</title><meta name="description" content="Explore the Tamagotchi SD card interface in 3D. The two-layer PCB combines an STM32F072, a full-size SD socket, USB-C and a seven-pin header."><meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website"><meta property="og:title" content="Tamagotchi SD Card | Andrew Chung"><meta property="og:description" content="An STM32F072 board combining a full-size SD-card socket, USB-C and a seven-pin interface.">
   <meta property="og:url" content="https://andrewchung.engineer/projects/tamagotchi-sd-card/"><meta property="og:image" content="https://andrewchung.engineer/assets/images/v2/hardware/tamagotchi-sd-card.webp">
   <link rel="canonical" href="https://andrewchung.engineer/projects/tamagotchi-sd-card/"><link rel="icon" href="/assets/portfolio-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/project-integrated.css">
   <link rel="preload" as="image" href="/assets/images/v2/hardware/tamagotchi-sd-card.webp" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 
 </head><body class="v2 v2-case project-page v2-hardware-page"><a class="skip-link" href="/v2/projects/tamagotchi-sd-card/#main">Skip to content</a><header class="v2-header"><div class="v2-nav-shell">
       <a class="v2-brand" href="/v2/">Andrew Chung</a>
@@ -33,7 +33,7 @@
     </div></header><nav class="v2-case-nav" aria-label="Case study sections" data-v2-case-section-nav><div class="shell"><a class="v2-case-back" href="/v2/projects/#collection" aria-label="All work">← <span>All work</span></a><span class="v2-case-nav-title">Tamagotchi SD Card</span><div class="v2-case-nav-links"><a href="/v2/projects/tamagotchi-sd-card/#overview" data-v2-section>Overview</a><a href="/v2/projects/tamagotchi-sd-card/#explore" data-v2-section>Interactive</a><a href="/v2/projects/tamagotchi-sd-card/#details" data-v2-section>Details</a></div></div><span class="v2-reading-progress" data-v2-progress aria-hidden="true"></span></nav>
 <main id="main">
   <section class="project-hero" id="overview" aria-labelledby="project-title">
-    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Tamagotchi SD Card</h1><p>An STM32F072 board combining a full-size SD-card socket, USB-C and a seven-pin interface.</p></div><div class="project-hero-actions"><a href="/v2/projects/tamagotchi-sd-card/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/tamagotchi-sd-card/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/tamagotchi-sd-card.webp" width="1600" height="1200" alt="Tamagotchi SD Card" fetchpriority="high"></figure></div>
+    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Tamagotchi SD Card</h1><p>A storage interface for a Tamagotchi, with a full-size SD card and an STM32 microcontroller on a two-layer board.</p></div><div class="project-hero-actions"><a href="/v2/projects/tamagotchi-sd-card/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/tamagotchi-sd-card/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/tamagotchi-sd-card.webp" width="1600" height="1200" alt="Tamagotchi SD Card" fetchpriority="high"></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta"><div><dt>Controller</dt><dd>STM32F072C8</dd></div><div><dt>Board</dt><dd>44.88 × 39.27 mm</dd></div><div><dt>Storage</dt><dd>Full-size SD card</dd></div><div><dt>Connection</dt><dd>USB-C + 7-pin header</dd></div></dl></div></section>
   <section class="project-interactive v2-hardware-section" id="explore" aria-labelledby="explore-title"><div class="project-interactive-inner">
       <header class="project-interactive-header"><div><h2 id="explore-title">Tamagotchi SD Card assembly</h2></div></header>
@@ -44,7 +44,7 @@
       <p data-hardware-status role="status" aria-live="polite"></p>
     </figure>
 
-    </div></section><div class="project-body shell" id="details"><section class="project-summary"><h2>Storage interface</h2><div class="project-prose"><p>The board pairs an STM32F072C8 with a full-size SD-card socket. USB-C and a seven-pin header provide the external connections, with reset and boot switches available on the PCB.</p><p>The two-layer board measures 44.88 × 39.27 mm.</p></div></section></div>
+    </div></section><div class="project-body shell" id="details"><section class="project-summary"><h2>Storage interface</h2><div class="project-prose"><p>The STM32F072C8 sits alongside the SD socket. USB-C and a seven-pin header provide the external connections. Reset and boot switches are accessible directly on the 44.88 × 39.27 mm PCB.</p></div></section></div>
 <nav class="v2-continue shell" aria-label="More project stories"><p class="eyebrow">More projects</p><div>
       <a href="/v2/projects/framework-logic-analyser/"><span>← Previous project</span><strong>Framework Logic Analyser</strong></a>
       <a href="/v2/projects/switch-mode-power-supplies/"><span>Next project →</span><strong>Switchmode Power Supplies</strong></a>

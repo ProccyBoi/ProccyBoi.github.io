@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Skylabs Telemetry / Avionics | Andrew Chung</title>
-  <meta name="description" content="UNSW Skylabs avionics PCB for flight-data capture, live LoRa telemetry and onboard sensing.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="An STM32 flight logger for UNSW Skylabs. Inspect the telemetry PCB and see what Andrew Chung changed after analysing 13,772 records from a test flight.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Skylabs Telemetry / Avionics | Andrew Chung">
   <meta property="og:description" content="Flight-data capture and live LoRa telemetry across onboard sensing and storage.">
@@ -23,20 +23,20 @@
   <script src="assets/site.js" defer></script>
 
 <link rel="preload" as="image" href="/assets/images/v2/hardware/skylabs-telemetry.webp" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <link rel="stylesheet" href="/assets/v2-skylabs-workbench.css?v=1">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 
 </head>
 <body class="v2 v2-case project-page">
@@ -60,7 +60,7 @@
 
 
             <h1 id="telemetry-title">Telemetry / avionics</h1>
-            <p>The aircraft-side sensor, logger and radio board.</p>
+            <p>I designed the flight computer to record sensor data onboard while sending a smaller live feed to the ground crew.</p>
           </div><div class="project-hero-actions"><a href="/v2/projects/skylabs/boards/telemetry/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/skylabs/boards/telemetry/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/skylabs-telemetry.webp" width="1600" height="1200" alt="Telemetry / avionics circuit board assembly" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Controller</dt><dd>STM32G474RET6</dd></div>
@@ -68,7 +68,19 @@
             <div><dt>Aircraft log</dt><dd>40 Hz target · binary log</dd></div>
             <div><dt>Live link</dt><dd>Up to 10 Hz</dd></div>
           </dl></div></section>
-<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Keep a useful onboard record while sensors update at different rates and the radio carries only a smaller live subset.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>Store sensor presence and validity beside the readings, with missing measurements represented as NaN.</p><p>After flight testing, I changed the logger to buffer eight records per SD write and to run sensor capture and logging before radio service. The logging target remains 40 Hz.</p><p>Gate EKF outputs using uncertainty and plausibility checks. The replay uses valid GNSS horizontal position and barometric height for that recording.</p></div><div class="v2-evidence-note"><h3>Challenges and troubleshooting</h3><p>One test flight averaged 20.27 Hz against the 40 Hz target and recorded 13,402 logging overruns. Its navigation EKF diverged, so the EKF path is excluded from the flight analysis.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>The test log covers 679.331 seconds and 13,772 usable aircraft records, with a 50 ms median log interval and zero SD write errors. These storage and timing results are reported separately.</p></div><div class="v2-evidence-note"><h3>Outcome</h3><p>A later 150-second bench hold produced 146/146 fresh samples with continuous BNO and BME validity. The revised SD rate and EKF recovery still require confirmation in a fresh aircraft binary log.</p></div></div></section>
+    <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title">
+      <h2 id="engineering-title">What the flight log revealed</h2>
+      <div class="v2-evidence-grid">
+        <div class="v2-evidence-note"><h3>The gap in the recording rate</h3>
+          <p>Over 679.331 seconds, the logger produced 13,772 usable records. It averaged 20.27 Hz against a 40 Hz target, with a median interval of 50 ms. The log showed 13,402 timing overruns and zero SD write errors.</p>
+          <p>The navigation estimate from the extended Kalman filter (EKF) diverged. I excluded that path from the analysis and used valid GNSS positions and barometric height for replay.</p>
+        </div>
+        <div class="v2-evidence-note"><h3>Changes after the flight</h3>
+          <p>I moved sensor acquisition and logging ahead of radio service, buffered eight records per SD write and added uncertainty and plausibility checks to the EKF output.</p>
+          <p>A 150-second bench check returned 146 fresh samples out of 146, with valid BNO and BME readings throughout. A new flight log is still needed to check the revised logging rate and estimator recovery.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="project-interactive v2-hardware-section skylabs-workbench" id="explore" aria-labelledby="skylabs-assembly-title"><span id="assembly" class="v2-anchor-alias" aria-hidden="true"></span><div class="project-interactive-inner">
       <header class="project-interactive-header"><div><h2 id="skylabs-assembly-title">Aircraft telemetry</h2></div></header>
@@ -86,14 +98,14 @@
         <h2 id="telemetry-purpose">Sensors and logging</h2>
         <div class="project-prose">
           <p>I developed this PCB around an STM32G474RET6. It brings together a u-blox GNSS receiver, BNO08x IMU, BME280 barometer, digital and analogue airspeed inputs, an HX711 strain interface, RTC, microSD storage and an SX1262 radio.</p>
-          <p>Each sensor has its own useful rate, failure mode and definition of “fresh”. The firmware stores presence and validity beside each measurement; missing values are NaN, not zero.</p>
+          <p>The sensors update at different rates. I log presence and validity alongside each reading and use NaN for missing values, so a gap is distinguishable from a measured zero.</p>
         </div>
       </section>
 
       <section class="project-summary" aria-labelledby="telemetry-firmware">
         <h2 id="telemetry-firmware">Firmware and logging</h2>
         <div class="project-prose">
-          <p>The IMU supplies acceleration and gyro reports at 100 Hz, attitude at 50 Hz and magnetometer data at 25 Hz. GNSS runs at 10 Hz. The aircraft logger samples at a 40 Hz target, batches eight binary records into each SD transaction and syncs once a second, which avoids making every sample wait for a card write.</p>
+          <p>The IMU reports acceleration and angular velocity at 100 Hz, attitude at 50 Hz and magnetometer data at 25 Hz. GNSS updates at 10 Hz. The logger targets 40 Hz and syncs the SD card once a second so individual samples can accumulate between writes.</p>
           <p>A compact SX1262 packet carries the live subset to the ground station. The default profile sends at 22 dBm every 100 ms using 500 kHz bandwidth and spreading factor 5. Ground commands can start or stop the aircraft log, add an event marker and change the link profile without a USB cable in the aircraft.</p>
         </div>
       </section>
@@ -101,7 +113,7 @@
       <section class="project-summary" aria-labelledby="telemetry-replay">
         <h2 id="telemetry-replay">After landing</h2>
         <div class="project-prose">
-          <p>The binary record keeps GNSS, environment, attitude, airspeed, strain and estimator output together. My replay tool reads that file into a synchronized 3D path, aircraft attitude, artificial horizon and engineering plots, while leaving the recorded values untouched.</p>
+          <p>The binary file keeps GNSS, environmental readings, attitude, airspeed, strain and estimator output together. My replay tool synchronises the 3D path, aircraft attitude, artificial horizon and plots without changing the recorded values.</p>
           <div class="hero-actions"><a class="button button-primary" href="/v2/projects/skylabs/boards/telemetry/#explore">Inspect the board</a><a class="skylabs-review-link" href="/shared/flight-review/">Open Flight Review</a></div>
         </div>
       </section>

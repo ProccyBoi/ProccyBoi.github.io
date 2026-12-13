@@ -1,5 +1,5 @@
 /* Kiku's device surfaces keep their texture; the page around them uses the
-   same warm, unboxed controls and spacing as the rest of the portfolio. */
+   same compact controls and spacing as the rest of the portfolio. */
 body.v2.kiku-page :is(
   .kiku-section,.kiku-story-navigation,.kiku-inspector [data-model-controls],
   .kiku-source-disclosure,.kiku-sim-toolbar,.kiku-sim-state,.kiku-sim-audio,
@@ -15,13 +15,13 @@ body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) b
   min-height: 44px;
   padding: .55rem .78rem;
   border: 0;
-  border-radius: 99px;
-  background: #252621;
+  border-radius: 4px;
+  background: var(--v2-panel);
   color: var(--k-ink);
   font: 500 .875rem/1.25 var(--v2-font);
 }
 body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) button:hover {
-  background: #34342e;
+  background: var(--v2-raised);
 }
 body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) button[aria-pressed=true] {
   background: var(--k-accent);
@@ -29,9 +29,9 @@ body.v2.kiku-page :is(.kiku-story-navigation,.kiku-model-views,.kiku-segments) b
 }
 body.v2.kiku-page :is(.kiku-part-choice select,.kiku-sim-reset,.kiku-sim-look,.kiku-story-load) {
   border: 0;
-  border-radius: 99px;
+  border-radius: 4px;
 }
-body.v2.kiku-page .kiku-part-choice select { background: #252621; }
+body.v2.kiku-page .kiku-part-choice select { background: var(--v2-panel); }
 body.v2.kiku-page .kiku-story-caption { min-height: 0; }
 body.v2.kiku-page :is(.kiku-sim-state,.kiku-sim-fallback) {
   min-height: 0;
@@ -42,8 +42,8 @@ body.v2.kiku-page :is(.kiku-sim-state,.kiku-sim-fallback) {
 }
 body.v2.kiku-page .kiku-look-choice {
   border: 0;
-  border-radius: 99px;
-  background: #252621;
+  border-radius: 4px;
+  background: var(--v2-panel);
   color: var(--k-ink);
 }
 body.v2.kiku-page .kiku-look-choice[aria-pressed=true],
@@ -52,11 +52,11 @@ body.v2.kiku-page .kiku-sim-audio-play {
   color: var(--v2-on-accent);
 }
 body.v2.kiku-page .kiku-sim-audio-controls .kiku-sim-button {
-  border-radius: 99px;
+  border-radius: 4px;
   box-shadow: none;
 }
 body.v2.kiku-page .kiku-sim-audio-mute {
-  background: #252621;
+  background: var(--v2-panel);
   color: var(--k-ink);
 }
 body.v2.kiku-page .kiku-sim-audio-mute[aria-pressed=true] {

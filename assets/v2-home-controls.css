@@ -1,34 +1,44 @@
-/* On entry, let the animation be the first thing visitors see. Re-show
-   navigation with scrolling or Tab; the no-JS header always stays available. */
-body.v2.v2-home:not(.v3-product){--v2-accent:#7bbcff;--v2-copper:#7bbcff;--v2-on-accent:#101820}
-body.v2.v2-home:not(.v3-product) :is(a,button){-webkit-tap-highlight-color:#7bbcff22}
-.v2-home > :is(.v2-header,.v2-waybar){transition:opacity .22s ease}
-.v2-home-quiet .v2-home > :is(.v2-header,.v2-waybar){visibility:hidden;opacity:0;pointer-events:none}
-.v2-home .v2-assembly-bottom{justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap}
-.v2-home .v2-assembly-navigation{align-items:center;justify-content:center;gap:2px 5px}
-.v2-home .v2-assembly-navigation a{border:0;padding:0 13px;min-height:44px;border-radius:999px}
-.v2-home .v2-assembly-navigation .v2-assembly-explore{background:rgba(236,235,227,.055);color:var(--v2-ink)}
-.v2-home .v2-assembly-navigation .v2-assembly-explore:hover{background:#7bbcff18;color:var(--v2-accent)}
-.v2-home .v2-assembly-choices{position:relative;width:auto;max-width:100%;display:flex;justify-content:center;gap:2px;counter-reset:none}
-.v2-home .v2-assembly-choices[hidden]{display:none}
-.v2-home .v2-assembly-choices button{justify-content:center;align-items:center;min-height:44px;padding:8px 13px;border:0;border-radius:999px;background:transparent;font-size:14px;line-height:1.25;text-align:center;counter-increment:none;transition:background .18s,color .18s}
-.v2-home .v2-assembly-choices button::before,.v2-home .v2-assembly-choices button::after{display:none}
-.v2-home .v2-assembly-choices button[aria-pressed=true]{background:#7bbcff18;color:var(--v2-accent)}
-.v2-home .v2-assembly-choices button:focus-visible{outline-offset:2px}
-.v2-home .v2-assembly-caption>p:last-child{margin-top:18px}
-@media(hover:hover){.v2-home .v2-assembly-choices button:hover{background:var(--v2-panel);color:var(--v2-ink)}}
-@media(max-width:900px){
-  .v2-home .v2-assembly-caption{bottom:155px}
-  .v2-home .v2-assembly-intro .v2-assembly-summary{margin-top:10px}
-  .v2-home .v2-assembly-bottom{gap:2px;flex-direction:column}
+/* The header and scene destinations are available on the very first frame. */
+.v2-home .v2-assembly-stage {
+  background:radial-gradient(ellipse 78% 44% at 52% 63%, #202b36 0%, transparent 96%);
 }
-@media(max-width:600px){
-  .v2-home .v2-assembly-bottom{left:16px;right:16px}
-  .v2-home .v2-assembly-choices button{flex-direction:row;font-size:13px;padding-inline:10px}
-  .v2-home .v2-assembly-caption{bottom:142px}
-  .v2-home .v2-assembly-caption>p:last-child{margin-top:12px}
+.v2-home .v2-assembly-intro h1 {font-weight:480;letter-spacing:-.055em}
+.v2-home .v2-assembly-summary>p {font-size:clamp(1.05rem,1.45vw,1.42rem);line-height:1.48;letter-spacing:-.016em;text-wrap:pretty;color:#c4cdd5}
+.v2-home .v2-assembly-actions:not(:has(a:not(.v2-phone-flow-only))) {margin:0}
+.v2-home .v2-assembly-progress {background:none}
+.v2-home .v2-assembly-progress span {opacity:.52}
+.v2-home .v2-assembly-bottom {align-items:center;justify-content:space-between;max-width:1520px;margin-inline:auto;gap:12px 24px}
+.v2-home .v2-assembly-navigation {align-items:center;gap:clamp(16px,2vw,32px)}
+.v2-home .v2-assembly-navigation a {padding:0;min-height:44px;font-size:.94rem;border:0}
+.v2-home .v2-assembly-jump {color:var(--v2-ink)!important}
+.v2-home .v2-assembly-navigation a:hover {text-decoration:underline;text-underline-offset:.3em}
+.v2-home .v2-assembly-choices {display:flex;align-items:center;gap:clamp(8px,2vw,32px);width:auto;max-width:100%;counter-reset:none}
+.v2-home .v2-assembly-choices button {min-height:44px;padding:6px 0;background:none;justify-content:center;align-items:center;font:450 .94rem/1.25 var(--v2-font);color:var(--v2-muted);text-align:center;counter-increment:none;transition:color .18s}
+.v2-home .v2-assembly-choices button::before,.v2-home .v2-assembly-choices button::after {display:none}
+.v2-home .v2-assembly-choices button[aria-pressed=true] {color:var(--v2-accent);text-decoration:underline;text-underline-offset:.45em}
+.v2-home .v2-assembly-choices button:hover {color:var(--v2-ink)}
+.v2-home .v2-assembly-caption>p:last-child {margin-top:16px;text-wrap:pretty;font-size:clamp(1rem,1.35vw,1.28rem)}
+@media(min-width:901px) and (min-height:621px) {
+  .v2-home .v2-assembly-intro {top:clamp(94px,15svh,165px);left:max(var(--v2-gutter),calc((100% - 1520px)/2));right:max(var(--v2-gutter),calc((100% - 1520px)/2));grid-template-columns:1.65fr 1fr;gap:4vw;align-items:center}
+  .v2-home .v2-assembly-intro h1 {font-size:min(8vw,12.5svh,132px)}
+  .v2-home .v2-assembly-summary {max-width:43ch;justify-self:end}
+  .v2-home .v2-assembly-bottom {bottom:clamp(24px,4svh,55px)}
 }
-@media(prefers-reduced-motion:reduce){.v2-home .v2-assembly-choices button,.v2-home > :is(.v2-header,.v2-waybar){transition:none}}
+@media(max-width:900px) {
+  .v2-home .v2-assembly-summary {max-width:45ch}
+  .v2-home .v2-assembly-caption {bottom:142px}
+  .v2-home .v2-assembly-intro .v2-assembly-summary {margin-top:12px}
+  .v2-home .v2-assembly-bottom {gap:3px;flex-direction:column}
+  .v2-home .v2-assembly-choices {gap:1.6rem}
+}
+@media(max-width:640px){
+  .v2-home .v2-assembly-bottom{left:16px;right:16px;bottom:12px}
+  .v2-home .v2-assembly-choices button{flex-direction:row;font-size:.875rem}
+  .v2-home .v2-assembly-caption{bottom:118px}
+  .v2-home .v2-assembly-caption>p:last-child{margin-top:9px;font-size:.94rem}
+  .v2-home .v2-assembly-intro .v2-assembly-summary>p {font-size:1rem;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.v2-home .v2-assembly-choices button{transition:none}}
 
 /* The Framework quartet is a non-interactive background. Project names stay
    above it as ordinary links; the scene never takes pointer or touch input. */

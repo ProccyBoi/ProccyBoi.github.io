@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Skylabs Ground Station | Andrew Chung</title>
-  <meta name="description" content="UNSW Skylabs ground-station PCB for the live LoRa telemetry system, developed by Andrew Chung.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="The UNSW Skylabs ESP32 ground station records LoRa telemetry on microSD, displays flight data on an OLED and lets the crew run pre-flight checks from a phone.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Skylabs Ground Station | Andrew Chung">
   <meta property="og:description" content="Ground-station PCB for the UNSW Skylabs live LoRa telemetry system.">
@@ -24,20 +24,20 @@
   <script src="assets/site.js" defer></script>
 
 <link rel="preload" as="image" href="/assets/images/v2/hardware/skylabs-ground-station.webp" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <link rel="stylesheet" href="/assets/v2-skylabs-workbench.css?v=1">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 
 </head>
 <body class="v2 v2-case project-page">
@@ -61,7 +61,7 @@
 
 
             <h1 id="ground-station-title">Ground station</h1>
-            <p>A receiver, field display and second flight recorder in one board.</p>
+            <p>I built a LoRa receiver that records telemetry and displays live flight data for the ground crew, even without a laptop.</p>
           </div><div class="project-hero-actions"><a href="/projects/skylabs/boards/ground-station/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/projects/skylabs/boards/ground-station/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/skylabs-ground-station.webp" width="1600" height="1200" alt="Ground station circuit board assembly" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Controller</dt><dd>ESP32-WROOM-32E</dd></div>
@@ -69,7 +69,18 @@
             <div><dt>Storage</dt><dd>microSD / CSV or binary</dd></div>
             <div><dt>Display</dt><dd>128 × 64 OLED</dd></div>
           </dl></div></section>
-<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Keep a second record of the aircraft telemetry and make the field controls available when a laptop is absent.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>Record received packets to the ground station&#x27;s own microSD card. Offer readable CSV or indexed, CRC-protected binary records alongside a rate-limited USB stream.</p><p>Put link and sensor status on the OLED, with a local Wi-Fi dashboard for pre-flight checks, log controls and event markers.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>The build photographs show the assembled receiver, radio, microSD interface and reverse routing. The workflow below describes the logging and field interface.</p></div></div><nav class="v2-evidence-links" aria-label="Project evidence"><a href="/projects/skylabs/boards/ground-station/#build">Inspect the assembled receiver <span aria-hidden="true">↗</span></a><a href="/projects/skylabs/">Read the complete system <span aria-hidden="true">↗</span></a><a href="/shared/flight-review/">Flight Review</a></nav></section>
+    <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title">
+      <h2 id="engineering-title">A second record on the ground</h2>
+      <div class="v2-evidence-grid">
+        <div class="v2-evidence-note"><h3>Independent storage</h3>
+          <p>If the aircraft is damaged or its card is hard to reach, the crew still has the radio packets. I gave the receiver its own microSD card so it can log every valid packet it receives.</p>
+        </div>
+        <div class="v2-evidence-note"><h3>Recovering a partial log</h3>
+          <p>The crew can choose readable CSV files or an indexed binary format. The binary format uses a cyclic redundancy check to detect damaged records and lets the reader resume beyond them.</p>
+        </div>
+      </div>
+      <nav class="v2-evidence-links" aria-label="Project evidence"><a href="/projects/skylabs/boards/ground-station/#build">Inspect the assembled receiver</a><a href="/projects/skylabs/">Read the complete system</a><a href="/shared/flight-review/">Flight Review</a></nav>
+    </section>
 
     <section class="project-interactive v2-hardware-section skylabs-workbench" id="explore" aria-labelledby="skylabs-assembly-title"><span id="assembly" class="v2-anchor-alias" aria-hidden="true"></span><div class="project-interactive-inner">
       <header class="project-interactive-header"><div><h2 id="skylabs-assembly-title">Ground station</h2></div></header>
@@ -84,27 +95,25 @@
 
     <div class="project-body shell" id="details">
       <section class="project-summary" aria-labelledby="ground-station-purpose">
-        <h2 id="ground-station-purpose">Ground station receiver</h2>
+        <h2 id="ground-station-purpose">Receiver hardware</h2>
         <div class="project-prose">
-          <p>I developed the ground station around an ESP32-WROOM-32E, SX1262 radio, microSD socket and a Qwiic connector for the OLED. Two buttons and two activity LEDs keep the common field actions available even when nobody has a laptop open.</p>
-          <p>Every valid aircraft packet can be stored locally, so the team gets an independent copy of the live data even if the aircraft is damaged or its card is hard to reach. The board can write readable CSV or an indexed, CRC-protected binary format that can recover past a damaged record.</p>
+          <p>I paired an ESP32-WROOM-32E with an SX1262 radio, a microSD socket and a Qwiic connector for the OLED. Two buttons and two activity LEDs put common controls and feedback on the board.</p>
         </div>
       </section>
 
       <section class="project-summary" aria-labelledby="ground-station-field">
-        <h2 id="ground-station-field">Field workflow</h2>
+        <h2 id="ground-station-field">Checks at the airfield</h2>
         <div class="project-prose">
-          <p>The OLED cycles between an artificial horizon, link figures and sensor status. It shows RSSI, GPS and SD state, heading, satellite count and IMU accuracy instead of reducing the whole system to a single “connected” light.</p>
-          <p>The ESP32 also creates a Wi-Fi access point with a captive dashboard and pre-flight checklist. From a phone, the crew can inspect fresh telemetry, name a flight, choose the log format, add a marker or change the radio profile. Start and stop commands are repeated over LoRa so the aircraft and ground logs begin together.</p>
+          <p>The OLED cycles through an artificial horizon, radio signal strength (RSSI), GPS and SD status, heading, satellite count and IMU accuracy.</p>
+          <p>The ESP32 hosts a Wi-Fi dashboard and pre-flight checklist. From a phone the crew can check fresh telemetry, name a flight, choose a file format, add event markers and change radio profiles. The station repeats start and stop commands over LoRa to coordinate both logs.</p>
         </div>
       </section>
 
       <section class="project-summary" aria-labelledby="ground-station-backup">
-        <h2 id="ground-station-backup">Aircraft, receiver and laptop logs</h2>
+        <h2 id="ground-station-backup">Recording on a laptop</h2>
         <div class="project-prose">
-          <p>The receiver streams a rate-limited 230400-baud feed over USB without slowing the SD logger. A PC dashboard can record that stream as another CSV backup, while the onboard dashboard remains available when the laptop is not.</p>
-          <p>Giving the aircraft, receiver and laptop separate records costs some storage, but it has made flight-day problems much less mysterious.</p>
-          <div class="hero-actions"><a class="button button-primary" href="/projects/skylabs/boards/ground-station/#explore">Inspect the board</a></div>
+          <p>I rate-limited the 230,400-baud USB stream to keep it from slowing the SD logger. A PC dashboard can save another CSV copy. The phone dashboard remains available when the laptop is disconnected.</p>
+        <div class="hero-actions"><a class="button button-primary" href="/projects/skylabs/boards/ground-station/#explore">Inspect the board</a></div>
         </div>
       </section>
 

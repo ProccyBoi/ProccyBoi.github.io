@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Kiku — Pocket audio player | Andrew Chung</title>
-  <meta name="description" content="Explore Kiku: a custom STM32 pocket player for SD music, FM radio and Bluetooth receiving. Try its real firmware renderer, take apart the enclosure and trace every audio path.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="Kiku is an STM32 pocket audio player for SD music, FM radio and Bluetooth. Try its firmware screen renderer, inspect the 3D assembly and trace each audio path.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Kiku — Pocket audio player | Andrew Chung">
   <meta property="og:description" content="A custom pocket player, from circuit board to enclosure to firmware. Explore the assembly and try the real screen renderer.">
@@ -20,20 +20,20 @@
   <link rel="stylesheet" href="/assets/site.css">
 
   <script type="module" src="/assets/v2-kiku-explorer.js?v=finish-20261018"></script>
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/kiku.css">
-  <link rel="stylesheet" href="/assets/v2-kiku.css?v=case-20261023">
-  <script type="module" src="/assets/v2-kiku.js?v=case-20261023"></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+  <link rel="stylesheet" href="/assets/v2-kiku.css?v=folio-261213">
+  <script type="module" src="/assets/v2-kiku.js?v=folio-261213"></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
-  <link rel="stylesheet" href="/assets/v2-kiku-editorial.css?v=1">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
+  <link rel="stylesheet" href="/assets/v2-kiku-editorial.css?v=folio-261213">
 </head>
 <body class="v2 v2-case project-page kiku-page">
   <a class="skip-link" href="/v2/projects/kiku/#main">Skip to content</a>
@@ -53,7 +53,7 @@
       <div class="project-hero-grid kiku-story-stage">
         <div class="project-hero-copy">
           <div><h1 id="kiku-title">Kiku</h1>
-          <p>A pocket player for SD music, FM radio and Bluetooth audio. I designed the STM32 board and built the controls around a single dial.</p></div>
+          <p>I designed an STM32 pocket player for SD music, FM radio and Bluetooth audio. A push dial and two keys control all three sources.</p></div>
           <div class="project-hero-actions"><a class="kiku-primary" href="/v2/projects/kiku/#simulator">Try the player <span aria-hidden="true">↗</span></a><a href="https://github.com/ProccyBoi/kiku" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="kiku-story-tools">
@@ -81,9 +81,9 @@
     </section>
     <section class="kiku-section kiku-simulator-section" id="simulator" aria-labelledby="simulator-title">
       <div class="kiku-wrap">
-        <header class="kiku-section-head"><div><h2 id="simulator-title">Try the interface</h2></div><p>Turn the dial, try the three sources or play a demo track. The screen runs the actual firmware renderer.</p></header>
-        <div data-kiku-simulator><div class="kiku-sim-fallback"><strong>Three sources. Ten looks. One tiny screen.</strong><p>The player needs JavaScript and WebAssembly. On the device, a push encoder and two keys control the interface; Settings → Look changes its visual theme.</p></div></div>
-        <p class="kiku-sim-qualification">The pixels are from the firmware. Hardware events, library and radio data are simulated; browser music is separate from the STM32 audio pipeline. No FM reception or Bluetooth pairing happens here.</p>
+        <header class="kiku-section-head"><div><h2 id="simulator-title">Try the interface</h2></div><p>Turn the dial, choose a source or play a demo track. The display runs Kiku’s own screen renderer.</p></header>
+        <div data-kiku-simulator><div class="kiku-sim-fallback"><strong>Kiku screen simulator</strong><p>The player needs JavaScript and WebAssembly. On the device, use the push encoder and two keys to select one of ten themes under Settings → Look.</p></div></div>
+        <p class="kiku-sim-qualification">The demo simulates the controls, music library and radio data. Your browser plays the demo audio independently of the STM32. It does not receive FM or pair with Bluetooth devices.</p>
       </div>
     </section>
     <section class="kiku-section" id="details" aria-labelledby="signal-title">
@@ -96,8 +96,8 @@
         </div>
         <noscript><p>FM: SI4705 analogue audio → TLV320AIC3104 ADC → STM32 I²S return → outputs. Bluetooth: phone → BM83 A2DP receiver → I²S2 PCM → STM32 → outputs.</p></noscript>
         <div class="kiku-decision-grid">
-          <article><h3>Prioritise audio timing</h3><p>Audio DMA has a 2 ms service window. An 8,192-frame stereo FIFO provides roughly 171 ms of buffering, with local playback filled ahead of display work. The screen only sends the region that changed.</p></article>
-          <article><h3>Refine the enclosure</h3><p>P2 develops the printed P1 enclosure: a larger battery bay, stronger port opening, removable display cradle and folding stand. The display flex and connector remain the critical physical-fit check.</p></article>
+          <article><h3>Keeping audio ahead of the display</h3><p>Audio DMA has a 2 ms service window. I fill the 8,192-frame stereo FIFO before refreshing the display, which gives local playback about 171 ms of buffering. The firmware sends only the region of the screen that changed.</p></article>
+          <article><h3>Fitting the display</h3><p>I revised the printed P1 enclosure for P2 with a larger battery bay, a stronger port opening, a removable display cradle and a folding stand. The display flex and connector still need a physical fit check.</p></article>
         </div>
         <div class="kiku-technical-details">
           <details class="kiku-detail"><summary>Hardware and connections <span aria-hidden="true">+</span></summary><div>

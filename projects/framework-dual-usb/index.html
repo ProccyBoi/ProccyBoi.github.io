@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Dual USB-C Framework Card | Andrew Chung</title>
-  <meta name="description" content="A Framework expansion card that turns one laptop bay into two USB 2.0 Type-C ports.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="See the installed Dual USB-C Framework expansion card and inspect its CH334F hub, power switches and port protection in a 3D assembly.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dual USB-C Framework Card | Andrew Chung">
   <meta property="og:description" content="One Framework bay, two USB 2.0 Type-C ports.">
@@ -18,16 +18,16 @@
   <link rel="canonical" href="https://andrewchung.engineer/projects/framework-dual-usb/">
   <link rel="preload" as="image" href="/assets/images/v2/framework-lineup-dual-studio.webp?v=passives-1" type="image/webp">
   <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project-flow.css?v=20260907"><link rel="stylesheet" href="assets/skylabs-object.css?v=20260831a"><link rel="stylesheet" href="assets/framework-dual-usb-3d.css?v=20260831a"><link rel="stylesheet" href="assets/project-integrated.css?v=20260907"><script src="assets/site.js" defer></script><script src="assets/explorer-runtime.js?v=editorial-studio-1" defer></script><script src="assets/vendor/three.min.js" defer></script><script src="assets/vendor/GLTFLoader.js" defer></script><script src="/assets/v2-hero-environment.js?v=dual-shared-studio-1" defer></script><script src="/assets/v2-dual-passive-data.js?v=1" defer></script><script src="/assets/v2-dual-surface.js?v=2" defer></script><script src="/assets/framework-dual-usb-3d.js?v=dual-passives-1" defer></script>
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
   <link rel="stylesheet" href="/projects/framework-dual-usb/studio.css?v=passives-1">
 </head>
 <body class="v2 v2-case project-page">
@@ -45,9 +45,20 @@
 
   <main id="main">
     <section class="project-hero" id="overview" aria-labelledby="project-title">
-    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Dual USB-C</h1><p>One Framework bay, two USB 2.0 Type-C ports.</p></div><div class="project-hero-actions"><a href="/projects/framework-dual-usb/#explore">Explore the 3D assembly</a><a href="/projects/framework-dual-usb/#details">Design details</a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/framework-lineup-dual-studio.webp?v=passives-1" alt="CAD render of the green Dual USB-C Framework card showing its two downstream ports in the clear enclosure" width="960" height="720" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
+    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Dual USB-C</h1><p>I built a USB 2.0 hub that fits two USB-C ports into a single Framework laptop bay.</p></div><div class="project-hero-actions"><a href="/projects/framework-dual-usb/#explore">Explore the 3D assembly</a><a href="/projects/framework-dual-usb/#details">Design details</a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/framework-lineup-dual-studio.webp?v=passives-1" alt="CAD render of the green Dual USB-C Framework card showing its two downstream ports in the clear enclosure" width="960" height="720" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta"><div><dt>Hub</dt><dd>CH334F</dd></div><div><dt>Power</dt><dd>TPS2065</dd></div><div><dt>Protection</dt><dd>USBLC6-2SC6</dd></div><div><dt>Enclosure</dt><dd>Clear expansion-card shell</dd></div></dl></div></section>
-<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Fit three Type-C connectors, the hub, downstream power switching and connector protection into the outline of one laptop bay.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>USB 2.0 meets the small-peripheral use case while keeping the routing and power design within the expansion-card envelope.</p><p>The CH334F implements the hub. Two TPS2065 switches limit downstream power, with USBLC6-2SC6 devices providing connector-side ESD protection.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>Photographs show both sides of the assembled PCB, the two downstream ports and the card installed in a Framework laptop.</p></div><div class="v2-evidence-note"><h3>Outcome</h3><p>The assembled card fits the standard clear shell and presents two Type-C ports from a single bay.</p></div></div><nav class="v2-evidence-links" aria-label="Project evidence"><a href="/projects/framework-dual-usb/#build">See the installed card <span aria-hidden="true">↗</span></a><a href="/projects/framework-dual-usb/#explore">Inspect the CAD assembly <span aria-hidden="true">↗</span></a></nav></section>
+    <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Fitting three connectors</h2>
+      <div class="v2-evidence-grid">
+        <div class="v2-evidence-note"><h3>The space constraint</h3>
+          <p>The laptop plug and two downstream ports set the layout. The hub, crystal, configuration resistors and protection circuits all had to fit between them.</p>
+        </div>
+        <div class="v2-evidence-note"><h3>The installed card</h3>
+          <p>The assembled board fits the standard clear Framework shell. Both ports are accessible at the laptop edge, and the housing leaves the hub and power circuitry visible.</p>
+        </div>
+      </div>
+      <nav class="v2-evidence-links" aria-label="Project evidence"><a href="/projects/framework-dual-usb/#build">See the installed card</a><a href="/projects/framework-dual-usb/#explore">Inspect the CAD assembly</a></nav>
+    </section>
 
 
     <section class="project-interactive" id="explore" aria-labelledby="dual-explore-title" data-dual-usb-inspector data-dual-usb-editorial-studio>
@@ -60,8 +71,10 @@
     </section>
 
     <div class="project-body shell" id="details">
-      <section class="project-summary" aria-labelledby="dual-idea"><h2 id="dual-idea">Two ports in one bay</h2><div class="project-prose"><p>A normal expansion card spends the whole bay on one connector. I wanted two. USB 2.0 was enough for the small peripherals I actually plug in, and keeping the scope there made the routing and power design realistic in the Framework card outline.</p><p>The finished board fits the standard clear shell, so it looks and behaves like the other modules instead of hanging off the laptop as an adapter.</p></div></section>
-      <section class="project-summary" aria-labelledby="dual-circuit"><h2 id="dual-circuit">The circuit</h2><div class="project-prose"><p>A CH334F handles the two-port hub. The TPS2065 switches and limits downstream power, and USBLC6-2SC6 parts sit close to the connectors for ESD protection. I also had to fit the crystal, configuration resistors and three Type-C connectors into a board that is mostly connector.</p><p>The layout is dense but still readable. The clear case makes that worthwhile: you can see the hub and power path when the card is installed.</p></div></section>
+      <section class="project-summary" aria-labelledby="dual-idea"><h2 id="dual-idea">Why USB 2.0?</h2><div class="project-prose"><p>The peripherals I use fit within USB 2.0’s capabilities. Choosing that interface let me route both downstream ports and their power circuits inside the original card outline.</p>
+        </div></section>
+      <section class="project-summary" aria-labelledby="dual-circuit"><h2 id="dual-circuit">Power and protection</h2><div class="project-prose"><p>A CH334F handles the hub. I used two TPS2065 switches to limit downstream power and placed USBLC6-2SC6 devices close to the connectors for electrostatic discharge protection.</p>
+        </div></section>
 
       <h2 class="gallery-title" id="build">Build</h2>
       <section class="project-gallery" aria-labelledby="build">

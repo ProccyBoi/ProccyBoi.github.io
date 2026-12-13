@@ -23,7 +23,7 @@
 /* Scroll poses apply only to an animated screen. Static/print views preserve
    all three images, including while a media-query callback is still pending. */
 @media screen and (prefers-reduced-motion:no-preference){
-  .v2-assembly.is-enhanced .v2-assembly-posters img[style]{width:var(--assembly-poster-width);height:var(--assembly-poster-height);left:var(--assembly-poster-left);top:var(--assembly-poster-top);transform:var(--assembly-poster-transform);opacity:var(--assembly-poster-opacity);visibility:var(--assembly-poster-visibility)}
+  .v2-assembly.is-enhanced .v2-assembly-posters img[style]{transform:var(--assembly-poster-transform);opacity:var(--assembly-poster-opacity);visibility:var(--assembly-poster-visibility);filter:none}
 }
 .v2-assembly-caption{position:absolute;z-index:4;left:var(--v2-gutter);top:36%;max-width:32%;padding-top:20px;opacity:0;transform:translateY(30px);pointer-events:none;will-change:transform,opacity}
 .v2-assembly-caption>p:first-child{font:400 13px/1.6 var(--v2-mono);color:var(--v2-muted);margin-bottom:20px}

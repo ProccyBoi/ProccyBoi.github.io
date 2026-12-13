@@ -8,7 +8,7 @@
   <base href="/">
   <title>RGB Drink Coaster | Andrew Chung</title>
   <meta name="description" content="An STM32C011 drink coaster with 24 RGB LEDs, light-based cup detection and local temperature-responsive colour.">
-  <meta name="theme-color" content="#141412">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RGB Drink Coaster | Andrew Chung">
   <meta property="og:description" content="A sensor-driven 24-pixel coaster that reacts to cup shadow and local temperature change.">
@@ -19,16 +19,16 @@
   <link rel="preload" as="image" href="assets/images/projects/coaster-hero-960.webp?v=20260927d" media="(max-width: 760px)" type="image/webp">
   <link rel="preload" as="image" href="assets/images/projects/coaster-hero-1920.webp?v=20260927d" media="(min-width: 761px)" type="image/webp">
   <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/project-flow.css?v=20260907"><link rel="stylesheet" href="assets/skylabs-object.css?v=20260831a"><link rel="stylesheet" href="assets/coaster-3d.css?v=20260927d"><link rel="stylesheet" href="assets/project-integrated.css?v=20260907"><script src="assets/site.js" defer></script><script src="assets/explorer-runtime.js?v=20260927d" defer></script><script src="assets/vendor/three.min.js" defer></script><script src="assets/coaster-3d.js?v=board-view-1" defer></script>
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-coaster-viewport.css?v=1">
 </head>
 <body class="v2 v2-case project-page">
@@ -46,7 +46,7 @@
 
   <main id="main">
     <section class="project-hero" id="overview" aria-labelledby="project-title">
-    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Coaster</h1><p>A sensor-driven 24-pixel coaster that reacts to a drink's shadow and local temperature change.</p></div><div class="project-hero-actions"><a href="/projects/coaster/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/projects/coaster/#details">Design details <span aria-hidden="true">↓</span></a></div></div><div class="project-hero-media"><picture><source type="image/webp" srcset="assets/images/projects/coaster-hero-960.webp?v=20260927d 960w, assets/images/projects/coaster-hero-1920.webp?v=20260927d 1920w" sizes="(max-width: 900px) 100vw, 58vw"><img src="assets/images/projects/coaster-hero-1920.jpg?v=20260927d" srcset="assets/images/projects/coaster-hero-960.jpg?v=20260927d 960w, assets/images/projects/coaster-hero-1920.jpg?v=20260927d 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1280" alt="Black circular RGB drink coaster PCB visible inside its clear resin enclosure"></picture></div></div>
+    <div class="project-hero-grid"><div class="project-hero-copy"><div><h1 id="project-title">Coaster</h1><p>I used a cup’s shadow to switch on a ring of 24 LEDs. Their colour follows temperature changes at the board beneath the cup.</p></div><div class="project-hero-actions"><a href="/projects/coaster/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/projects/coaster/#details">Design details <span aria-hidden="true">↓</span></a></div></div><div class="project-hero-media"><picture><source type="image/webp" srcset="assets/images/projects/coaster-hero-960.webp?v=20260927d 960w, assets/images/projects/coaster-hero-1920.webp?v=20260927d 1920w" sizes="(max-width: 900px) 100vw, 58vw"><img src="assets/images/projects/coaster-hero-1920.jpg?v=20260927d" srcset="assets/images/projects/coaster-hero-960.jpg?v=20260927d 960w, assets/images/projects/coaster-hero-1920.jpg?v=20260927d 1920w" sizes="(max-width: 900px) 100vw, 58vw" width="1920" height="1280" alt="Black circular RGB drink coaster PCB visible inside its clear resin enclosure"></picture></div></div>
     <div class="v2-case-specs shell"><dl class="project-meta"><div><dt>MCU</dt><dd>STM32C011F6</dd></div><div><dt>Sensors</dt><dd>SHT4x + VEML7700</dd></div><div><dt>Lighting</dt><dd>24 × WS2812C</dd></div><div><dt>Enclosure</dt><dd>Clear resin</dd></div></dl></div></section>
 
     <section class="project-interactive" id="explore" aria-labelledby="coaster-explore-title" data-coaster-inspector>
@@ -59,11 +59,18 @@
     </section>
 
     <div class="project-body shell" id="details">
-      <section class="project-summary" aria-labelledby="coaster-shadow"><h2 id="coaster-shadow">Detect the drink</h2><div class="project-prose"><p>The VEML7700 sits near the centre of the board and turns the cup's shadow into a placement signal. At startup the firmware learns the uncovered light level for two seconds. A drop to 65% or less of that reference for 500 ms marks the coaster occupied; light returning to at least 85% for 500 ms marks it empty again.</p><p>That makes the same sensor useful for both presence and brightness without adding a switch or load cell. The trade-off is optical: room-light changes, clear cups and RGB reflections through the lid can all affect the reading, so the firmware uses hysteresis and minimum-light thresholds rather than treating every dip as a cup.</p></div></section>
+      <section class="project-summary" aria-labelledby="coaster-shadow"><h2 id="coaster-shadow">Detecting a cup</h2><div class="project-prose"><p>The VEML7700 light sensor near the centre of the board doubles as a presence detector and brightness sensor. I used it to avoid adding a switch or load cell.</p>
+          <p>At startup, the firmware learns the uncovered light level for two seconds. A reading at or below 65% of that level for 500 ms signals a cup. The reading must return to at least 85% for 500 ms to clear it. This hysteresis and a minimum-light threshold help account for room lighting, clear cups and LED reflections.</p>
+        </div></section>
 
-      <section class="project-summary" aria-labelledby="coaster-temperature"><h2 id="coaster-temperature">Measure the change</h2><div class="project-prose"><p>An SHT4x tracks local temperature under the centre of the coaster. The sensor is separated from the cup by the enclosure: the clear lid is 3 mm thick and the CAD leaves about 2.7 mm between the package and the lid. The firmware therefore displays change at the PCB sensor instead of pretending it knows the drink's actual temperature.</p><p>While the coaster is empty, its temperature reference follows the room slowly. When a cup is placed, that reference freezes and small local changes shift the colour from cool tones through neutral to warm tones. Temperature and light are sampled four times per second while the LED frame updates at 40 fps.</p></div></section>
+      <section class="project-summary" aria-labelledby="coaster-temperature"><h2 id="coaster-temperature">Measuring local heat</h2><div class="project-prose"><p>The SHT4x sits under a 3 mm clear lid. The CAD model leaves about 2.7 mm between the sensor package and the lid, so I use changes at the PCB as an indication of warming or cooling. The sensor cannot measure the drink’s temperature directly.</p>
+          <p>The reference slowly follows room temperature until a cup arrives. It then freezes, and the LEDs shift from cool through neutral to warm as the reading changes. The firmware samples both sensors four times a second and updates the LEDs at 40 fps.</p>
+        </div></section>
 
-      <section class="project-summary" aria-labelledby="coaster-firmware"><h2 id="coaster-firmware">Firmware with two moods</h2><div class="project-prose"><p>The default build keeps a calm six-second travelling highlight around the ring. A separate Drink Companion build adds a rainbow welcome, cool glints, warm embers, an aurora and a goodbye sparkle while keeping the same sensor and fault logic.</p><p>Both current images have been flash-verified on the assembled board. The fun build at source commit <code>9da0988</code> was also observed running at about 3.26 V with temperature, humidity, ambient-light, WHITE-channel and LED-frame counters advancing without recorded sensor or LED-transfer errors. Cup behaviour through the clear resin and the final thermal response still need physical tuning.</p></div></section>
+      <section class="project-summary" aria-labelledby="coaster-firmware"><h2 id="coaster-firmware">Verifying the firmware</h2><div class="project-prose"><p>The default build moves a highlight around the ring every six seconds. The Drink Companion build adds a rainbow welcome, cool glints, warm embers, an aurora and a goodbye sparkle. Both use the same sensor and fault logic.</p>
+          <p>Both firmware images were verified against flash on the assembled board. The Drink Companion build at commit <code>9da0988</code> ran at about 3.26 V. Temperature, humidity, ambient-light, WHITE-channel and LED-frame counters advanced with no recorded sensor or LED-transfer errors.</p>
+          <p>Cup detection through the resin and the final thermal response still need tuning on the physical assembly.</p>
+        </div></section>
 
       <h2 class="gallery-title" id="build">Build</h2>
       <section class="project-gallery" aria-labelledby="build">

@@ -1,40 +1,49 @@
 /* Editorial spacing, one framed photograph and a clear contact destination. */
 .v2-about :is(.about-hero,.about-section,.timeline,.timeline-item,.about-facts,.about-fact,.skill-grid,.skill-group){border:0}
-.v2-about .about-hero{padding-block:clamp(2.25rem,5vw,5rem) clamp(2.25rem,6.5vw,6rem)}
+.v2-about .about-hero{padding-block:clamp(2.25rem,5vw,5rem) clamp(1.5rem,4vw,3.75rem)}
 .v2-about .about-hero-grid{align-items:center;gap:clamp(1.8rem,6vw,6rem)}
 .v2-about .about-hero-copy h1{margin:0 0 clamp(1.2rem,2vw,1.8rem)}
 .v2-about .about-hero-copy>p:first-of-type{color:var(--text)}
 .v2-about .about-hero-copy>p:not(.eyebrow){line-height:1.62}
 .v2-about .about-hero-aside picture{display:block;background:#111214}
-.v2-about .about-hero-aside :is(picture,img){border-radius:clamp(1rem,2vw,1.6rem)}
+.v2-about .about-hero-aside :is(picture,img){border-radius:5px}
 .v2-about .about-hero-aside img{display:block;width:100%;aspect-ratio:4/3;object-position:50% 54%}
 .v2-about .about-hero-aside figcaption{padding:.75rem .12rem 0;font-family:inherit;font-size:.8125rem;line-height:1.5}
-.v2-about .about-section:not(.about-contact){grid-template-columns:minmax(9rem,.68fr) minmax(0,2fr);gap:clamp(1.5rem,4.7vw,4.75rem);padding-block:clamp(2rem,5vw,4.8rem);align-items:start}
-.v2-about .v2-about-section-label h2{margin:0}
-.v2-about .timeline{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(1.8rem,3vw,2.8rem);max-width:67ch}
-.v2-about :is(.timeline-item,.timeline-item:first-child){gap:.4rem;padding:0;border:0;min-width:0;align-content:start}
-.v2-about .timeline-item>div:last-child{margin-top:.22rem}
-.v2-about .timeline-item h3{margin:0 0 .2rem;font-size:clamp(1.12rem,1vw + .55rem,1.42rem);line-height:1.26}
-.v2-about .timeline-item p{line-height:1.62}
-.v2-about .timeline-item p+p{margin-top:.45rem}
-.v2-about .about-fact strong{margin-top:.55rem;max-width:32ch;font-size:clamp(1.25rem,2vw,1.8rem)}
-.v2-about .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2rem)}
-.v2-about .skill-group{display:block;min-width:0;padding:0}
-.v2-about .skill-group h3{margin:0 0 .55rem;font-size:1.06rem}
-.v2-about .about-contact{display:block;margin-block:clamp(2.5rem,6vw,5rem);padding:clamp(1.4rem,4vw,3.65rem);border-radius:clamp(1rem,2vw,1.6rem);background:#20211f}
-.v2-about .about-contact h2{margin:0 0 .85rem}
-.v2-about .contact-actions{margin-top:1.4rem}
-.v2-about :is(.home-links,.contact-actions){display:flex;flex-wrap:wrap;gap:.65rem}
-.v2-about :is(.home-links,.contact-actions) :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;border-radius:100vw;padding:.65rem 1rem;background:#2a2d2d;color:#f1f0e9;text-decoration:none;text-align:center;font-size:.9rem;line-height:1.24}
-.v2-about :is(.home-links a:first-child,.contact-actions a.button-primary){background:#ededeb;color:#161719}
-.v2-about :is(.home-links,.contact-actions) :is(a,button):focus-visible{outline:2px solid #92bee9;outline-offset:3px}
-@media(hover:hover){.v2-about :is(.home-links,.contact-actions) :is(a,button):hover{background:#363b3e}.v2-about :is(.home-links a:first-child,.contact-actions a.button-primary):hover{background:#b9d6f1}}
-@media(max-width:720px){.v2-about .about-section:not(.about-contact){grid-template-columns:minmax(0,1fr);gap:1.4rem}.v2-about .skill-grid{grid-template-columns:minmax(0,1fr);gap:1.2rem}.v2-about .skill-group h3{margin-bottom:.23rem}}
-
-.v2-about .about-hero-aside.about-portrait{width:min(100%,380px);justify-self:center}
-.v2-about .about-hero-aside.about-portrait img{aspect-ratio:4/4.5;object-fit:cover;object-position:50% 17%}
-.v2-about .about-project-link{text-underline-offset:.21em}
-@media(max-width:820px){.v2-about .about-hero-aside.about-portrait{justify-self:start}}
+.v2-about .about-section:not(.about-contact){
+  width:min(50rem,calc(100% - 2*var(--gutter)));margin-inline:auto;
+  display:block;padding-block:clamp(2rem,4vw,4rem)
+}
+.v2-about .v2-about-section-label h2{font-size:clamp(2.15rem,4vw,3.65rem);font-weight:465;letter-spacing:-.05em;margin:0 0 clamp(1.75rem,3vw,3rem)}
+.v2-about .timeline{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.1rem,3.6vw,3.4rem)}
+.v2-about :is(.timeline-item,.timeline-item:first-child){gap:.4rem;padding:0;border:0;min-width:0}
+.v2-about .timeline-item>div:last-child{margin-top:.3rem}
+.v2-about .timeline-item h3{margin:0 0 .24rem;font-size:clamp(1.32rem,2.1vw,1.8rem);font-weight:485;letter-spacing:-.028em;line-height:1.2}
+.v2-about .timeline-item .timeline-place{font-size:1.02rem;color:var(--v2-ink)}
+.v2-about .timeline-item p{font-size:clamp(1rem,1.3vw,1.13rem);line-height:1.64;max-width:65ch}
+.v2-about .timeline-item p+p{margin-top:.35rem}
+.v2-about .about-project-link{color:var(--v2-accent);font-size:.94rem;display:inline-flex;align-items:center;min-height:40px}
+.v2-about .about-project-link:hover{text-decoration:underline;text-underline-offset:.25rem}
+.v2-about .about-fact strong{margin-top:.65rem;font-weight:470;max-width:42ch;font-size:clamp(1.3rem,2vw,1.75rem)}
+.v2-about .skill-grid{grid-template-columns:1fr;gap:1.25rem}
+.v2-about .skill-group{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:1rem;min-width:0;padding:0}
+.v2-about .skill-group h3{margin:0;font-size:1.08rem}
+.v2-about .skill-group p{font-size:1.05rem;line-height:1.55}
+.v2-about .about-contact{display:block;margin-block:clamp(2.5rem,6vw,5rem);padding:clamp(1.4rem,4vw,3.65rem);border-radius:4px;background:var(--v2-panel)}
+.v2-about .about-contact h2{margin:0 0 .65rem}
+.v2-about .about-contact .contact-actions{margin-top:1.2rem}
+.v2-about :is(.home-links,.contact-actions){display:flex;flex-wrap:wrap;gap:1.5rem}
+.v2-about :is(.home-links,.contact-actions) a{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 0;border:0;color:var(--v2-ink);background:transparent;font:500 .95rem/1.2 var(--v2-font)}
+.v2-about :is(.home-links,.contact-actions) a:not(:first-child):hover{color:var(--v2-accent);text-decoration:underline;text-underline-offset:.25rem}
+.v2-about .about-hero-grid{width:100%;margin-inline:auto;max-width:72rem;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.v2-about .about-hero-aside.about-portrait{width:min(100%,350px);justify-self:end}
+.v2-about .about-hero-aside.about-portrait img{aspect-ratio:4/4.5;object-fit:cover;object-position:50% 17%;border-radius:5px}
+@media(max-width:680px){
+  .v2-about .about-hero-grid{grid-template-columns:1fr;gap:1.65rem}
+  .v2-about .about-hero-aside.about-portrait{justify-self:start;width:100%}
+  .v2-about .about-hero-aside.about-portrait img{aspect-ratio:1.26;object-position:50% 9%}
+  .v2-about .skill-group{display:block}
+  .v2-about .skill-group h3{margin-bottom:.35rem}
+}
 
 /* Subtle, visible organisation links and a centred contact section. */
 .v2-about .timeline-item a.timeline-place{color:var(--text);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-underline-offset:.2em}

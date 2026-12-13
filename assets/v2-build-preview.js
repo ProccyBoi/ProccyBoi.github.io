@@ -6,7 +6,7 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const stop = () => { video.pause(); preview.classList.remove('is-previewing'); };
-  const allowed = () => motion.matches && navigator.connection?.saveData !== true;
+  const allowed = () => !document.hidden && motion.matches && navigator.connection?.saveData !== true;
   const play = () => {
     if (!allowed()) return;
     if (!video.hasAttribute('src')) video.src = video.dataset.previewSrc;
@@ -18,5 +18,12 @@
   preview.addEventListener('focus', () => { if (preview.matches(':focus-visible')) play(); });
   preview.addEventListener('blur', stop);
   motion.addEventListener?.('change', () => { if (!allowed()) stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) stop();
+    });
+    visibility.observe(preview);
+  }
   addEventListener('pagehide', stop);
 })();

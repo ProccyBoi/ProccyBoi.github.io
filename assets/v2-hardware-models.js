@@ -22,12 +22,40 @@
     });
     return mechanicsScript;
   };
-  async function loadAssembly(url) {
+  // The case viewers opt into a lossless copy. Source exports, the hero
+  // builder and browsers without a gzip decoder still use the original GLB.
+  async function loadBoardScene(T, url, compressed) {
+    if (compressed && typeof DecompressionStream === 'function' && url.endsWith('.glb')) {
+      try {
+        const response = await fetch(url + '.gz');
+        if (!response.ok) throw new Error('Compressed board unavailable');
+        // Some hosts apply Content-Encoding to .gz files, in which case the
+        // browser has already inflated the response before it gets here.
+        let bytes = await response.arrayBuffer();
+        if (new DataView(bytes).getUint16(0) === 0x1f8b) {
+          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+          bytes = await new Response(stream).arrayBuffer();
+        }
+        const header = new DataView(bytes);
+        if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(8, true) !== bytes.byteLength) {
+          throw new Error('Incomplete board GLB');
+        }
+        return await new Promise((resolve, reject) => {
+          new T.GLTFLoader().parse(bytes, T.LoaderUtils.extractUrlBase(url), gltf => resolve(gltf.scene), reject);
+        });
+      } catch (_) {
+        // Missing, truncated or unparseable sidecar. Keep the original loader
+        // and its normal retry/error UI as the independent recovery path.
+      }
+    }
+    return new Promise((resolve, reject) => new T.GLTFLoader().load(url, gltf => resolve(gltf.scene), undefined, reject));
+  }
+  async function loadAssembly(url, {compressed = false} = {}) {
     const T=window.THREE;
     const manifestUrl = url.includes('/framework-logic-analyser/assembly.json') ? url + (url.includes('?') ? '&' : '?') + 'v=mechanics-20261003' : url;
     const response=await fetch(manifestUrl); if(!response.ok)throw new Error('Assembly unavailable');
     const metadata=await response.json();
-    const source=await new Promise((resolve,reject)=>new T.GLTFLoader().load(metadata.modelUrl,gltf=>resolve(gltf.scene),undefined,reject));
+    const source=await loadBoardScene(T,metadata.modelUrl,compressed);
     const [x1,z1,x2,z2]=metadata.boundsMm;
     const units=Math.max(x2-x1,z2-z1);
     if(!(units>0))throw new Error('Invalid assembly bounds');

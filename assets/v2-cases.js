@@ -32,7 +32,7 @@
     const status = document.querySelector('[data-v2-search-status]');
     const clear = document.querySelector('[data-v2-clear-filters]');
     const controls = document.querySelector('.v2-collection-controls');
-    const normalize = value => value.trim().toLocaleLowerCase().replace(/\s+/g, ' ');
+    const normalize = value => value.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[\s\-‐‑–—/&]+/g, ' ').trim();
     const searchable = new Map(groups.flatMap(group => [...group.querySelectorAll('[data-v2-project]')].map(card => [card, normalize([card.textContent, card.dataset.v2Keywords, card.closest('.v2-project-family')?.querySelector('[data-v2-project-subentry]')?.textContent].filter(Boolean).join(' '))])));
     const editorial = document.body.classList.contains('v2-collection-editorial');
     const validCategory = value => editorial && value === 'archive' ? 'hardware' : categories.some(link => link.dataset.v2Category === value) ? value : 'all';
@@ -78,7 +78,7 @@
       const resultParts = [];
       if (total) resultParts.push(`${total} ${total === 1 ? 'project' : 'projects'}`);
       if (relatedTools) resultParts.push(`${relatedTools} ${editorial ? (relatedTools === 1 ? 'interactive demo' : 'interactive demos') : (relatedTools === 1 ? 'demo or tool' : 'demos and tools')}`);
-      const resultSummary = total && relatedTools ? `${total + relatedTools} results: ${resultParts.join('; ')}` : resultParts.join('');
+      const resultSummary = resultParts.join(' and ');
       status.textContent = resultParts.length ? `${resultSummary}${query ? ` matching “${search.value.trim()}”` : ''}.` : editorial ? 'No results match. Reset the filters or try another term.' : 'No results match these filters. Clear filters to see all projects, demos and tools, or try another term.';
       if (anchoredResults) categories.forEach(link => {
         link.href = resultURL(search.value.trim(), link.dataset.v2Category);

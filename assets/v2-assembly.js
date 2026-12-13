@@ -17,11 +17,12 @@
   const selectors = [...root.querySelectorAll('[data-assembly-select]')];
   const progressBar = root.querySelector('[data-assembly-progress]');
   const posters = [...root.querySelectorAll('[data-assembly-posters] img')];
+  let posterBoxes = [];
   const projectRoot = document.documentElement.dataset.portfolioEdition === 'current' ? '/projects/' : '/v2/projects/';
   const projects = [
-    {name:'tramtrace', title:'TramTrace', kind:'Live light-rail display', description:'116 pixels following Sydney’s light-rail network.', href:projectRoot+'tramtrace/'},
-    {name:'dash', title:'Dash', kind:'Focus companion', description:'A small companion, from its circuit board to the complete device.', href:projectRoot+'dash/#explore'},
-    {name:'pi', title:'Raspberry Pi', kind:'Framework expansion card', description:'An RP2354B microcontroller in the same compact format.', href:projectRoot+'framework-raspberry-pi/'}
+    {name:'tramtrace', title:'TramTrace', kind:'Live light-rail display', description:'116 LEDs track trams across Sydney and Parramatta.', href:projectRoot+'tramtrace/'},
+    {name:'dash', title:'Dash', kind:'Focus companion', description:'An ESP32 desk timer with an OLED display, touch input and a battery.', href:projectRoot+'dash/#explore'},
+    {name:'pi', title:'RP2354B', kind:'Framework expansion card', description:'A microcontroller development board designed for a Framework expansion bay.', href:projectRoot+'framework-raspberry-pi/'}
   ];
   const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
   const smooth = value => { const p = clamp(value); return p*p*(3-2*p); };
@@ -207,6 +208,12 @@
     desiredRatio=nextRatio;
     width=nextWidth; height=nextHeight;
     if(!height || !width) return;
+    // Cache the untransformed fallback boxes on resize. Each 4:3 CAD poster
+    // uses object-fit:contain, so its rendered width depends on both axes.
+    posterBoxes=posters.map(p=>({
+      x:p.offsetLeft+p.offsetWidth/2, y:p.offsetTop+p.offsetHeight/2,
+      width:Math.max(1,Math.min(p.offsetWidth,p.offsetHeight*4/3))
+    }));
     const half = 5*width/height;
     if(renderer) {
       camera.top=5; camera.bottom=-5;
@@ -283,11 +290,11 @@
         // Posters follow the same scroll poses before their CAD is available,
         // so a slow model never leaves an empty or frozen chapter.
         const pixels=height/10;
-        poster.style.setProperty('--assembly-poster-width',`${transform.s*pixels*1.4}px`);
-        poster.style.setProperty('--assembly-poster-height',`${transform.s*pixels*1.05}px`);
-        poster.style.setProperty('--assembly-poster-left',`${width/2+transform.x*pixels}px`);
-        poster.style.setProperty('--assembly-poster-top',`${height/2-(transform.y-(1-settle)*.6)*pixels}px`);
-        poster.style.setProperty('--assembly-poster-transform',`translate(-50%,-50%) rotate(${-transform.rz*.4}rad)`);
+        const box=posterBoxes[index];
+        const dx=width/2+transform.x*pixels-box.x;
+        const dy=height/2-(transform.y-(1-settle)*.6)*pixels-box.y;
+        const scale=transform.s*pixels*1.4/box.width;
+        poster.style.setProperty('--assembly-poster-transform',`translate(${dx}px,${dy}px) rotate(${-transform.rz*.4}rad) scale(${scale})`);
         poster.style.setProperty('--assembly-poster-opacity',inView&&(!models[index]||paintedModels[index]!==models[index])?'1':'0');
         poster.style.setProperty('--assembly-poster-visibility',inView?'visible':'hidden');
         loadingExperience?.setPose(index,{

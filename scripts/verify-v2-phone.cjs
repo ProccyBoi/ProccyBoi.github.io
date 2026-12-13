@@ -26,7 +26,7 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
         const assertFits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
         assert.equal(await assertFits(), true, `Home fits at ${width}px`);
         await page.locator('.v2-waybar').waitFor({state:'attached'});
-        assert.equal(await page.locator('.v2-waybar').isVisible(), false, 'Opening stays quiet before scrolling');
+        assert.equal(await page.locator('.v2-waybar').isVisible(), true, 'Navigation is usable before scrolling');
         await page.evaluate(() => window.scrollTo(0, 95));
         await bar.waitFor();
         assert.equal(await bar.getByRole('link', {name: 'Home'}).getAttribute('aria-current'), 'page');
@@ -84,7 +84,7 @@ const base = process.env.V2_BASE_URL || 'http://127.0.0.1:8080';
     }
     const desktop = await browser.newPage({viewport:{width:1440,height:900}, reducedMotion:'reduce'});
     await desktop.goto(base + '/v2/');
-    assert.equal(await desktop.locator('.v2-header .v2-nav').isVisible(), false);
+    assert.equal(await desktop.locator('.v2-header .v2-nav').isVisible(), true);
     await desktop.keyboard.press('Tab');
     await desktop.locator('.v2-header .v2-nav').waitFor();
     assert.equal(await desktop.locator('.v2-waybar:visible').count(), 0);

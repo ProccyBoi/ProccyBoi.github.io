@@ -11,7 +11,7 @@
     position:relative;
     height:auto;
     min-height:0;
-    overflow:visible;
+    overflow:clip;
     padding:max(1.75rem, env(safe-area-inset-top)) var(--v2-gutter) 1.2rem;
   }
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-intro {
@@ -19,22 +19,15 @@
     inset:auto;
     display:block;
   }
+  /* Show the main board at a readable scale. The optional 3D view still
+     includes all three assemblies, as does the larger static composition. */
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage {
-    display:block;
-    position:relative;
-    inset:auto;
-    order:0;
-    margin:.75rem 0 0;
-    height:clamp(184px,50vw,275px);
+    position:relative;inset:auto;margin:.55rem calc(-1 * var(--v2-gutter)) 0;
+    height:clamp(198px,64vw,350px);background:radial-gradient(ellipse 70% 48% at center,#202b36,transparent);
   }
-  :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage .assembly-poster-dash {
-    width:28%;height:78%;left:0;top:5%;transform:rotate(-12deg);
-  }
-  :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage .assembly-poster-pi {
-    width:30%;height:77%;left:auto;right:0;top:6%;transform:rotate(13deg);
-  }
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage :is(.assembly-poster-dash,.assembly-poster-pi){display:none}
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage .assembly-poster-tram {
-    width:78%;height:91%;left:11%;top:9%;transform:rotate(-8deg);
+    width:102%;max-width:none;height:114%;left:-1%;top:-6%;transform:none;filter:none;
   }
   :root:not(.v2-3d-requested) .v2-home :is(.v2-assembly-bottom,.v2-assembly-caption,.v2-assembly-progress,.v2-hero-overview-link),
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-foot {
@@ -42,11 +35,6 @@
   }
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-actions .v2-phone-primary {
     display:inline-flex;
-    border:1px solid #85b6e8;
-    border-radius:6px;
-    background:#192b3c;
-    color:#e2f0ff;
-    padding-inline:.72rem;
   }
   :root:not(.v2-3d-requested) .v2-home .v2-overview {
     border-top:1px solid var(--v2-line);
@@ -75,7 +63,7 @@
     min-height:44px;
     font:500 .875rem/1.3 Archivo,Arial,sans-serif;
     color:var(--v2-accent);
-    text-decoration:underline;
+    text-decoration:none;
     text-underline-offset:4px;
   }
   @media (min-height:601px) and (prefers-reduced-motion:no-preference) {
@@ -89,28 +77,19 @@
   :root:not(.v2-3d-requested) :is(.v2-phone-primary,.v2-phone-opt-in,.v2-collection .v2-aircraft-actions .v3-link)>span {
     display:none;
   }
-  :root:not(.v2-3d-requested) :is(.v2-collection .v2-phone-opt-in,.v2-collection .v2-aircraft-actions .v3-link)::after {
-    content:"";
-    display:inline-block;
-    width:.38rem;
-    height:.38rem;
-    border:solid currentColor;
-    border-width:1.5px 1.5px 0 0;
-    transform:rotate(45deg);
-    flex:none;
-  }
+
 }
 
 @media (max-width:640px) {
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-actions .v2-phone-primary {
-    background:transparent;border:0;border-radius:0;padding-inline:0;color:#acd1ff;
+    background:var(--v2-ink);border:0;border-radius:4px;padding-inline:.95rem;color:var(--v2-bg);
   }
   :root:not(.v2-3d-requested) .v2-home .v2-overview {
     border-top-color:rgba(238,238,230,.13);
     padding-top:1.4rem;
   }
   [data-v2-way] .v2-home :is(#overview,#demos,#work) {
-    scroll-margin-top:calc(var(--way-height) + 1rem);
+    scroll-margin-top:0;
   }
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) {background:transparent}
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-stage {
@@ -119,7 +98,7 @@
   }
   :root:not(.v2-3d-requested) .v2-collection [data-aircraft-sonoran]:not(.is-story) .v3-aircraft-visual {
     grid-area:render;
-    height:clamp(178px,52vw,262px);
+    height:clamp(172px,53vw,262px);
     -webkit-mask-image:radial-gradient(ellipse 63% 55% at 51% 50%,#000 56%,transparent 100%);
     mask-image:radial-gradient(ellipse 63% 55% at 51% 50%,#000 56%,transparent 100%);
   }
@@ -138,18 +117,17 @@
   /* A continuous reading column: changes of scale and whitespace replace section chrome. */
   :root:not(.v2-3d-requested) .v2-home .v2-assembly .v2-assembly-sticky {padding-block:2.5rem .6rem}
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-intro h1 {
-    display:block;
-    font-size:clamp(3.45rem,15.2vw,5.6rem);
+    display:flex;
+    font-size:clamp(2rem,13.15vw,5.4rem);
     line-height:.91;
-    letter-spacing:-.075em;
+    letter-spacing:-.05em;
   }
   :root:not(.v2-3d-requested) .v2-home .v2-hero-credentials {
-    color:#b9bbb6;
-    line-height:1.45;
-    margin-top:1.1rem!important;
+    color:var(--v2-accent);font-size:clamp(.96rem,4.35vw,1.25rem);line-height:1.35;
+    margin-top:1.05rem!important;
   }
   :root:not(.v2-3d-requested) .v2-home .v2-assembly-summary {margin-top:1.05rem}
-  :root:not(.v2-3d-requested) .v2-home .v2-assembly-stage {margin-top:0;height:clamp(148px,45vw,225px)}
+  :root:not(.v2-3d-requested) .v2-home .v2-assembly-intro .v2-assembly-actions{margin-top:1.25rem;gap:.5rem 1.2rem}
   :root:not(.v2-3d-requested) .v2-home .v2-overview {
     border:0;
     padding-top:clamp(1.7rem,7vw,3rem);

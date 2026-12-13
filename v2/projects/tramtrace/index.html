@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>TramTrace | Andrew Chung</title>
-  <meta name="description" content="A 207.81 × 94.55 mm live light-rail map for Sydney and Parramatta, built around an ESP32 and addressable RGB LEDs.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="TramTrace maps four Sydney and Parramatta light-rail lines onto a 116-LED PCB. Explore the ESP32 hardware, live vehicle service and station-mapping tests.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TramTrace | Andrew Chung">
   <meta property="og:description" content="A live, Wi-Fi-connected light-rail map for Sydney and Parramatta.">
@@ -32,16 +32,16 @@
 
 
 <link rel="preload" as="image" href="/assets/images/v2/tramtrace-cad.webp" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=review-20261012">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 </head>
 <body class="v2 v2-case project-page">
   <a class="skip-link" href="/v2/projects/tramtrace/#main">Skip to content</a>
@@ -61,7 +61,7 @@
     <div class="project-hero-grid"><div class="project-hero-copy"><div>
 
             <h1 id="project-title">TramTrace</h1>
-            <p>A live light-rail map for Sydney and Parramatta, built around an ESP32 and 116 addressable RGB pixels.</p>
+            <p>I designed a 116-LED map of Sydney and Parramatta light rail and wrote the service and firmware that show where the trams are.</p>
           </div><div class="project-hero-actions"><a href="/v2/projects/tramtrace/#explore">Explore the board <span aria-hidden="true">↗</span></a><a href="/v2/projects/tramtrace/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/tramtrace-cad.webp" width="1600" height="1200" alt="TramTrace light-rail display PCB" fetchpriority="high"><figcaption class="v2-media-label" data-v2-only>CAD assembly rendering</figcaption></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Network</dt><dd>L1, L2, L3 and L4</dd></div>
@@ -69,7 +69,18 @@
             <div><dt>Display</dt><dd>WS2812C-2020 RGB LEDs</dd></div>
             <div><dt>Board</dt><dd>207.81 × 94.55 mm, Rev 1.0</dd></div>
           </dl></div></section>
-<section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title"><h2 id="engineering-title">Engineering notes</h2><div class="v2-evidence-grid"><div class="v2-evidence-note"><h3>Problem</h3><p>Fit four light-rail lines, station labels and 116 RGB pixels onto a compact PCB, then map each live station state to its electrical position.</p></div><div class="v2-evidence-note"><h3>Design decisions</h3><p>The hardware cross-reference links printed stations to LED chain indices. It explicitly handles the shared L2/L3 trunk and L1 Central&#x27;s single route pixel.</p><p>An ESP32 and level shifter drive five LED chains. Firmware caps route brightness and the hardware-test sequence lights one route pixel at a time.</p><p>The service tracks source freshness and caches the last good data; the board clears an expired frame after 60 seconds.</p></div><div class="v2-evidence-note"><h3>Evidence and validation</h3><p>The build photographs show the assembled, illuminated map. Published mapping tests compare the 68 route/station entries with the firmware bindings, check pixel coverage and check the shared-route exceptions.</p></div><div class="v2-evidence-note"><h3>Outcome</h3><p>The physical display is accompanied by public firmware, a traced station-to-pixel map, service code and test code. The documented test-pairs sequence provides a station-by-station check of the displayed direction convention.</p></div></div><nav class="v2-evidence-links" aria-label="Project evidence"><a href="https://github.com/ProccyBoi/TramTrace">Firmware and service source <span aria-hidden="true">↗</span></a><a href="https://github.com/ProccyBoi/TramTrace/blob/main/hardware/README.md">Hardware mapping and power limits <span aria-hidden="true">↗</span></a><a href="https://github.com/ProccyBoi/TramTrace/blob/main/tests/hardware/test_station_mapping.py">Station-mapping tests <span aria-hidden="true">↗</span></a></nav></section>
+    <section class="v2-engineering-evidence shell" id="engineering" data-v2-engineering-evidence aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Matching stations to LEDs</h2>
+      <div class="v2-evidence-grid">
+        <div class="v2-evidence-note"><h3>Four routes, five LED chains</h3>
+          <p>I mapped each printed stop to its physical position in an LED chain. The shared L2 and L3 section and the single L1 pixel at Central both need explicit entries.</p>
+        </div>
+        <div class="v2-evidence-note"><h3>Checking the map</h3>
+          <p>The mapping tests compare 68 route and station entries with the firmware, including those exceptions and overall pixel coverage. The board can light each route pixel in turn. A separate paired-pixel sequence lets me check direction at each stop.</p>
+        </div>
+      </div>
+      <nav class="v2-evidence-links" aria-label="Project evidence"><a href="https://github.com/ProccyBoi/TramTrace">Firmware and service source</a><a href="https://github.com/ProccyBoi/TramTrace/blob/main/hardware/README.md">Hardware mapping and power limits</a><a href="https://github.com/ProccyBoi/TramTrace/blob/main/tests/hardware/test_station_mapping.py">Station-mapping tests</a></nav>
+    </section>
 
 
     <section class="project-interactive" id="explore" aria-labelledby="tramtrace-explore-title">
@@ -89,19 +100,19 @@
 
     <div class="project-body shell" id="details">
       <section class="project-summary" aria-labelledby="tramtrace-origin">
-        <h2 id="tramtrace-origin">Metroboard's sibling</h2>
+        <h2 id="tramtrace-origin">A smaller map for light rail</h2>
         <div class="project-prose">
-          <p>Metroboard covered Sydney's heavy-rail network, so the obvious follow-up was the tram network. TramTrace squeezes the CBD and Parramatta lines onto a smaller board without turning the route into an unreadable knot.</p>
-          <p>The board joins Wi-Fi and gets vehicle positions from a small service I wrote. The LEDs then turn those positions into something I can read at a glance from across the room.</p>
+          <p>After building <a href="/v2/projects/metroboard/">Metroboard</a> for Sydney’s trains, I wanted to show tram movements across the city centre and Parramatta. On a board just under 208 mm wide, the station names, tracks and components all compete for space.</p>
+          <p>I used the silkscreen for both the route map and the assembly markings. The electrical order of the LEDs can follow the routing that fits the board because the firmware holds the stop-to-pixel mapping.</p>
         </div>
       </section>
 
       <section class="project-summary" aria-labelledby="tramtrace-board">
-        <h2 id="tramtrace-board">On the board</h2>
+        <h2 id="tramtrace-board">Keeping the display current</h2>
         <div class="project-prose">
-          <p>An ESP32-WROOM-32E handles the network connection and display logic. A CH340C gives me a straightforward USB programming path, while level shifting keeps the ESP32 and LED data happy together.</p>
-          <p>The hard part was physical rather than computational: the station names, route geometry and components all had to share the same compact board. The silkscreen ended up doing real work as part map, part assembly drawing.</p>
-          <div class="hero-actions"><a class="button button-primary" href="/v2/projects/tramtrace/#explore">Inspect the PCB</a></div>
+          <p>The ESP32-WROOM-32E fetches vehicle positions over Wi-Fi. My service tracks the age of the source data and caches the last good update. The board clears a frame after 60 seconds so an old position cannot stay lit indefinitely.</p>
+          <p>A level shifter connects the ESP32 to the five LED chains. The firmware limits route brightness, and a CH340C provides USB programming.</p>
+        <div class="hero-actions"><a class="button button-primary" href="/v2/projects/tramtrace/#explore">Inspect the PCB</a></div>
         </div>
       </section>
 

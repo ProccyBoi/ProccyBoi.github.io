@@ -51,8 +51,8 @@
   let ready=false,failed=false,visible=false,activePage=true,generation=0,frame=0,frames=0,warmFrames=0;
   let liveBusy=false,gpuAbort,releaseForeground,needsDrain=true,preparationFrames=0,poseRevision=0,presentedRevision=-1,layoutDPR=0,submittedFrames=0,completedFrames=0;
   const preparedModels=new Set(),preparedPoses=new Set(),preparationMeasurements=[];
-  let lastGPUResult,lastPriority=false,preparationNear=false,preparationIntent=false,startupRequested=false;
-  const preparationEligible=()=>Boolean(visible||preparationNear||preparationIntent||startupRequested);
+  let lastGPUResult,lastPriority=false,preparationNear=false,preparationIntent=false;
+  const preparationEligible=()=>Boolean(visible||preparationNear||preparationIntent);
   const aircraftHasPriority=()=>!visible&&Boolean(window.V2AircraftPreparation?.isVisible());
   function publishPriority(){
     const active=window.V2SelectedWork.isVisible();
@@ -465,12 +465,7 @@
   reduced.addEventListener?.('change',start);short.addEventListener?.('change',start);navigator.connection?.addEventListener?.('change',start);
   root.dataset.selectedFrames='0';root.dataset.selectedSubmittedFrames='0';root.dataset.selectedCompletedFrames='0';root.dataset.selectedWarmFrames='0';root.dataset.selectedPreparationFrames='0';root.dataset.selectedWarmPosesCompleted='0';root.dataset.selectedModelsReady='0';
   start();
-  // Prepare the actual landing comparison automatically after the first paint,
-  // still behind the opening hero's own transfer and GPU priority gates.
-  const startAfterPaint = () => idleTurn().then(() => {
-    startupRequested=true;
-    if (allowed() && activePage && !document.hidden) prepareInBackground();
-  });
-  if(document.readyState==='complete')startAfterPaint();
-  else addEventListener('load',startAfterPaint,{once:true});
+  // updateScroll warms these assemblies one viewport before they enter.
+  // Preserve the gate when images above the section settle after first paint.
+  if(document.readyState!=='complete')addEventListener('load',updateScroll,{once:true});
 })();

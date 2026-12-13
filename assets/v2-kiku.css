@@ -8,10 +8,10 @@ body.v2.kiku-page:not(.v3-product) { --k-bg:var(--v2-bg); --k-ink:var(--v2-ink);
 .kiku-story { position:relative; }
 .kiku-page .kiku-story-stage { position:relative; display:grid; grid-template-rows:auto auto auto 1fr; margin:auto; }
 .kiku-page .kiku-story-tools { grid-column:1; grid-row:4; min-width:0; max-width:24rem; }
-.kiku-page .kiku-story-object { grid-column:2; grid-row:2/5; position:relative; min-width:0; height:clamp(430px,42vw,590px); align-self:start; outline-offset:-4px!important; touch-action:pan-y; background:#141412; }
+.kiku-page .kiku-story-object { grid-column:2; grid-row:2/5; position:relative; min-width:0; height:clamp(430px,42vw,590px); align-self:start; outline-offset:-4px!important; touch-action:pan-y; background:var(--v2-bg); }
 .kiku-story-object[data-ready=true] { cursor:grab; }
 .kiku-story-object[data-ready=true]:active { cursor:grabbing; }
-.kiku-page .kiku-story-object>img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:contain; background:#141412; mix-blend-mode:normal; }
+.kiku-page .kiku-story-object>img { position:absolute; inset:0; width:100%; height:100%; max-height:none; object-fit:contain; background:var(--v2-bg); mix-blend-mode:normal; }
 .kiku-story-object>canvas { position:absolute; inset:0; width:100%; height:100%; opacity:0; transition:opacity .25s ease; touch-action:pan-y; }
 .kiku-story[data-ready=true] .kiku-story-object>canvas { opacity:1; }
 .kiku-story[data-ready=true] .kiku-story-object>img { visibility:hidden; }
@@ -79,6 +79,11 @@ body.v2.kiku-page:not(.v3-product) { --k-bg:var(--v2-bg); --k-ink:var(--v2-ink);
 .kiku-end p { font-size:1.25rem; letter-spacing:-.02em; }
 .kiku-end a { display:inline-flex; align-items:center; min-height:44px; gap:24px; font-size:.9375rem; color:var(--k-accent); text-decoration:none; border-bottom:1px solid var(--k-line); }
 @media(max-width:1000px) and (min-width:801px) { .kiku-page .kiku-story-navigation { flex-wrap:wrap; } .kiku-page .kiku-story-object { height:480px; } }
+@media(min-width:801px) {
+ .kiku-page .kiku-story-stage { grid-template-columns:minmax(0,1fr) minmax(0,1.28fr); padding-block:clamp(2rem,4vw,4rem); }
+ .kiku-page .kiku-story-stage .project-hero-copy h1 { grid-area:1/1; margin-bottom:0; }
+ .kiku-page .kiku-story-stage .kiku-story-object { grid-row:1/5; align-self:center; }
+}
 @media(max-width:800px) {
  .kiku-page .kiku-story-stage { grid-template-columns:1fr; grid-template-rows:auto; row-gap:1.5rem; }
  .kiku-page .project-hero-copy h1,.kiku-page .project-hero-copy>div>p:not(.eyebrow),.kiku-page .project-hero-actions,.kiku-page .kiku-story-tools,.kiku-page .kiku-story-object { grid-column:1; grid-row:auto; }

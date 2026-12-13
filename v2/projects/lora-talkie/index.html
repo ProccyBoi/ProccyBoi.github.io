@@ -7,7 +7,7 @@
   <base href="/">
   <title>LoRa Talkie | Andrew Chung</title>
   <meta name="description" content="A one-button handheld radio for composing Morse-code messages and sending them over a 915 MHz LoRa link.">
-  <meta name="theme-color" content="#141412">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LoRa Talkie | Andrew Chung">
   <meta property="og:description" content="A one-button Morse message composer and 915 MHz LoRa radio built on a Heltec V3 board.">
@@ -18,16 +18,16 @@
   <link rel="preload" as="image" href="assets/images/projects/loratalkie-web.jpg">
   <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/lora-talkie-assembly.css?v=antenna-mount-2">
   <script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/lora-talkie-assembly.js?v=auto-cad-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 
 </head>
 <body class="v2 v2-case lora-talkie">
@@ -49,7 +49,7 @@
     <div class="project-hero-grid"><div class="project-hero-copy"><div>
 
             <h1 id="project-title">LoRa Talkie</h1>
-            <p>A pocket radio that writes one-button Morse messages and sends them over LoRa.</p>
+            <p>I turned a handheld radio’s single button into a Morse key for composing, editing and sending messages over LoRa.</p>
           </div><div class="project-hero-actions"><a href="/v2/projects/lora-talkie/#assembly">Explore assembly</a></div></div><figure class="project-hero-media">
           <img src="assets/images/projects/loratalkie-web.jpg" width="1600" height="900" alt="LoRa Talkie handheld enclosure with screen and antenna">
         </figure></div>
@@ -85,8 +85,8 @@
       <section class="project-summary" aria-labelledby="lora-talkie-summary">
         <h2 id="lora-talkie-summary">One button, full messages</h2>
         <div class="project-prose">
-          <p>LoRa Talkie normally sits in receive mode and prints incoming messages straight to its OLED. A double-click opens the composer, where the same program button becomes a Morse key. I added dedicated patterns for spaces and deleting the last character so a complete message can be written without a keyboard.</p>
-          <p>A two-second hold sends the message and returns to the chat screen. The device remembers the last four outgoing messages; they can be selected with one to four clicks, edited and sent again.</p>
+          <p>Incoming messages appear on the OLED. A double-click opens the composer and turns the program button into a Morse key. I added patterns for spaces and backspace so I could edit a complete message on the radio.</p>
+          <p>Holding the key for two seconds sends the message and returns to chat. One to four clicks recall one of the last four outgoing messages for editing or retransmission.</p>
         </div>
       </section>
 
@@ -95,7 +95,7 @@
         <div class="project-prose">
           <p>The prototype radio profile uses 915 MHz LoRa with a 250 kHz bandwidth, spreading factor 12 and up to 22 dBm transmit power. After each transmission the firmware puts the radio straight back into continuous receive mode.</p>
           <p>The status page shows battery voltage, the configured frequency and spreading factor, transmit power and board temperature. There is also a repeating beacon mode for link checks, battery and temperature safety cut-offs, and deep sleep for carrying the unit without running it flat.</p>
-          <p>The OLED interface is deliberately small but not purely functional: it has startup and shutdown animations, plus coin, dice and slot-machine diversions that use the same single-button control scheme.</p>
+          <p>I also used the button for coin, dice and slot-machine games. The OLED plays short animations on startup and shutdown.</p>
         </div>
       </section>
 

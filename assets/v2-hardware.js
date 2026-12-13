@@ -23,7 +23,7 @@
     const labels=JSON.parse(root.querySelector('[data-hardware-labels]')?.textContent||'{}');
     let renderer,scene,camera,model,environment,raycaster,pointer,frame=0,frames=0,ready=false,loading=false,visible=true,generation=0;
     let initialRotation;
-    let current=0,target=0,rotation,zoom=1,drag,pendingPick,hoverPick,selected='',lastTime=0;
+    let current=0,target=0,rotation,zoom=1,drag,pendingPick,hoverPick,selected='',lastTime=0,pickOnly=false;
     let dashDevice=null,dashBlink=null,activePage=true;
     const blinkAllowed=()=>ready&&visible&&activePage&&!document.hidden&&!reduced.matches&&!capture&&!navigator.connection?.saveData&&current===target&&!drag;
     let pickables=[],partByMesh=new Map(),keyboardParts=[],keyboardIndex=-1;
@@ -32,7 +32,12 @@
     const startWrap=start.closest('.hardware-start')||start,showRetry=show=>{start.hidden=!show;startWrap.hidden=!show;};
     root.dataset.hardwareState='poster';root.dataset.hardwareMounted='true';showRetry(false);
     const identify=ref=>root.dispatchEvent(new CustomEvent('v2:component-identify',{bubbles:true,detail:{model:root.dataset.hardware,ref,panel:readout}}));
-    const clearPart=()=>{selected='';pendingPick=null;readout.hidden=true;readout.textContent='';root.dataset.hardwareSelection='';identify('');};
+    const clearPart=()=>{
+      pendingPick=null;
+      if(!selected&&readout.hidden)return;
+      selected='';readout.hidden=true;readout.textContent='';root.dataset.hardwareSelection='';identify('');
+    };
+    root.dataset.hardwareSelection='';
     const showPart=(ref,value)=>{
       if(selected===ref)return;selected=ref;root.dataset.hardwareSelection=ref;
       const name=labels[root.dataset.hardwareBoardKey]?.[ref]||value;
@@ -56,10 +61,19 @@
     };
     function render(time){
       frame=0;if(!ready||!visible||!activePage||document.hidden)return;
+      // An idle pointer moves only the HTML readout. Coalesce it to the next
+      // paint, using the matrices already drawn. Any actual camera, assembly
+      // or display update promotes that same queued frame to a full render.
+      if(pickOnly){
+        pickOnly=false;
+        const pick=pendingPick;pendingPick=null;
+        if(pick&&!drag)pickPart(pick);
+        return;
+      }
       const dt=lastTime?Math.min(64,time-lastTime):16;lastTime=time;
       current=reduced.matches?target:current+(target-current)*(1-Math.exp(-dt/(model.metadata?.slug==='dash'?210:115)));if(Math.abs(target-current)<.0005)current=target;
       model.group.rotation.set(rotation.x,rotation.y,rotation.z);window.V2CadGeometry.applyMotion(model.parts,current);model.group.updateMatrixWorld(true);
-      if(model.metadata?.slug==='dash')frameCamera();
+      if(model.metadata?.slug==='dash')frameCamera(true);
       if(!drag){const pick=pendingPick||hoverPick;pendingPick=null;if(pick)pickPart(pick);}
       if(!blinkAllowed())dashBlink?.setActive(false);
       const drawnBlinkVersion=dashBlink?.version;
@@ -68,26 +82,41 @@
       root.dataset.hardwareProgress=current.toFixed(4);root.dataset.hardwareDraws=String(renderer.info.render.calls);root.dataset.hardwareMotion=current===target?'idle':'transition';
       if(current!==target)request();
     }
-    function request(){if(!blinkAllowed())dashBlink?.setActive(false);if(ready&&visible&&activePage&&!document.hidden&&!frame){root.dataset.hardwareMotion=current===target?'rendering':'transition';frame=requestAnimationFrame(render);}}
+    function request(){
+      pickOnly=false;
+      if(!blinkAllowed())dashBlink?.setActive(false);
+      if(ready&&visible&&activePage&&!document.hidden){
+        root.dataset.hardwareMotion=current===target?'rendering':'transition';
+        if(!frame)frame=requestAnimationFrame(render);
+      }
+    }
+    function requestPick(){
+      if(frame||!ready||!visible||!activePage||document.hidden)return;
+      pickOnly=true;frame=requestAnimationFrame(render);
+    }
     const setPhase=value=>{target=clamp(value);clearPart();if(ready&&current!==target)root.dataset.hardwareMotion='transition';explode.textContent=target>.5?'Assemble':'Disassemble';explode.setAttribute('aria-pressed',String(target>.5));request();};
-    const frameCamera=()=>{
+    const frameCamera=(currentPose=false)=>{
       const T=window.THREE,aspect=stage.clientWidth/Math.max(1,stage.clientHeight),bounds=new T.Box3();
-      model.group.rotation.set(rotation.x,rotation.y,rotation.z);
       // Dash opens into a complete device teardown. Follow its current bounds
       // so the closed device stays large and the expanded parts remain in view.
       // PCB-only viewers retain their existing steady motion-envelope framing.
-      const phases=model.metadata?.slug==='dash'?[current]:[0,.25,.5,.75,1];
-      for(const phase of phases){window.V2CadGeometry.applyMotion(model.parts,phase);model.group.updateMatrixWorld(true);bounds.union(new T.Box3().setFromObject(model.group));}
-      window.V2CadGeometry.applyMotion(model.parts,current);model.group.updateMatrixWorld(true);
+      if(currentPose)bounds.setFromObject(model.group);
+      else{
+        model.group.rotation.set(rotation.x,rotation.y,rotation.z);
+        const phases=model.metadata?.slug==='dash'?[current]:[0,.25,.5,.75,1];
+        for(const phase of phases){window.V2CadGeometry.applyMotion(model.parts,phase);model.group.updateMatrixWorld(true);bounds.union(new T.Box3().setFromObject(model.group));}
+        window.V2CadGeometry.applyMotion(model.parts,current);model.group.updateMatrixWorld(true);
+      }
       const half=window.V2CadStudio.frame(camera,{aspect,bounds,span:model.span,zoom});
       root.dataset.hardwareCameraHalf=String(half);
     };
     const layout=()=>{if(!renderer||!ready)return;renderer.setSize(stage.clientWidth,stage.clientHeight,false);frameCamera();request();};
     const releaseGroup=group=>group?.traverse(object=>{object.geometry?.dispose();const materials=Array.isArray(object.material)?object.material:[object.material];materials.forEach(material=>{material?.map?.dispose();material?.dispose();});});
     const loadBoard=url=>{
-      if(!sharedBoards)return window.V2HardwareModels.load(url);
+      const load=()=>window.V2HardwareModels.load(url,{compressed:!capture});
+      if(!sharedBoards)return load();
       if(!boards.has(url)){
-        const task=window.V2HardwareModels.load(url).then(item=>{
+        const task=load().then(item=>{
           if(boards.get(url)===task){bufferedBoards.add(url);root.dataset.hardwareBoardsBuffered=String(bufferedBoards.size);}
           return item;
         }).catch(error=>{if(boards.get(url)===task)boards.delete(url);throw error;});
@@ -114,9 +143,17 @@
     const initialize=async()=>{
       if(loading||ready)return;loading=true;start.disabled=true;showRetry(false);showStatus('Loading assembly…');root.dataset.hardwareState='loading';const token=++generation;
       try{
-        if(!window.THREE)await script('/assets/vendor/three.min.js');if(!window.THREE.GLTFLoader)await script('/assets/vendor/GLTFLoader.js');
-        if(!window.V2CadStudio)await script('/assets/v2-cad-studio.js?v=board-view-1');
-        if(!window.V2CadGeometry)await script('/assets/v2-assembly-models.js?v=mechanics-20261003');if(!window.V2HardwareModels)await script('/assets/v2-hardware-models.js?v=dash-refined-20261025');
+        // Only GLTFLoader needs Three at evaluation time. Fetch the three
+        // independent factories alongside the renderer, including on retry.
+        await Promise.all([
+          (async()=>{
+            if(!window.THREE)await script('/assets/vendor/three.min.js');
+            if(!window.THREE.GLTFLoader)await script('/assets/vendor/GLTFLoader.js');
+          })(),
+          window.V2CadStudio||script('/assets/v2-cad-studio.js?v=board-view-1'),
+          window.V2CadGeometry||script('/assets/v2-assembly-models.js?v=mechanics-20261003'),
+          window.V2HardwareModels||script('/assets/v2-hardware-models.js?v=lossless-20261213')
+        ]);
         if(token!==generation)return;const T=window.THREE;
         if(!renderer){
           ({renderer,scene,camera,environment}=window.V2CadStudio.create(T,{canvas,capture}));
@@ -170,14 +207,33 @@
     }));
     if(boardLinks.length){const requested=new URLSearchParams(location.search).get('board')||root.dataset.hardwareBoardKey;showBoard(boardLinks.find(link=>link.dataset.hardwareBoard===requested)||boardLinks[0]);}
     listen(start,'click',initialize);listen(explode,'click',()=>setPhase(target>.5?0:1));
-    listen(canvas,'pointerdown',event=>{if(event.button!==0||!ready)return;drag={x:event.clientX,y:event.clientY,rx:rotation.x,ry:rotation.y,moved:false};dashBlink?.setActive(false);canvas.setPointerCapture(event.pointerId);request();});
-    listen(canvas,'pointermove',event=>{
-      if(!ready)return;
-      if(drag){if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>6)drag.moved=true;if(drag.moved){dashDevice?.setView('custom');hoverPick=null;clearPart();rotation.x=drag.rx+(event.clientY-drag.y)*.006;rotation.y=drag.ry+(event.clientX-drag.x)*.006;request();}}
-      else if(event.pointerType==='mouse'){hoverPick={x:event.clientX,y:event.clientY};pendingPick=hoverPick;request();}
+    listen(canvas,'pointerdown',event=>{
+      if(event.button!==0||!ready||drag)return;
+      drag={id:event.pointerId,x:event.clientX,y:event.clientY,rx:rotation.x,ry:rotation.y,moved:false};
+      dashBlink?.setActive(false);canvas.setPointerCapture(event.pointerId);
     });
-    listen(canvas,'pointerup',event=>{const tap=drag&&!drag.moved;drag=null;if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);if(tap){hoverPick=event.pointerType==='mouse'?{x:event.clientX,y:event.clientY}:null;pendingPick={x:event.clientX,y:event.clientY,toggle:event.pointerType!=='mouse'};}request();});
-    listen(canvas,'pointercancel',()=>{drag=null;hoverPick=null;clearPart();request();});listen(canvas,'pointerleave',event=>{if(event.pointerType==='mouse'&&!drag){hoverPick=null;clearPart();}});
+    listen(canvas,'pointermove',event=>{
+      if(!ready||(drag&&event.pointerId!==drag.id))return;
+      if(drag){if(Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>6)drag.moved=true;if(drag.moved){dashDevice?.setView('custom');hoverPick=null;clearPart();rotation.x=drag.rx+(event.clientY-drag.y)*.006;rotation.y=drag.ry+(event.clientX-drag.x)*.006;request();}}
+      else if(event.pointerType==='mouse'){hoverPick={x:event.clientX,y:event.clientY};pendingPick=hoverPick;requestPick();}
+    });
+    listen(canvas,'pointerup',event=>{
+      if(drag?.id!==event.pointerId)return;
+      const tap=!drag.moved;drag=null;
+      if(canvas.hasPointerCapture(event.pointerId))canvas.releasePointerCapture(event.pointerId);
+      if(tap){
+        hoverPick=event.pointerType==='mouse'?{x:event.clientX,y:event.clientY}:null;
+        pendingPick={x:event.clientX,y:event.clientY,toggle:event.pointerType!=='mouse'};
+        requestPick();
+      }
+      dashBlink?.setActive(blinkAllowed());
+    });
+    const cancelDrag=event=>{
+      if(drag?.id!==event.pointerId)return;
+      drag=null;hoverPick=null;clearPart();dashBlink?.setActive(blinkAllowed());
+    };
+    listen(canvas,'pointercancel',cancelDrag);listen(canvas,'lostpointercapture',cancelDrag);
+    listen(canvas,'pointerleave',event=>{if(event.pointerType==='mouse'&&!drag){hoverPick=null;clearPart();}});
     listen(canvas,'keydown',event=>{
       if(!ready)return;const keys=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','+','=','-','[',']','Escape'];if(!keys.includes(event.key))return;event.preventDefault();hoverPick=null;pendingPick=null;
       if(event.key==='Home'){reset();return;}if(event.key==='Escape'){clearPart();return;}

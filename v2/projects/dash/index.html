@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/">
   <title>Dash | Andrew Chung</title>
-  <meta name="description" content="Explore the Dash desk companion: its enclosure, ESP32 board, display, speaker and battery in one device assembly.">
-  <meta name="theme-color" content="#141412">
+  <meta name="description" content="Dash is an ESP32 desk timer with touch and gesture input. Separate its enclosure, display, board, speaker and battery in an interactive 3D assembly.">
+  <meta name="theme-color" content="#0d1014">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dash | Andrew Chung">
   <meta property="og:description" content="An ESP32 desk companion, from its enclosure to the electronics inside.">
@@ -25,19 +25,19 @@
 
 <link rel="stylesheet" href="/assets/project-integrated.css">
 <link rel="preload" as="image" href="/assets/images/v2/hardware/dash.webp?v=dash-refined-20261025" type="image/webp">
-<link rel="stylesheet" href="/assets/v2.css?v=projects-20261028">
+<link rel="stylesheet" href="/assets/v2.css?v=folio-261213">
   <link rel="stylesheet" href="/assets/v2-case.css?v=physical-20261007">
   <link rel="stylesheet" href="/assets/v2-component-photo.css?v=physical-20261007">
   <script src="/assets/v2-component-photo.js?v=physical-20261007" defer></script>
-  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=root-cutover-1" defer></script>
+  <script src="/assets/v2.js?v=root-cutover-1" defer></script><script src="/assets/v2-cases.js?v=folio-261213" defer></script>
 <link rel="stylesheet" href="/assets/v2-hardware.css">
-<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=auto-cad-1" defer></script>
-<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=studio-2">
+<script src="/assets/v2-case-cad-start.js?v=1" defer></script><script src="/assets/v2-hardware.js?v=folio-261213" defer></script>
+<link rel="stylesheet" href="/assets/v2-wayfinder.css?v=folio-261213">
 <script src="/assets/v2-scene-prep.js?v=scene-3" defer></script>
 <script src="/assets/v2-wayfinder.js?v=root-cutover-1" defer></script>
   <link rel="stylesheet" href="/assets/v2-board-view.css?v=board-view-2">
   <script src="/assets/v2-board-view.js?v=board-view-1" defer></script>
-  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=neutral-2">
+  <link rel="stylesheet" href="/assets/v2-editorial-chrome.css?v=folio-261213">
 
 </head>
 <body class="v2 v2-case">
@@ -59,7 +59,7 @@
     <div class="project-hero-grid"><div class="project-hero-copy"><div>
 
             <h1 id="project-title">Dash</h1>
-            <p>An ESP32 desk companion with an OLED display, touch input and a battery-powered enclosure.</p>
+            <p>I adapted a vehicle sensor prototype into a desk timer. Dash uses touch, gestures and an OLED face to guide focus sessions.</p>
           </div><div class="project-hero-actions"><a href="/v2/projects/dash/#explore">Explore the device in 3D <span aria-hidden="true">↗</span></a><a href="/v2/projects/dash/#details">Design details <span aria-hidden="true">↓</span></a></div></div><figure class="project-hero-media v2-cad-media"><img src="/assets/images/v2/hardware/dash.webp?v=dash-refined-20261025" width="1600" height="1200" alt="Dash device assembly with its enclosure, display and internal hardware" fetchpriority="high"></figure></div>
     <div class="v2-case-specs shell"><dl class="project-meta">
             <div><dt>Core</dt><dd>ESP32-WROOM-32E</dd></div>
@@ -76,14 +76,14 @@
       <div class="hardware-controls"><button type="button" data-hardware-explode aria-pressed="false">Disassemble</button></div>
       <p data-hardware-status role="status" aria-live="polite"></p>
     </figure>
-      <p class="v2-hardware-note">The housing and PCB use the supplied design files. Display, speaker, battery, plugs, magnets and touch plate are dimensioned visualizations guided by build photos. Their placement illustrates the assembly; it does not verify manufacturing fit.</p>
+      <p class="v2-hardware-note">The enclosure and PCB come from the design files. Build photos guided the dimensioned models of the display, speaker, battery, plugs, magnets and touch plate. The model illustrates component placement. Checking manufacturing fit requires a physical assembly.</p>
     </div></section>
 <div class="project-body shell" id="details">
   <section class="project-summary" aria-labelledby="dash-device-title">
     <h2 id="dash-device-title">Inside the device</h2>
     <div class="project-prose">
       <p>A 50 × 52 × 48 mm enclosure brings together the ESP32 board, a 128 × 64 OLED, speaker, capacitive touch plate and 1000 mAh battery. USB-C supplies charging and the wired programming interface.</p>
-      <p>Dash grew out of a vehicle-mounted sensor prototype. I adapted its hardware and rewrote the firmware for a desk companion, with a state machine coordinating the display, sensing, audio and focus sessions. A local Wi-Fi interface provides session control and settings.</p>
+      <p>I rewrote the ESP32 firmware around a state machine that coordinates the focus timer, display, sensors and audio. A local Wi-Fi interface lets me control sessions and adjust settings from a phone.</p>
       <div class="hero-actions"><a class="button" href="https://github.com/JPhusion/dash" target="_blank" rel="noreferrer">View the firmware <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>

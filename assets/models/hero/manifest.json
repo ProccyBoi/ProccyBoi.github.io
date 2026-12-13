@@ -107,7 +107,7 @@
     "assets/models/hardware/skylabs-telemetry/silk-front.svg": "4fb0fad9f79d351c5a5799d40e0212bd40c75c53d0972e9e44be455bc32e551a",
     "assets/models/tramtrace/tramtrace-kicad-source.glb": "fb35ccad3efd7761b8e1b2253659aa33566f54f903945c1ecfd43612f31ec134",
     "assets/v2-assembly-models.js": "3b07b0f7acac9915f80b6be004ab7c15808a250fb522c5824b85362c7960b1a1",
-    "assets/v2-hardware-models.js": "497ed335b95465041253888b2cbd7b0c9562ca06bf6dea8ef010205c4d37a296",
+    "assets/v2-hardware-models.js": "e5cb88c9acb867a05c011dddbf8fe0a5f957e67be35e5ac8627938a6b230938d",
     "assets/v2-hero-motion.js": "b4fadbb46578ccd61eea593c72a662adb378198f0a7a6bed1e700768b29e380c",
     "assets/vendor/GLTFLoader.js": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
     "assets/vendor/three.min.js": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
