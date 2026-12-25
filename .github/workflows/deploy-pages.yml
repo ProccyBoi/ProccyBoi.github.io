@@ -57,7 +57,7 @@ jobs:
       - name: Stage public site only
         run: |
           mkdir /tmp/portfolio-public
-          cp -a .nojekyll 404.html index.html robots.txt sitemap.xml about assets book docs lab output projects reports shared v0 v1 v2 v4 /tmp/portfolio-public/
+          cp -a .nojekyll 404.html index.html robots.txt sitemap.xml about assets book docs lab output projects reports setup shared v0 v1 v2 v4 /tmp/portfolio-public/
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v5

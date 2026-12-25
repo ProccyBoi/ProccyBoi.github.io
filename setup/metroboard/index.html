@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141412">
+  <title>Metroboard Wi-Fi setup | Andrew Chung</title>
+  <meta name="description" content="Connect your Metroboard to Wi-Fi. Follow the steps on your phone or save the one-page PDF for offline use.">
+  <link rel="canonical" href="https://andrewchung.engineer/setup/metroboard/">
+  <link rel="icon" href="/assets/portfolio-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/setup/guide.css">
+</head>
+<body id="top">
+  <header><a href="/">Andrew Chung</a><span>Wi-Fi setup</span></header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="kicker">Sydney rail network</p>
+        <h1>Metroboard</h1>
+        <p class="needs">Have your phone, your 2.4 GHz Wi-Fi password and the board ID on your card ready. Keep the ID private. It gives access to your settings.</p>
+      </div>
+      <svg class="art" viewBox="0 0 160 100" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+ <g stroke-width="4">
+ <path d="M9 62H53L91 24H148" stroke="#69c6ae"/>
+ <path d="M9 34H45L83 72H148" stroke="#fa7148"/>
+ <path d="M38 11L64 37V62L89 87H148" stroke="#8eb6eb"/>
+ </g>
+ <g fill="#141412" stroke-width="2">
+ <g stroke="#69c6ae"><circle cx="9" cy="62" r="3.7"/><circle cx="32" cy="62" r="3.7"/><circle cx="110" cy="24" r="3.7"/><circle cx="148" cy="24" r="3.7"/></g>
+ <g stroke="#fa7148"><circle cx="9" cy="34" r="3.7"/><circle cx="32" cy="34" r="3.7"/><circle cx="110" cy="72" r="3.7"/><circle cx="148" cy="72" r="3.7"/></g>
+ <g stroke="#8eb6eb"><circle cx="38" cy="11" r="3.7"/><circle cx="110" cy="87" r="3.7"/><circle cx="148" cy="87" r="3.7"/></g>
+ <circle cx="64" cy="52" r="6.6" stroke="#ecebe3" stroke-width="3"/>
+ </g></svg>
+    </div>
+    <div class="download">
+      <a class="primary" href="Metroboard-Setup.pdf" download="Metroboard-Setup.pdf"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save PDF</a>
+      <a href="Metroboard-Setup.pdf" target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+      <p>Save the one-page guide before you switch Wi-Fi.</p>
+    </div>
+    <div class="columns">
+      <section aria-labelledby="connect">
+        <h2 id="connect">Connect to Wi-Fi</h2>
+        <ol>
+        <li><h3>Plug in your board</h3><p>Wait for the status light to turn <strong>light blue</strong>. If you’ve used this board before, follow the <a href="#help">Wi-Fi reset steps below</a>.</p></li>
+        <li><h3>Join the board’s Wi-Fi</h3><p>Choose the network starting with <strong>Metroboard-Setup-</strong> in your phone’s Wi-Fi settings. No password is needed. If your phone says “No internet”, stay connected.</p></li>
+        <li><h3>Open the setup page</h3><p>The setup page should open automatically. If it doesn’t, type <a href="http://192.168.4.1">http://192.168.4.1</a> into your browser while connected to the board.</p></li>
+        <li><h3>Enter your home Wi-Fi details</h3><p>Enter the exact network name and password. Choose <strong>2.4 GHz</strong> if you see two options. Check that <strong>Board ID</strong> matches your card, then tap <strong>Save &amp; restart</strong>.</p></li>
+        <li><h3>Check the status light</h3><p>Reconnect your phone to home Wi-Fi. The light turns <strong>green</strong> when the board connects. Open <a href="https://damp-catlin-metroboard-7be2a3b3.koyeb.app/login">board settings</a> and enter your ID to adjust brightness and select lines.</p></li>
+        </ol>
+        <a class="next" href="https://damp-catlin-metroboard-7be2a3b3.koyeb.app/login">Open board settings <span aria-hidden="true">↗</span></a>
+      </section>
+      <aside aria-label="Board reference">
+        <section>
+          <h2>Status light</h2>
+          <dl>
+            <div><dt style="--led:#E08220">Orange</dt><dd>Connecting. Allow 90 seconds.</dd></div>
+            <div><dt style="--led:#D95590">Pink</dt><dd>Check the board ID on your card.</dd></div>
+            <div><dt style="--led:#DA3530">Red</dt><dd>Check your router. The board will retry.</dd></div>
+            <div><dt style="--led:#D7A812">Yellow</dt><dd>Updating. Leave power connected.</dd></div>
+          </dl>
+        </section>
+        <section id="help">
+          <h2>Changing Wi-Fi or correcting your ID</h2>
+          <p><strong>Version 1.5.4.</strong> Unplug the board and plug it back in. While the light is white, unplug it again within five seconds and reconnect it. When it turns light blue, repeat steps 2–5 within ten minutes.</p>
+          <p><strong>Version 1.5.3.</strong> Turn off the old Wi-Fi or move out of range. Restart the board and wait up to 90 seconds for light blue. Repeat steps 2–5.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer><a href="/">andrewchung.engineer</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
