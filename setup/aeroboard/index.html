@@ -17,7 +17,7 @@
       <div>
         <p class="kicker">Sydney Airport  /  YSSY</p>
         <h1>Aeroboard</h1>
-        <p class="needs">For YSSY Live 0.1.0, you’ll need a computer with Arduino IDE, a USB-C data cable, a phone and your 2.4 GHz Wi-Fi password. No board ID is required.</p>
+        <p class="needs">For YSSY Live 0.2.0, have a phone and your 2.4 GHz Wi-Fi name and password ready. The board creates a temporary open network, so set it up in a private place.</p>
       </div>
       <svg class="art" viewBox="0 0 160 100" aria-hidden="true">
  <g transform="rotate(-18 80 50)" fill="none" stroke-linecap="round">
@@ -34,11 +34,11 @@
       <section aria-labelledby="connect">
         <h2 id="connect">Connect to Wi-Fi</h2>
         <ol>
-        <li><h3>Connect by USB</h3><p>Use a powered USB port or hub and a <strong>USB-C data cable</strong>. In Arduino IDE, select the board’s <strong>CH340</strong> port under <strong>Tools &gt; Port</strong>. Open <strong>Tools &gt; Serial Monitor</strong>.</p></li>
-        <li><h3>Get the temporary password</h3><p>Choose <strong>115200 baud</strong> and <strong>Newline</strong>. Type <code>off</code> and press Enter, then type <code>setup</code> and press Enter. The monitor shows a new Wi-Fi password that works for five minutes.</p></li>
-        <li><h3>Join the board’s Wi-Fi</h3><p>On your phone, join <strong>YSSY-Setup</strong> using the temporary password from the monitor. Stay connected if your phone says “No internet”. Open <a href="http://192.168.4.1">http://192.168.4.1</a> in your browser.</p></li>
-        <li><h3>Save your home network</h3><p>Enter the exact <strong>2.4 GHz</strong> network name and home Wi-Fi password, then tap <strong>Save and connect</strong>. Reconnect your phone to home Wi-Fi.</p></li>
-        <li><h3>Start the live map</h3><p>Send <code>live</code> in Serial Monitor, or reconnect the board to its <strong>5 V / 3 A</strong> wall adapter. Allow a few seconds to start. Compare the display with the <a href="https://damp-catlin-metroboard-7be2a3b3.koyeb.app/airport">live airport map</a>.</p></li>
+        <li><h3>Plug in your Aeroboard</h3><p>Use a regulated <strong>5 V / 3 A USB-C wall adapter</strong>. On first use, wait for the runways to turn <strong>light blue</strong>. If you’ve set up this board before, see <a href="#help">Change Wi-Fi</a> below.</p></li>
+        <li><h3>Join the board’s Wi-Fi</h3><p>In your phone’s Wi-Fi settings, select the network named <strong style="white-space:nowrap">Aeroboard-Setup-XXXXXX</strong>. The last six characters vary. No password is needed to join it. Stay connected if your phone says “No internet”.</p></li>
+        <li><h3>Open the setup page</h3><p>If the page doesn’t open automatically, type <a href="http://192.168.4.1">http://192.168.4.1</a> in your browser while connected to the board. You have ten minutes to finish.</p></li>
+        <li><h3>Connect to your home network</h3><p>Choose or type your <strong>2.4 GHz</strong> network name and enter its Wi-Fi password. Tap <strong>Save and connect</strong>. Reconnect your phone to home Wi-Fi. No board ID is needed.</p></li>
+        <li><h3>Watch the runway lights</h3><p>The runways turn <strong>amber</strong> while connecting, then briefly <strong>green</strong>. The live map starts automatically. Compare it with the <a href="https://damp-catlin-metroboard-7be2a3b3.koyeb.app/airport">live airport map</a>.</p></li>
         </ol>
         <a class="next" href="https://damp-catlin-metroboard-7be2a3b3.koyeb.app/airport">View the live airport map <span aria-hidden="true">↗</span></a>
       </section>
@@ -53,9 +53,14 @@
           </dl>
         </section>
         <section id="help">
-          <h2>If the map stays dark</h2>
-          <p><strong>Check the connection.</strong> While connected by USB, send <code>status</code>. A “Live” message with a snapshot age confirms a frame arrived. A base map alone means the board is still waiting for fresh data.</p>
-          <p><strong>Retry setup.</strong> If the password expires or your home Wi-Fi changes, repeat steps 2–5. Each <code>setup</code> command creates a new temporary password.</p>
+          <h2>Change Wi-Fi or try again</h2>
+          <p><strong>Change Wi-Fi.</strong> Unplug and reconnect the board. While the runways are white, unplug it again within five seconds and reconnect it. When they turn light blue, repeat steps 2–5.</p>
+          <p><strong>Red runways.</strong> If they turn blue again, retry setup. If they stay red, check your router. After a setup timeout, reconnect power. A configured board retries automatically.</p>
+        </section>
+        <section id="legacy" style="margin-top:2rem">
+          <details><summary>Earlier firmware (0.1.0)</summary>
+            <p style="margin-top:.8rem">If your board uses <strong>YSSY-Setup</strong> and a USB password, follow the <a href="Aeroboard-Setup-0.1.0.pdf">original USB guide</a>.</p>
+          </details>
         </section>
       </aside>
     </div>
